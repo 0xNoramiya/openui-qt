@@ -9,7 +9,7 @@ qt_add_qml_module(openui-snapshot
 target_link_libraries(openui-snapshot PRIVATE openui_qt openui_qtplugin Qt6::Quick)
 # QML profiling: qmlprofiler -o trace.qtd build/qt/tests/openui-snapshot --in …
 target_compile_definitions(openui-snapshot PRIVATE QT_QML_DEBUG)
-openui_set_warnings(openui-snapshot)
+openui_set_warnings(openui-snapshot QT)
 
 find_package(Qt6 REQUIRED COMPONENTS Test)
 qt_add_executable(tst_identity tst_identity.cpp)

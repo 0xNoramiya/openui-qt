@@ -432,12 +432,18 @@ std::string quote(std::string_view s) {
     static const char* hexd = "0123456789abcdef";
     for (std::size_t i = 0; i < s.size(); ++i) {
         const auto c = static_cast<unsigned char>(s[i]);
-        // WTF-8 lone surrogate (ED A0..BF xx): JSON.stringify writes it as \udXXX.
-        if (c == 0xED && i + 2 < s.size() && (static_cast<unsigned char>(s[i + 1]) & 0xE0) == 0xA0) {
-            const unsigned cp = 0xD000u | ((static_cast<unsigned char>(s[i + 1]) & 0x3Fu) << 6) |
-                                (static_cast<unsigned char>(s[i + 2]) & 0x3Fu);
+        // A WTF-8 surrogate. A high one followed by a low one is a single character, which
+        // JSON.stringify writes as itself; a lone one it writes as \udXXX. (Other bytes, even
+        // invalid UTF-8, are kept as they are.)
+        if (const char16_t unit = js::surrogateAt(s, i)) {
+            const char16_t next = js::surrogateAt(s, i + 3);
+            if (unit <= 0xDBFF && next >= 0xDC00) {
+                js::appendUtf8(out, 0x10000 + ((char32_t{unit} - 0xD800) << 10) + (char32_t{next} - 0xDC00));
+                i += 5;
+                continue;
+            }
             out += "\\u";
-            for (int shift = 12; shift >= 0; shift -= 4) out.push_back(hexd[(cp >> shift) & 0xF]);
+            for (int shift = 12; shift >= 0; shift -= 4) out.push_back(hexd[(unit >> shift) & 0xF]);
             i += 2;
             continue;
         }

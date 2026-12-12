@@ -48,5 +48,10 @@ std::string toUpperCase(std::string_view s);
 /// Decode one UTF-8 code point starting at `i`; advances `i`. Invalid bytes decode as U+FFFD.
 char32_t decodeUtf8(std::string_view s, std::size_t& i);
 void appendUtf8(std::string& out, char32_t cp);
+/// The UTF-16 code unit of a WTF-8 surrogate (ED A0..BF 80..BF) at `s[i]`, or 0 if there is none.
+char16_t surrogateAt(std::string_view s, std::size_t i);
+/// `out += s` as JavaScript joins strings: a high surrogate that ends `out` and a low surrogate
+/// that starts `s` become the one character they make together.
+void concat(std::string& out, std::string_view s);
 
 }  // namespace openui::js

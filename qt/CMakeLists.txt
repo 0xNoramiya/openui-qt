@@ -68,7 +68,7 @@ target_include_directories(openui_qt PUBLIC
 target_include_directories(openui_qt PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include/openui/qt)
 target_link_libraries(openui_qt PUBLIC openui::core Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::Network)
 # Generated moc/qmlcache sources are not ours: warnings only, errors for our sources.
-openui_set_warnings(openui_qt)
+openui_set_warnings(openui_qt QT)
 
 set_target_properties(openui_qt PROPERTIES EXPORT_NAME qt)
 set_target_properties(openui_qtplugin PROPERTIES EXPORT_NAME qtplugin)

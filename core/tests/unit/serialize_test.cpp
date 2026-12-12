@@ -4,9 +4,12 @@
 
 #include "openui/ast.hpp"
 #include "openui/edit.hpp"
+#include "openui/evaluator.hpp"
+#include "openui/js.hpp"
 #include "openui/json.hpp"
 #include "openui/parser.hpp"
 #include "parse_helpers.hpp"
+#include "syntax.hpp"
 #include "test.hpp"
 
 using namespace openui;
@@ -355,4 +358,52 @@ TEST("serialize: jsonToOpenUI: edge cases: handles duplicate statementIds withou
     const std::regex re("shared = Title");
     const auto n = std::distance(std::sregex_iterator(r.begin(), r.end(), re), std::sregex_iterator());
     CHECK_EQ(n, std::ptrdiff_t(1));
+}
+
+TEST("json: surrogates are written as JSON.stringify writes the UTF-16 string") {
+    // Lone halves are escaped; a high half followed by a low half is one character.
+    CHECK_EQ(json::quote("\xED\xA0\xBD"), std::string(R"("\ud83d")"));
+    CHECK_EQ(json::quote("a\xED\xB8\x80"), std::string(R"("a\ude00")"));
+    CHECK_EQ(json::quote("\xED\xA0\xBD\xED\xB8\x80"), std::string("\"\xF0\x9F\x98\x80\""));
+    CHECK_EQ(json::quote("\xED\xB8\x80\xED\xA0\xBD"), std::string(R"("\ude00\ud83d")"));  // low, then high
+    // ED A0..BF not followed by a continuation byte is not a surrogate: its bytes are kept.
+    CHECK_EQ(json::quote("\xED\xAD\xED\xBF\xED\x61"), std::string("\"\xED\xAD\xED\xBF\xED\x61\""));
+}
+
+TEST("json: what parses writes the same text when parsed and written again") {
+    // Found by fuzzing: bytes that are not UTF-8 around two surrogate-like sequences.
+    const std::string inputs[] = {
+        "\"\xA4\xED\xED\xED\xED\xED\xED\xED\xED\xED\xED\xED\xAD\xED\xED\xBF\xED\x61\xFE\"",
+        "\"\\ud83d\xED\xB8\x80\"",
+        "\"\xED\xA0\xBD\\ude00\"",
+        "\"\\ud83d\\ude00\\ud83d\"",
+    };
+    for (const auto& text : inputs) {
+        const auto v = json::parse(text);
+        CHECK(v.has_value());
+        if (!v) continue;
+        const std::string once = json::stringify(*v);
+        const auto again = json::parse(once);
+        CHECK(again.has_value());
+        if (again) CHECK_EQ(json::stringify(*again), once);
+    }
+}
+
+TEST("js: + joins the two halves of a surrogate pair, as JavaScript strings do") {
+    EvaluationContext ctx;
+    ctx.getState = [](const std::string&) { return Value(); };
+    ctx.resolveRef = [](const std::string&) { return Value(nullptr); };
+    const auto eval = [&](const std::string& src) {
+        return evaluate(detail::parseExpression(detail::tokenize(src)), ctx);
+    };
+    const Value joined = eval("\"\xF0\x9F\x98\x80\"[0] + \"\xF0\x9F\x98\x80\"[1]");
+    CHECK(joined.isString());
+    if (joined.isString()) CHECK_EQ(joined.asString(), std::string("\xF0\x9F\x98\x80"));
+    CHECK(js::looseEquals(joined, Value(std::string("\xF0\x9F\x98\x80"))));
+    std::string s = "x\xED\xA0\xBD";
+    js::concat(s, "\xED\xB8\x80y");
+    CHECK_EQ(s, std::string("x\xF0\x9F\x98\x80y"));
+    s = "\xED\xB8\x80";  // a low half then a high half stay two halves
+    js::concat(s, "\xED\xA0\xBD");
+    CHECK_EQ(s, std::string("\xED\xB8\x80\xED\xA0\xBD"));
 }

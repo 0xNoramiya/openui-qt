@@ -774,7 +774,7 @@ Value evaluateNode(const AstPtr& nodePtr, const EvaluationContext& ctx, const Sc
                     // Checked before the copy: doubling a string a few dozen times is terabytes.
                     if (ctx.maxWeight && (l.size() + r.size()) / 16 >= ctx.maxWeight)
                         stopTooLarge(ctx, "a string is longer than " + std::to_string(ctx.maxWeight * 16) + " bytes");
-                    l += r;
+                    js::concat(l, r);
                     return l;
                 }
                 return js::toNumber(left) + js::toNumber(right);

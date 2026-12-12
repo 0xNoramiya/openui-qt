@@ -56,6 +56,28 @@ char32_t decodeUtf8(std::string_view s, std::size_t& i) {
     return 0xFFFD;
 }
 
+char16_t surrogateAt(std::string_view s, std::size_t i) {
+    if (i + 2 >= s.size() || static_cast<unsigned char>(s[i]) != 0xED) return 0;
+    const auto b1 = static_cast<unsigned char>(s[i + 1]);
+    const auto b2 = static_cast<unsigned char>(s[i + 2]);
+    if ((b1 & 0xE0) != 0xA0 || (b2 & 0xC0) != 0x80) return 0;
+    return static_cast<char16_t>(0xD000u | ((b1 & 0x3Fu) << 6) | (b2 & 0x3Fu));
+}
+
+void concat(std::string& out, std::string_view s) {
+    if (out.size() >= 3 && s.size() >= 3) {
+        const char16_t hi = surrogateAt(out, out.size() - 3);
+        const char16_t lo = surrogateAt(s, 0);
+        if (hi >= 0xD800 && hi <= 0xDBFF && lo >= 0xDC00) {
+            out.resize(out.size() - 3);
+            appendUtf8(out, 0x10000 + ((char32_t{hi} - 0xD800) << 10) + (char32_t{lo} - 0xDC00));
+            out.append(s.substr(3));
+            return;
+        }
+    }
+    out.append(s);
+}
+
 void appendUtf8(std::string& out, char32_t cp) {
     if (cp < 0x80) {
         out.push_back(static_cast<char>(cp));

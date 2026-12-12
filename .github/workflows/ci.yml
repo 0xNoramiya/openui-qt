@@ -20,7 +20,7 @@ jobs:
           - { name: Linux GCC, os: ubuntu-24.04, cc: gcc, cxx: g++, type: Release, extra: "" }
           - { name: Linux Clang, os: ubuntu-24.04, cc: clang, cxx: clang++, type: Release, extra: "" }
           - { name: Linux ASan+UBSan (Qt included), os: ubuntu-24.04, cc: clang, cxx: clang++, type: RelWithDebInfo, extra: "-DOPENUI_SANITIZE=ON -DOPENUI_BUILD_EXAMPLES=OFF" }
-          - { name: macOS, os: macos-14, cc: clang, cxx: clang++, type: Release, extra: "" }
+          - { name: macOS, os: macos-latest, cc: clang, cxx: clang++, type: Release, extra: "" }
           - { name: Windows MSVC, os: windows-2022, cc: cl, cxx: cl, type: Release, extra: "" }
     steps:
       - uses: actions/checkout@v4

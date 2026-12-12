@@ -1,7 +1,15 @@
 # SPDX-License-Identifier: MIT
+# openui_set_warnings(<target> [QT]): QT marks a target that compiles against Qt headers.
 function(openui_set_warnings target)
+  cmake_parse_arguments(ARG "QT" "" "" ${ARGN})
   if(MSVC)
     target_compile_options(${target} PRIVATE /W4 /permissive- /utf-8 /wd4100)
+    # In Release, MSVC reports C4702 (unreachable code) inside Qt's QMetaType and QVariant
+    # templates once they are inlined. It comes from code generation, so /external:W0 cannot
+    # silence it there; it stays on for targets that do not use Qt.
+    if(ARG_QT)
+      target_compile_options(${target} PRIVATE /wd4702)
+    endif()
     if(OPENUI_WERROR)
       target_compile_options(${target} PRIVATE /WX)
     endif()

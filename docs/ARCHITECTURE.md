@@ -29,6 +29,8 @@ A port of `@openuidev/lang-core`, file for file where possible, kept bit-for-bit
   insertion order). It also holds elements, ASTs, action plans and `$binding`s. Heavy parts are
   immutable and shared, so copying a Value is cheap and a tree can share subtrees. Strings are
   WTF-8: lone UTF-16 surrogates survive, and JSON writes them as `\udXXX`, as `JSON.stringify` does.
+  `+` joins a high half and a low half into the one character they make, as JavaScript does, and
+  JSON writes such a pair as that character. Input bytes that are not UTF-8 are kept as they are.
 - **JavaScript semantics.** `js.hpp` reproduces what the reference relies on: `Number#toString`,
   `Number(string)`, loose equality, `String()` of arrays and objects, UTF-16 lengths and indexing,
   `localeCompare`.
