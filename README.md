@@ -23,7 +23,7 @@ openui-qt is a C++20 port of OpenUI's reference runtime, plus a QML renderer wit
 
 ## Try it without building anything
 
-Download `openui-replay` for Linux (AppImage), macOS or Windows from the [latest release](https://github.com/0xNoramiya/openui-qt/releases/latest). Run it and watch bundled responses stream into native components. `openui-chat` is there too; set `OPENUI_API_KEY` and chat with a model.
+Download `openui-replay` for Linux (AppImage), macOS or Windows from the [latest release](https://github.com/0xNoramiya/openui-qt/releases/latest). Run it and watch bundled responses stream into native components. `openui-chat` is there too; set `OPENUI_API_KEY` and chat with a model. On Linux the AppImage uses the system's OpenGL library; if it reports `libOpenGL.so.0` missing, install it (`sudo apt install libopengl0` on Debian and Ubuntu).
 
 ## Quick start
 

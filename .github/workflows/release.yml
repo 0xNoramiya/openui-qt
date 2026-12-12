@@ -110,5 +110,7 @@ jobs:
             - **openui-chat**: chat with a model; set `OPENUI_API_KEY` (and optionally `OPENUI_BASE_URL`, `OPENUI_MODEL`).
 
             Linux: `chmod +x openui-replay-linux-x86_64.AppImage && ./openui-replay-linux-x86_64.AppImage`.
+            It uses the system's OpenGL library, as AppImages should; if it reports `libOpenGL.so.0`
+            missing, install it (`sudo apt install libopengl0` on Debian and Ubuntu).
             macOS: the apps are not notarized; the first time, right-click → Open.
             Windows: unzip and run `openui-replay.exe`.
