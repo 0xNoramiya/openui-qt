@@ -6,6 +6,15 @@
 #include <cmath>
 #include <cstring>
 #include <limits>
+#ifdef OPENUI_DECIMAL_STRTOD
+#include <cerrno>
+#include <clocale>
+#include <cstdlib>
+#include <string>
+#if defined(__APPLE__)
+#include <xlocale.h>
+#endif
+#endif
 
 #include "openui/ast.hpp"
 
@@ -240,11 +249,28 @@ std::size_t decimalPrefix(std::string_view s, bool allowInfinity) {
     return i;
 }
 
+// The nearest double to the decimal literal `s`; `outOfRange` when it rounds to 0 or overflows.
+double parseDecimal(std::string_view s, bool& outOfRange) {
+    double out = 0;
+#ifdef OPENUI_DECIMAL_STRTOD
+    static const locale_t c = newlocale(LC_ALL_MASK, "C", nullptr);  // POSIX; MSVC has from_chars
+    const std::string z(s);
+    errno = 0;
+    out = strtod_l(z.c_str(), nullptr, c);
+    // strtod also flags a subnormal result; from_chars, like JavaScript, keeps it.
+    outOfRange = errno == ERANGE && (out == 0 || std::isinf(out));
+#else
+    const auto res = std::from_chars(s.data(), s.data() + s.size(), out, std::chars_format::general);
+    outOfRange = res.ec == std::errc::result_out_of_range;
+#endif
+    return out;
+}
+
 double convertDecimal(std::string_view s, bool negative) {
     if (s == "Infinity") return negative ? -INFINITY : INFINITY;
-    double out = 0;
-    auto res = std::from_chars(s.data(), s.data() + s.size(), out, std::chars_format::general);
-    if (res.ec == std::errc::result_out_of_range) {
+    bool outOfRange = false;
+    double out = parseDecimal(s, outOfRange);
+    if (outOfRange) {
         // Decide overflow versus underflow from the decimal exponent.
         long exp10 = 0;
         const auto epos = s.find_first_of("eE");

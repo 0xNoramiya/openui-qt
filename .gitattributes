@@ -1,0 +1,5 @@
+# Test data is compared byte for byte: keep its line endings as committed on every OS.
+conformance/** -text
+fuzz/corpus/** -text
+examples/streams/** -text
+library/** -text
