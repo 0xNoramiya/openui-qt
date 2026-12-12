@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // McpTools against a real (minimal) MCP server: session handshake, JSON and SSE replies,
 // structuredContent, text results, isError and JSON-RPC errors.
+#include <QElapsedTimer>
 #include <QProcess>
 #include <QStandardPaths>
 #include <QTest>
@@ -29,7 +30,20 @@ private slots:
         if (python.isEmpty()) python = QStandardPaths::findExecutable("python");
         if (python.isEmpty()) QSKIP("python is needed for the test MCP server");
         server.start(python, {"-I", QStringLiteral(OPENUI_MCP_SERVER)});
-        QVERIFY(server.waitForReadyRead(10000));
+        QVERIFY2(server.waitForStarted(10000), qPrintable(python + ": " + server.errorString()));
+        // The server prints its port once it listens. A cold interpreter can take a while to
+        // start on a CI machine, so wait up to a minute for the whole line, or for an exit.
+        QElapsedTimer waited;
+        waited.start();
+        while (!server.canReadLine() && server.state() == QProcess::Running && waited.elapsed() < 60000)
+            server.waitForReadyRead(1000);
+        QVERIFY2(server.canReadLine(),
+                 qPrintable(QStringLiteral("%1 printed no port in %2 ms (%3). stderr: %4")
+                                .arg(python)
+                                .arg(waited.elapsed())
+                                .arg(server.state() == QProcess::Running ? QStringLiteral("still running")
+                                                                         : QStringLiteral("exited"))
+                                .arg(QString::fromUtf8(server.readAllStandardError()))));
         const int port = server.readLine().trimmed().toInt();
         QVERIFY(port > 0);
         url = QUrl(QStringLiteral("http://127.0.0.1:%1/mcp").arg(port));

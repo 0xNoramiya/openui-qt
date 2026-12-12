@@ -53,7 +53,7 @@ jobs:
         run: ctest --test-dir build --output-on-failure
       - name: Benchmark
         shell: bash
-        run: build/bench/openui-bench --repeat 1
+        run: cmake --build build --target openui-bench-run
       - name: Install
         run: cmake --install build --prefix ${{ runner.temp }}/openui-install
 
