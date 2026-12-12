@@ -90,15 +90,50 @@ jobs:
             mv OpenUI_*-$arch.AppImage dist/openui-$app-linux-$name.AppImage
           done
 
+      - name: Kiosk unit from docs/EMBEDDED.md (Linux)
+        if: runner.os == 'Linux'
+        # The doc's steps and unit as written, on the runner VM (not a Pi): systemd starts the chat
+        # under eglfs as an unprivileged user that has only the unit's groups, before anything
+        # loosens the device permissions. The key is a placeholder; nothing is sent.
+        run: |
+          sudo useradd --system --create-home --shell /usr/sbin/nologin kiosk
+          ( cd "$RUNNER_TEMP" && "$GITHUB_WORKSPACE"/dist/openui-chat-linux-*.AppImage --appimage-extract >/dev/null \
+            && sudo mv squashfs-root /opt/openui-chat )
+          sudo install -d /etc/openui
+          sudo install -m 600 /dev/null /etc/openui/chat.env
+          echo "OPENUI_API_KEY=placeholder" | sudo tee /etc/openui/chat.env >/dev/null
+          awk '/^```ini kiosk$/{f=1;next} f&&/^```/{exit} f' docs/EMBEDDED.md | sudo tee /etc/systemd/system/openui-kiosk.service
+          ls -l /dev/dri
+          sudo systemctl daemon-reload
+          sudo systemctl start openui-kiosk
+          sleep 20
+          systemctl show openui-kiosk -p ActiveState -p SubState -p NRestarts -p MainPID
+          sudo journalctl -u openui-kiosk --no-pager | tail -n 40
+          test "$(systemctl show openui-kiosk -p ActiveState --value)" = active
+          test "$(systemctl show openui-kiosk -p NRestarts --value)" = 0
+          sudo systemctl stop openui-kiosk
+
       - name: Smoke the AppImage (Linux)
         if: runner.os == 'Linux'
-        # The packaged replay, as a user runs it: offscreen, and on the runner's framebuffer.
+        # The packaged replay, as a user runs it: offscreen, on the runner's framebuffer (linuxfb)
+        # and through its KMS device (eglfs).
         run: |
           app=$(ls dist/openui-replay-linux-*.AppImage)
           QT_QPA_PLATFORM=offscreen "$app" --appimage-extract-and-run :/streams/dashboard.oui --speed 4 --quit-at-end --check
-          sudo chmod a+rw /dev/fb0
-          QT_QPA_PLATFORM=linuxfb QT_QPA_FB_DISABLE_INPUT=1 \
+          sudo chmod a+rw /dev/fb0 /dev/dri/card*
+          QT_QPA_PLATFORM=linuxfb QT_QPA_FB_DISABLE_INPUT=1 QT_QPA_FB_HIDECURSOR=1 \
             "$app" --appimage-extract-and-run :/streams/dashboard.oui --speed 4 --quit-at-end --check
+          QT_QPA_PLATFORM=eglfs QT_QPA_EGLFS_INTEGRATION=eglfs_kms QT_QPA_EGLFS_DISABLE_INPUT=1 QT_QPA_EGLFS_HIDECURSOR=1 \
+            "$app" --appimage-extract-and-run :/streams/dashboard.oui --speed 4 --quit-at-end --check
+
+      - name: AppImage on a clean Debian 13 (Linux)
+        if: runner.os == 'Linux'
+        # Debian 13 is the base of Raspberry Pi OS 13. Only the packages docs/EMBEDDED.md lists are
+        # installed; the doc must carry the script's exact list.
+        run: |
+          grep -qF "$(.github/scripts/appimage-in-debian.sh --print-packages)" docs/EMBEDDED.md
+          docker run --rm -v "$PWD:/w" -w /w debian:trixie \
+            .github/scripts/appimage-in-debian.sh "$(ls dist/openui-replay-linux-*.AppImage)"
 
       - name: Apps (macOS)
         if: runner.os == 'macOS'

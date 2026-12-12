@@ -158,6 +158,7 @@ build/examples/replay/openui-replay         # watch bundled responses stream in
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): layers, the keyed model, async without JavaScript, the delegate API
 - [docs/STREAMING.md](docs/STREAMING.md): the per-chunk pipeline, its guarantees, benchmarks
 - [docs/DEMO.md](docs/DEMO.md): a guided tour
+- [docs/EMBEDDED.md](docs/EMBEDDED.md): Raspberry Pi OS Lite with eglfs, a kiosk unit, and what CI has and has not checked
 - [docs/VIDEO.md](docs/VIDEO.md): the one-minute video, shot by shot
 - [docs/SPEC_NOTES.md](docs/SPEC_NOTES.md): spec notes and divergences
 - [docs/react-ui-visual.md](docs/react-ui-visual.md): the react-ui reference the components follow

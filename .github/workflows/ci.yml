@@ -86,12 +86,15 @@ jobs:
           case "$RUNNER_OS" in
             Linux) app=build/examples/replay/openui-replay ;;
             macOS) app=build/examples/replay/openui-replay.app/Contents/MacOS/openui-replay ;;
-            Windows) app=build/openui-replay.exe ;;
+            # Offscreen on Windows reads fonts from a directory, not from DirectWrite.
+            Windows) app=build/openui-replay.exe; export QT_QPA_FONTDIR='C:\Windows\Fonts' ;;
           esac
           mkdir -p smoke
+          set +e  # record the status even when the run fails
           "$app" :/streams/dashboard.oui --theme light --speed 4 --width 1200 --height 800 \
             --frames smoke-frames --quit-at-end --check 2>&1 | tee smoke/summary.txt
           status=${PIPESTATUS[0]}
+          set -e
           echo "exit status $status" >> smoke/summary.txt
           test "$status" -eq 0
           last=$(ls smoke-frames/frame-*.png | sort | tail -n 1)
@@ -113,11 +116,13 @@ jobs:
             head -c "$(( $(cut -d, -f2 /sys/class/graphics/fb0/virtual_size) * $(cat /sys/class/graphics/fb0/stride) ))" /dev/zero > /dev/fb0
             ( while sleep 0.2; do cat /dev/fb0 > fb.tmp 2>/dev/null && mv fb.tmp fb-$platform.raw; done ) &
             dump=$!
+            set +e
             QT_QPA_PLATFORM=$platform QT_QPA_FB_DISABLE_INPUT=1 QT_QPA_FB_HIDECURSOR=1 \
             QT_QPA_EGLFS_DISABLE_INPUT=1 QT_QPA_EGLFS_INTEGRATION=eglfs_kms QT_QPA_EGLFS_HIDECURSOR=1 \
               build/examples/replay/openui-replay :/streams/dashboard.oui --theme light --speed 4 \
                 --frames frames-$platform --quit-at-end --check 2>&1 | tee smoke/summary-$platform.txt
             status=${PIPESTATUS[0]}
+            set -e
             kill $dump
             echo "exit status $status" >> smoke/summary-$platform.txt
             test "$status" -eq 0
@@ -139,6 +144,38 @@ jobs:
         run: cmake --build build --target openui-bench-run
       - name: Install
         run: cmake --install build --prefix ${{ runner.temp }}/openui-install
+
+  debian:
+    # Raspberry Pi OS 13 is Debian 13 on arm64: build and test with Debian's own Qt (6.8.2), with
+    # exactly the packages docs/EMBEDDED.md lists for building on the device.
+    name: Debian 13 arm64 (Debian's Qt)
+    runs-on: ubuntu-24.04-arm
+    container: debian:trixie
+    steps:
+      - name: Git and Xvfb (for the checkout and the GPU test)
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends git ca-certificates xvfb xauth
+      - uses: actions/checkout@v4
+      - name: Packages, as docs/EMBEDDED.md lists them
+        # The doc's own command, run as written (minus sudo: the container runs as root).
+        run: |
+          line=$(grep -m1 -E '^sudo apt install .*build-essential' docs/EMBEDDED.md)
+          test -n "$line"
+          echo "$line"
+          eval "${line#sudo }"
+      - name: Build
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel
+      - name: Test
+        run: |
+          QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
+          ctest --test-dir build -N | grep -q custom_native_item_gpu
+      - name: Smoke (openui-replay, offscreen)
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: build/examples/replay/openui-replay :/streams/dashboard.oui --speed 4 --quit-at-end --check
 
   conformance:
     name: Conformance vs @openuidev/lang-core

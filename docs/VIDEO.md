@@ -63,7 +63,7 @@ The first line of the file names the model and the prompt. The key is never writ
 | 0:08–0:25 | Split screen. Left half: the page playing `recorded.jsonl` in a browser. Right half: `openui-replay` playing the same file. Both start together and fill in chunk by chunk. | See [Shot 2](#shot-2-side-by-side). |
 | 0:25–0:38 | `openui-replay` alone, full screen, at half speed. The cursor clicks into the form's name field and types while the hotel table and checklist stream in below; the text, cursor and focus stay put. | `build/examples/replay/openui-replay examples/streams/recorded.jsonl --ui-only --theme light --speed 0.5 --width 1920 --height 1080` |
 | 0:38–0:48 | [CONFORMANCE.md](../CONFORMANCE.md) on GitHub, scrolled to the headline and the language table: **71/71 official spec fixture checks and 167,815 streaming intermediate results, identical to `@openuidev/lang-core` 1.3.0.** | Open `https://github.com/0xNoramiya/openui-qt/blob/main/CONFORMANCE.md`, browser zoom 150%. |
-| 0:48–0:58 | The arm64 build: the Linux arm64 CI job (green), then its offscreen smoke screenshot. Caption: **Built and run on Linux arm64 in CI. Raspberry Pi steps: docs/EMBEDDED.md.** | See [Shot 5](#shot-5-arm64). |
+| 0:48–0:58 | The arm64 build: the Linux arm64 CI job (green), then the framebuffer it drew into. Caption: **Built and run on Linux arm64 in CI, straight to the framebuffer. Raspberry Pi steps: docs/EMBEDDED.md.** | See [Shot 5](#shot-5-arm64). |
 | 0:58–1:00 | End card: **github.com/0xNoramiya/openui-qt** and, below it in monospace, `FetchContent_Declare(openui_qt GIT_REPOSITORY https://github.com/0xNoramiya/openui-qt.git GIT_TAG v0.1.1)` | Made in the editor (a text layer). |
 
 ### Shot 2: side by side
@@ -86,9 +86,10 @@ content appears. [demo/side-by-side/README.md](../demo/side-by-side/README.md) d
 ### Shot 5: arm64
 
 The `Linux arm64` job of the CI workflow builds on an `ubuntu-24.04-arm` runner, runs every test,
-then plays a bundled stream in `openui-replay` with `QT_QPA_PLATFORM=offscreen` and saves the last
-frame. Open the latest green CI run on `main`, film the job list with `Linux arm64` ticked, then
-download its `smoke-Linux-arm64` artifact and show `smoke.png` full screen.
+then plays a bundled stream in `openui-replay` offscreen, then with `linuxfb` into the runner's
+framebuffer and with `eglfs` through its KMS device. Open the latest green CI run on `main`, film
+the job list with `Linux arm64` ticked, then download its `smoke-linux-arm64` artifact and show
+`linuxfb-device.png` full screen: the framebuffer's contents, read back from the device.
 
 That run is on a GitHub-hosted arm64 server, not a Raspberry Pi. Say only what CI showed: built and
 run on Linux arm64. [EMBEDDED.md](EMBEDDED.md) separates what CI verified from what has not been
