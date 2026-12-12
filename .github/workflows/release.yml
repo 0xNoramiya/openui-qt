@@ -82,7 +82,7 @@ jobs:
           mkdir -p dist
           for app in replay chat; do
             mkdir -p pkg/openui-$app
-            cp build/examples/$app/openui-$app.exe pkg/openui-$app/
+            cp build/openui-$app.exe pkg/openui-$app/  # Qt puts Windows executables in the build root
             windeployqt --release --qmldir qt/qml --qmldir examples/$app pkg/openui-$app/openui-$app.exe
             (cd pkg && 7z a -tzip ../dist/openui-$app-windows-x64.zip openui-$app > /dev/null)
           done
