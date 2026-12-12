@@ -60,9 +60,10 @@ The system prompt comes from the same library: `DefaultLibrary.systemPrompt()`. 
 
 ### Add it to a CMake project
 
-With FetchContent:
+With FetchContent. Find the Qt components openui-qt uses in your own project too, so that Qt's build step for your executable sees all of them:
 
 ```cmake
+find_package(Qt6 6.8 REQUIRED COMPONENTS Quick QuickControls2 Network)
 include(FetchContent)
 FetchContent_Declare(openui_qt GIT_REPOSITORY https://github.com/0xNoramiya/openui-qt.git GIT_TAG v0.1.0)
 FetchContent_MakeAvailable(openui_qt)
