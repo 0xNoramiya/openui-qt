@@ -5,8 +5,8 @@ openui-qt draws with Qt Quick, so a board can show a model's answer straight on 
 steps for Raspberry Pi OS Lite (64-bit) and a systemd unit that starts the app at boot.
 
 **Nothing on this page has been run on a Raspberry Pi.** CI runs it on GitHub-hosted arm64 and x86_64
-virtual machines, with Debian 13 and Ubuntu 24.04. The next section says exactly what CI checks and
-what it does not.
+virtual machines (Ubuntu 22.04 and 24.04) and in Debian 13 containers. The next section says exactly
+what CI checks and what it does not.
 
 ## What has been checked, and what has not
 
@@ -14,10 +14,10 @@ Checked by CI, on GitHub-hosted runners:
 
 | Check | Where |
 | --- | --- |
-| Build, every test, and the replay smoke (`--check`: a rendered tree, no render errors, no QML warnings) on Linux arm64 with Qt 6.8.3 | CI, job `Linux arm64` (`ubuntu-24.04-arm`) |
+| Build, every test, the replay smoke (`--check`: a rendered tree, no render errors, no QML warnings) and `openui-chat --check` (its UI loads, and HTTPS is available) on Linux arm64 with Qt 6.8.3 | CI, job `Linux arm64` (`ubuntu-24.04-arm`) |
 | The replay smoke under `linuxfb`, drawing into the VM's framebuffer `/dev/fb0`, whose contents are read back as `linuxfb-device.png` | CI, `Linux arm64`, artifact `smoke-linux-arm64` |
 | The replay smoke under `eglfs` with `eglfs_kms` on the VM's KMS device, rendered by Mesa in software (llvmpipe); the app's last frame is `eglfs.png` | CI, `Linux arm64`, artifact `smoke-linux-arm64` |
-| Build and every test with Debian 13's own Qt (6.8.2) on arm64, installed with the build command below as written | CI, job `Debian 13 arm64 (Debian's Qt)` |
+| Build, every test and the replay smoke with Debian 13's own Qt (6.8.2) on arm64, installed with the build command below as written | CI, job `Debian 13 arm64 (Debian's Qt)` |
 | The arm64 AppImage, built on `ubuntu-24.04-arm`, run offscreen, under `linuxfb` and under `eglfs` | Release workflow, `Linux arm64` |
 | The AppImages in a clean Debian 13 container with only the runtime packages below: every bundled library resolves, the replay smoke passes, and `openui-chat --check` finds OpenSSL for HTTPS (and fails with libssl hidden, so the check is known to work) | Release workflow, both Linux jobs |
 | The kiosk unit below, as written: systemd starts `openui-chat` under `eglfs` as an unprivileged user and it is still running, never restarted, 20 seconds later | Release workflow, both Linux jobs |
@@ -74,8 +74,8 @@ for app in replay chat; do
 done
 ```
 
-Watch a bundled response stream onto the display. This works from an SSH session too: `eglfs` draws
-on the Pi's screen, not in the terminal.
+Watch a bundled response stream onto the display. You can start it over SSH: `eglfs` needs no
+terminal of its own (CI's runs had none), and it draws on the screen, not in the terminal.
 
 ```sh
 QT_QPA_PLATFORM=eglfs /opt/openui-replay/AppRun :/streams/dashboard.oui
@@ -118,7 +118,7 @@ less, build with `cmake --build build --parallel 1`.
 
 | Variable | Use |
 | --- | --- |
-| `QT_QPA_EGLFS_INTEGRATION=eglfs_kms` | Use KMS. This is the default on the Pi's KMS driver; set it to make sure. |
+| `QT_QPA_EGLFS_INTEGRATION=eglfs_kms` | Use KMS with GBM, the integration CI runs. Qt may pick it anyway; setting it makes sure. |
 | `QT_QPA_EGLFS_HIDECURSOR=1` | No mouse pointer, for touch screens. |
 | `QT_QPA_EGLFS_KMS_CONFIG=/etc/openui/kms.json` | Which DRM device and screen to use (below). |
 | `QT_QPA_PLATFORM=linuxfb` | Instead of `eglfs`: software rendering into `/dev/fb0`, with no GPU. Slower; a fallback if `eglfs` will not start. |
