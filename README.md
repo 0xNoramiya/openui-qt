@@ -1,6 +1,6 @@
 # openui-qt
 
-**Generative UI for Qt.** An LLM writes [OpenUI Lang](https://github.com/thesysdev/openui); your Qt 6 app renders it as native Qt Quick components while it streams.
+**An LLM's answer, rendered as native UI on hardware that has no browser.** Many medical consoles, car dashboards, industrial panels and embedded Linux boards run Qt and no browser at all. openui-qt lets a Qt 6 app stream [OpenUI Lang](https://github.com/thesysdev/openui) from a model and show it as real Qt Quick components while it arrives, with no web engine anywhere.
 
 ![A response streaming into native Qt Quick components](docs/images/streaming.gif)
 
@@ -28,6 +28,13 @@ openui-qt is a C++20 port of OpenUI's reference runtime, plus a QML renderer wit
 ## Try it without building anything
 
 Download `openui-replay` for Linux (AppImage), macOS or Windows from the [latest release](https://github.com/0xNoramiya/openui-qt/releases/latest). Run it and watch bundled responses stream into native components. `openui-chat` is there too; set `OPENUI_API_KEY` and chat with a model. On Linux the AppImage uses the system's OpenGL library; if it reports `libOpenGL.so.0` missing, install it (`sudo apt install libopengl0` on Debian and Ubuntu).
+
+## Why Qt
+
+- **No browser to ship.** The renderer is Qt Quick: on embedded Linux it draws straight to the display with `eglfs` or `linuxfb`, with no X11, Wayland or web engine. The `openui-replay` AppImage is 45 MB with Qt included.
+- **Native in the same tree.** Generated UI sits beside your own QML and C++ items. A GPU-drawn C++ `QQuickItem` can be an OpenUI component ([custom-item](examples/custom-item)), so a viewport, plot or map lives inside the model's layout and shares its `$state`.
+- **One implementation of the language.** The core is a C++ port checked against the reference on every chunk, so what the model writes behaves as it does in OpenUI's browser renderer.
+- **Qt's platforms.** Linux, Windows and macOS from one CMake build, each built and tested in CI.
 
 ## Quick start
 
