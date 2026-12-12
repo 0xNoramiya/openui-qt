@@ -3,7 +3,7 @@
 // a button or form in a reply sends the next user turn, and errors in a reply are sent back to
 // the model once, whose fix is merged onto the reply (edit mode).
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import QtQuick.Layouts
 import OpenUI
 import Chat

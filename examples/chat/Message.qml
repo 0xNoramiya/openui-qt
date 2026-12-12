@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // One chat turn: a user bubble, or an assistant reply rendered by OpenUI (with its source).
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import QtQuick.Layouts
 import OpenUI
 

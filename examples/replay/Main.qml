@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Replay: the rendered UI on the left, the raw stream on the right, errors and timing below.
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import QtQuick.Layouts
 import OpenUI
 

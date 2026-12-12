@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // The smallest OpenUI app: a Renderer with the default library, fed a program that "streams" in.
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import OpenUI
 
 ApplicationWindow {

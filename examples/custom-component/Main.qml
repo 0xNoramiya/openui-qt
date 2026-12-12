@@ -2,7 +2,7 @@
 // A QML library that extends the C++ one (which extends DefaultLibrary): one more component, a
 // function and a tool. The program below uses all of them.
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import OpenUI
 
 ApplicationWindow {
