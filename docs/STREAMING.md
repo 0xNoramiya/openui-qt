@@ -81,12 +81,28 @@ over the stream.
 ## Limits
 
 A few lines can describe an exponentially large tree (`a1 = Stack([a0, a0])`, `a2 = Stack([a1,
-a1])`, …). Fuzzing found such inputs; three limits keep them from exhausting memory:
+a1])`, …), string (`s1 = s0 + s0`, …) or amount of work (nested `@Each`). lang-core has no limits
+here; fuzzing found inputs that exhausted memory in every layer, so each layer has one. They are
+far above anything a real response needs, and below them the output is identical to lang-core's:
 
-- evaluation stops after `EvaluationContext::maxElements` (20 000) elements per render and reports
-  `tree-too-large` (SPEC_NOTES D14);
-- `Renderer.maxNodes` (2 000) caps the delegates one response creates (D15);
-- `openui-parse` streams its JSON, so a huge result never sits in memory.
+| Layer | Limit | Past it |
+| --- | --- | --- |
+| Materialization (parser) | 250 000 weight units per parse; the 500-statement report needs ~5 000 | one `program-too-large` issue; the rest is null (SPEC_NOTES D17) |
+| Evaluation | 20 000 elements, 500 000 steps, values of weight ≤ 2 000 000 per render (`RendererOptions::limits`); a 1 000-row table takes 43 000 steps | one `tree-too-large` or `evaluation-too-large` runtime error (D14, D17) |
+| Renderer | `maxNodes` 2 000 delegates, `maxTextLength` 20 000 characters shown per string | a render error; long text ends in "…" (D15) |
+| JSON made from values with shared parts | 16 MiB (`json::kMaxSharedText`): query arguments, an action's item context, `jsonToOpenUI`, values handed to QML | the query fails alone (D18), the action is not sent, `std::length_error`, null (D16) |
+| `openui-parse` | `--max-output` 512 MiB of JSON | exit 4; JSONL answers `result-too-large` (D16) |
+
+Weight is a value's size with shared parts counted each time they appear: 1 per node, 1 per 16
+bytes of a string. Every array, object and element records it when made, so checking is free.
+Shared parts are also why walking, printing and comparing visit each node once (D16): those used
+to be exponential too, in lang-core as well.
+
+The materialization budget counts what lang-core would build, not what is built. While a
+response streams, its newest statement refers to one that has not arrived, and lang-core
+materializes everything above it again at every use; here each statement is materialized once
+per context and reused with what it reported (D17), so a chunk of even a pathological response
+costs a few milliseconds at most.
 
 ## Tracing
 

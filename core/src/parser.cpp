@@ -579,8 +579,8 @@ ParseResultPtr buildResult(const StmtMap& stmtMap, bool wasIncomplete, std::size
         }
     }
 
-    std::unordered_map<std::string, AstPtr> syms;
-    for (const auto& [id, s] : stmtMap.items()) syms[id] = s->expr;
+    Syms syms;
+    for (const auto& [id, s] : stmtMap.items()) syms[id] = {s->expr, syms.size()};
 
     auto result = std::make_shared<ParseResult>();
     std::vector<std::string> unres;
@@ -600,11 +600,13 @@ ParseResultPtr buildResult(const StmtMap& stmtMap, bool wasIncomplete, std::size
     ctx.errors = &errors;
     ctx.unres = &unres;
     ctx.partial = wasIncomplete;
+    ctx.referenceMemo = tReferenceMemo;
+    ctx.maxWork = tMaxWork;
     if (entry) ctx.currentStatementId = entry->first;
     ctx.unreached = &unreached;
 
     if (entry) {
-        const Value materialized = materializeValue(syms[entry->first], ctx);
+        const Value materialized = materializeValue(syms[entry->first].expr, ctx);
         if (materialized.isElement()) {
             result->root = withStatementId(materialized.elementPtr(), entry->first);
         } else if (materialized.isAst()) {
@@ -706,13 +708,13 @@ ParseResultPtr buildResult(const StmtMap& stmtMap, bool wasIncomplete, std::size
         while (node && node->k == AstKind::Ref && !seen.count(node->name)) {
             seen.insert(node->name);
             auto it = syms.find(node->name);
-            node = it == syms.end() ? nullptr : it->second.get();
+            node = it == syms.end() ? nullptr : it->second.expr.get();
         }
         return isComponentCall(node);
     };
     if (!entry)
         noRoot("missing");
-    else if (!result->root && !result->rootExpression && !resolvesToComponentCall(syms[entry->first]))
+    else if (!result->root && !result->rootExpression && !resolvesToComponentCall(syms[entry->first].expr))
         noRoot("not-component");
     else if (entry->second)
         noRoot(result->root ? "fallback" : "missing");

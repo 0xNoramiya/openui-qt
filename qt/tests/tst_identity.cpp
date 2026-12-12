@@ -2,11 +2,15 @@
 // Identity stability: while a response streams in, no delegate that already exists is ever
 // recreated, and an input the user is typing into keeps its focus, text and cursor.
 #include <QtQml/qqmlextensionplugin.h>
+#include <QQmlPropertyMap>
 #include <QQuickItem>
 #include <QQuickView>
 #include <QSignalSpy>
 #include <QTest>
 #include <functional>
+
+#include "openui/qt/node.h"
+#include "openui/qt/renderer.h"
 
 Q_IMPORT_QML_PLUGIN(OpenUIPlugin)
 
@@ -191,6 +195,37 @@ private slots:
         QQuickItem* select = item(*view, "root.children[#pick]");
         QVERIFY(select);
         QCOMPARE(select->property("options").toList().size(), 3);
+    }
+
+    /// Strings past Renderer.maxTextLength reach components cut and ending in "…" (Qt takes seconds
+    /// to lay out very long text); the state keeps the full value. 0 turns the limit off.
+    void longTextIsShortenedForDisplayOnly() {
+        const QString text(30000, QLatin1Char('x'));
+        const QString program = QStringLiteral("$t = \"%1\"\nroot = Stack([TextContent($t)])\n").arg(text);
+        QObject* r = renderer(*view);
+        auto shown = [&]() -> QString {
+            QStringList keys;
+            QMetaObject::invokeMethod(r, "nodeKeys", Q_RETURN_ARG(QStringList, keys));
+            for (const QString& key : std::as_const(keys)) {
+                OpenUINode* node = nullptr;
+                QMetaObject::invokeMethod(r, "nodeByKey", Q_RETURN_ARG(OpenUINode*, node), Q_ARG(QString, key));
+                if (node && node->property("typeName").toString() == QStringLiteral("TextContent")) {
+                    auto* props = node->property("props").value<QQmlPropertyMap*>();
+                    if (props) return props->value(QStringLiteral("text")).toString();
+                }
+            }
+            return {};
+        };
+        QCOMPARE(r->property("maxTextLength").toInt(), 20000);
+        setResponse(*view, program, false);
+        const QString cut = shown();
+        QCOMPARE(cut.size(), 20001);
+        QVERIFY(cut.endsWith(QChar(0x2026)));
+        QCOMPARE(r->property("state").toMap().value(QStringLiteral("$t")).toString().size(), 30000);
+
+        r->setProperty("maxTextLength", 0);
+        setResponse(*view, program + QStringLiteral("\n"), false);
+        QCOMPARE(shown().size(), 30000);
     }
 
 private:

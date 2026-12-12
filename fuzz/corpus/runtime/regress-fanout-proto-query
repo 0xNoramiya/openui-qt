@@ -1,0 +1,2 @@
+root = Stack([TextContent("hi")])
+q = Query(@constructor(), {}, {rows: []})

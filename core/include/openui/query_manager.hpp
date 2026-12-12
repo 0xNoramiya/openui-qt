@@ -27,6 +27,9 @@ struct QueryNode {
     Value refreshInterval;
     bool complete = true;
     std::vector<std::string> waitFor;
+    /// Set when the query's tool, args, defaults or refresh interval could not be evaluated: the
+    /// query does not run and reports this as its error (docs/SPEC_NOTES.md D18).
+    std::optional<std::string> evalError;
 };
 
 struct MutationNode {

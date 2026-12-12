@@ -20,9 +20,10 @@ struct Element;
 struct ActionPlan;
 struct Binding;
 class Value;
+class Array;
 
 using AstPtr = std::shared_ptr<const Ast>;
-using Array = std::vector<Value>;
+
 using ArrayPtr = std::shared_ptr<const Array>;
 using ObjectPtr = std::shared_ptr<const Object>;
 using ElementPtr = std::shared_ptr<const Element>;
@@ -108,6 +109,20 @@ private:
     Storage v_;
 };
 
+/// A JavaScript array: a vector of values that also carries its weight (see valueWeight) once
+/// makeArray has wrapped it.
+class Array : public std::vector<Value> {
+public:
+    using std::vector<Value>::vector;
+    Array() = default;
+    Array(std::vector<Value> v) : std::vector<Value>(std::move(v)) {}  // NOLINT(google-explicit-constructor)
+
+private:
+    friend Value makeArray(Array a);
+    friend std::size_t valueWeight(const Value& v);
+    std::size_t weight_ = 1;
+};
+
 /// An ordered string-keyed map with JavaScript property order: array-index keys ("0", "12", ...)
 /// first in ascending numeric order, then other keys in insertion order. Setting an existing key
 /// keeps its position.
@@ -131,8 +146,12 @@ public:
     [[nodiscard]] std::vector<std::string> keys() const;
 
 private:
+    friend Value makeObject(Object o);
+    friend ElementPtr makeElement(Element e);
+    friend std::size_t valueWeight(const Value& v);
     std::vector<Entry> entries_;
     std::size_t indexKeys_ = 0;  // entries_[0, indexKeys_) are array-index keys, sorted
+    std::size_t weight_ = 1;     // set by makeObject / makeElement
 };
 
 /// True for canonical array-index strings: "0" or a non-zero-leading decimal below 2^32 - 1.
@@ -147,6 +166,8 @@ struct Element {
     bool partial = false;
     /// lang-core's `hasDynamicProps`; nullopt means "unknown, treat as dynamic".
     std::optional<bool> hasDynamicProps;
+    /// Set by makeElement (see valueWeight).
+    std::size_t weight = 1;
 };
 
 /// One step of an action plan (lang-core `ActionStep`).
@@ -187,5 +208,16 @@ struct Binding {
 Value makeArray(Array a);
 Value makeObject(Object o);
 ElementPtr makeElement(Element e);
+
+/// The size of a value with every shared part counted each time it appears: 1 per scalar, 1 per
+/// 16 bytes of a string, and a container's own 1 plus its members'. Computed when a container is
+/// made, so this is O(1). Values share parts freely, so a value a few nodes big can stand for an
+/// exponentially larger tree; the core bounds this weight wherever a program can multiply it
+/// (docs/SPEC_NOTES.md D17), and anything that expands a value can check it first.
+std::size_t valueWeight(const Value& v);
+/// Sum of two weights, saturating instead of wrapping.
+inline std::size_t addWeight(std::size_t a, std::size_t b) {
+    return b > SIZE_MAX - a ? SIZE_MAX : a + b;
+}
 
 }  // namespace openui

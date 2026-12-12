@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <unordered_set>
 
 #include "openui/ast.hpp"
 #include "openui/json.hpp"
@@ -12,13 +13,35 @@ namespace openui {
 Value::Value(Array a) : v_(std::make_shared<const Array>(std::move(a))) {}
 Value::Value(Object o) : v_(std::make_shared<const Object>(std::move(o))) {}
 
+std::size_t valueWeight(const Value& v) {
+    if (v.isString()) return 1 + v.asString().size() / 16;
+    if (v.isArray()) return v.asArray().weight_;
+    if (v.isObject()) return v.asObject().weight_;
+    if (v.isElement()) return v.asElement().weight;
+    return 1;
+}
+
+namespace {
+std::size_t membersWeight(const Object& o) {
+    std::size_t w = 1;
+    for (const auto& [k, v] : o.entries()) w = addWeight(w, addWeight(1 + k.size() / 16, valueWeight(v)));
+    return w;
+}
+}  // namespace
+
 Value makeArray(Array a) {
+    std::size_t w = 1;
+    for (const auto& x : a) w = addWeight(w, valueWeight(x));
+    a.weight_ = w;
     return Value(std::make_shared<const Array>(std::move(a)));
 }
 Value makeObject(Object o) {
+    o.weight_ = membersWeight(o);
     return Value(std::make_shared<const Object>(std::move(o)));
 }
 ElementPtr makeElement(Element e) {
+    e.props.weight_ = membersWeight(e.props);
+    e.weight = addWeight(1, e.props.weight_);
     return std::make_shared<const Element>(std::move(e));
 }
 
@@ -100,9 +123,10 @@ bool deepEq(const Value& a, const Value& b) {
                p.partial == q.partial && p.hasDynamicProps == q.hasDynamicProps && objectsDeepEqual(p.props, q.props);
     }
     // AST nodes, plans and bindings: equal when their JSON forms are (two parses build equal but
-    // distinct nodes).
+    // distinct nodes). Compared without printing: a materialized expression's text can be
+    // exponentially longer than its nodes.
     if (x.strictEquals(y)) return true;
-    return json::stringify(x) == json::stringify(y);
+    return json::samePrintedForm(x, y);
 }
 
 }  // namespace
@@ -212,15 +236,24 @@ AstPtr Ast::boolean_(bool v) {
 }
 
 namespace {
+// A materialized expression shares nodes: a catalog call's mappedProps hold the very nodes in its
+// args, and an inlined reference appears wherever it is used. lang-core's walkAST visits a node
+// once per path, which is exponential in the nesting depth (SPEC_NOTES D16); this visits each node
+// once. Every caller collects into a set or an any/all flag, and a node seen again has its whole
+// subtree seen already, so the first-visit order, and with it every result, is unchanged.
+//
+// Only a node with more than one owner can be reached twice (each parent holds a pointer to it),
+// so only those are recorded: a statement's own tree is walked without any bookkeeping.
 template <class Node, class Fn>
-void walkImpl(Node& node, const Fn& visit) {
+void walkImpl(Node& node, const Fn& visit, std::unordered_set<const Ast*>& seen) {
     visit(node);
     auto child = [&](const AstPtr& p) {
         if (!p) return;
+        if (p.use_count() > 1 && !seen.insert(p.get()).second) return;
         if constexpr (std::is_const_v<Node>) {
-            walkImpl(*p, visit);
+            walkImpl(*p, visit, seen);
         } else {
-            walkImpl(const_cast<Ast&>(*p), visit);
+            walkImpl(const_cast<Ast&>(*p), visit, seen);
         }
     };
     switch (node.k) {
@@ -259,10 +292,12 @@ void walkImpl(Node& node, const Fn& visit) {
 }  // namespace
 
 void walkAst(const Ast& node, const std::function<void(const Ast&)>& visit) {
-    walkImpl(node, visit);
+    std::unordered_set<const Ast*> seen;
+    walkImpl(node, visit, seen);
 }
 void walkAstMut(Ast& node, const std::function<void(Ast&)>& visit) {
-    walkImpl(node, visit);
+    std::unordered_set<const Ast*> seen;
+    walkImpl(node, visit, seen);
 }
 
 AstPtr toLiteralAst(const Value& value) {

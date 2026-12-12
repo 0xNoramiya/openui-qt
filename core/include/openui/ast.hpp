@@ -68,7 +68,8 @@ struct Ast {
 /// Mutable node while building; frozen into an AstPtr.
 using AstMut = std::shared_ptr<Ast>;
 
-/// Pre-order walk over a node and its children (args, mappedProps, elements, operands).
+/// Pre-order walk over a node and its children (args, mappedProps, elements, operands). A node
+/// reachable along several paths (shared subtrees of a materialized expression) is visited once.
 void walkAst(const Ast& node, const std::function<void(const Ast&)>& visit);
 /// Mutable walk (used to stamp component ids once per statement).
 void walkAstMut(Ast& node, const std::function<void(Ast&)>& visit);

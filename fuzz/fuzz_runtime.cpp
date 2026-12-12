@@ -27,6 +27,11 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
     o.library = library();
     o.scheduler = scheduler;
     o.toolProvider = [tools]() -> std::shared_ptr<openui::ToolProvider> { return tools; };
+    // Every render may evaluate up to the limits (D17), several renders per input: smaller ones
+    // keep each input fast under the sanitizers, through the same code (the defaults are tested
+    // in limits_test).
+    o.limits.maxSteps = 20000;
+    o.limits.maxWeight = 200000;
     openui::RendererRuntime rt(o);
     const std::string half = text.substr(0, text.size() / 2);
     rt.render(&half, true);

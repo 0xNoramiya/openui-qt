@@ -12,13 +12,17 @@
 // --fuzz         split the input at random code-point boundaries (seeded) and stream them.
 // --trace        print one JSON line per chunk (the intermediate results), then the final one.
 // --check-stream exit 3 when the final streamed result differs from the one-shot parse.
+// --max-output   stop and exit 4 once the output passes N bytes (default 512 MiB). A materialized
+//                expression shares subtrees, so its JSON can be exponentially longer than the
+//                program; lang-core's JSON.stringify throws "Invalid string length" on those.
 // --jsonl        batch mode for the conformance harness: each stdin line is a request
 //                  {"op":"parse","input":S,"chunks"?:[S],"trace"?:B}  → {"result":R,"trace"?:[R]}
 //                  {"op":"merge","existing":S,"patch":S}               → {"merged":S}
 //                  {"op":"message","raw":S,"streaming":B}               → {"message":M}
 //                  {"op":"bundle","response":S,"streaming":B}           → {"bundle":B}
 //                  {"op":"build","content":S,"context"?,"attributes"?,"end"?} → {"built":S}
-//                answered one line each, in order.
+//                answered one line each, in order. A result whose JSON passes 256 MiB is answered
+//                {"error":"result-too-large: …"}.
 
 #include <cstdio>
 #include <cstring>
@@ -40,7 +44,8 @@ namespace {
 int usage() {
     std::fputs(
         "usage: openui-parse [--library FILE] [--root NAME] [--input FILE]\n"
-        "                    [--chunks FILE | --chunk-size N | --fuzz SEED] [--trace] [--check-stream] [--compact]\n",
+        "                    [--chunks FILE | --chunk-size N | --fuzz SEED] [--trace] [--check-stream] [--compact]\n"
+        "                    [--max-output BYTES]\n",
         stderr);
     return 2;
 }
@@ -86,6 +91,8 @@ std::vector<std::string> splitRandom(const std::string& s, std::uint64_t seed) {
     }
     return out;
 }
+
+constexpr std::size_t kJsonlMaxBytes = std::size_t{256} << 20;
 
 int runJsonl(const std::shared_ptr<const openui::CompiledSchema>& compiled, const std::string& rootName) {
     using namespace openui;
@@ -148,7 +155,16 @@ int runJsonl(const std::shared_ptr<const openui::CompiledSchema>& compiled, cons
                 res.set("result", toValue(*batch.parse(r.get("input").isString() ? r.get("input").asString() : "")));
             }
         }
-        std::cout << json::stringify(makeObject(std::move(res))) << '\n' << std::flush;
+        // Bounded: the harness reads each answer as one line, and a result can print exponentially
+        // longer than its program.
+        std::ostringstream answer;
+        json::StringifyOptions bounded;
+        bounded.maxBytes = kJsonlMaxBytes;
+        if (json::write(answer, makeObject(std::move(res)), bounded))
+            std::cout << answer.view();
+        else
+            std::cout << R"({"error":"result-too-large: its JSON is over 256 MiB"})";
+        std::cout << '\n' << std::flush;
     }
     return 0;
 }
@@ -158,6 +174,7 @@ int runJsonl(const std::shared_ptr<const openui::CompiledSchema>& compiled, cons
 int main(int argc, char** argv) {
     std::string libraryPath, rootName, inputPath, chunksPath;
     std::size_t chunkSize = 0;
+    std::size_t maxOutput = std::size_t{512} << 20;
     bool jsonl = false;
     bool fuzz = false, trace = false, checkStream = false, compact = false, rootSet = false;
     std::uint64_t seed = 0;
@@ -196,6 +213,10 @@ int main(int argc, char** argv) {
             checkStream = true;
         } else if (a == "--jsonl") {
             jsonl = true;
+        } else if (a == "--max-output") {
+            const char* v = next();
+            if (!v) return usage();
+            maxOutput = std::stoull(v);
         } else if (a == "--compact") {
             compact = true;
         } else if (a == "-h" || a == "--help") {
@@ -268,6 +289,12 @@ int main(int argc, char** argv) {
 
     openui::json::StringifyOptions opts;
     opts.indent = compact || trace ? 0 : 2;
+    opts.maxBytes = maxOutput;
+    auto tooLarge = [&] {
+        std::cout << '\n' << std::flush;
+        std::fprintf(stderr, "openui-parse: output passed --max-output (%zu bytes); stopped\n", maxOutput);
+        return 4;
+    };
     const openui::Parser batch(compiled, rootName);
 
     openui::ParseResultPtr result;
@@ -276,7 +303,7 @@ int main(int argc, char** argv) {
         for (const auto& c : chunks) {
             auto r = sp.push(c);
             if (trace) {
-                openui::json::write(std::cout, openui::toValue(*r), opts);
+                if (!openui::json::write(std::cout, openui::toValue(*r), opts)) return tooLarge();
                 std::cout << '\n';
             }
         }
@@ -287,7 +314,7 @@ int main(int argc, char** argv) {
     // Streamed: a small program can materialize to an exponentially larger tree (references that
     // fan out), so the output is never held in memory as one string.
     const openui::Value outValue = openui::toValue(*result);
-    openui::json::write(std::cout, outValue, opts);
+    if (!openui::json::write(std::cout, outValue, opts)) return tooLarge();
     std::cout << '\n';
 
     if (checkStream && streaming) {

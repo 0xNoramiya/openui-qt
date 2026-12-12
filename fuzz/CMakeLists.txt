@@ -7,6 +7,7 @@ foreach(t parse stream message merge json runtime)
   target_compile_options(fuzz_${t} PRIVATE -fsanitize=fuzzer)
   target_link_options(fuzz_${t} PRIVATE -fsanitize=fuzzer)
   target_compile_definitions(fuzz_${t} PRIVATE OPENUI_LIBRARY_JSON="${PROJECT_SOURCE_DIR}/library/openui.json")
+  target_include_directories(fuzz_${t} PRIVATE ${PROJECT_SOURCE_DIR}/core/src)
 endforeach()
 # The core itself is instrumented for coverage.
 target_compile_options(openui_core PRIVATE -fsanitize=fuzzer-no-link)

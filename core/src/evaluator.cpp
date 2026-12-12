@@ -546,9 +546,12 @@ Value evaluatePropInline(const Value& value, const EvaluationContext& ctx, const
 
 /// Spends one unit of the element budget; false when it is used up (the element is not expanded).
 bool spendElement(const EvaluationContext& ctx) {
-    if (!ctx.elementBudget) return true;
-    if (*ctx.elementBudget == 0) return false;
-    --*ctx.elementBudget;
+    if (!ctx.budget || !ctx.budget->elementsLimited) return true;
+    if (ctx.budget->elements == 0) {
+        ctx.budget->elementsExhausted = true;
+        return false;
+    }
+    --ctx.budget->elements;
     return true;
 }
 
@@ -583,13 +586,17 @@ Value evaluateLazyBuiltin(const std::string& name, const std::vector<AstPtr>& ar
         var = args[1]->str;
     if (var.empty()) return makeArray({});
     const AstPtr& tpl = args[2];
+    // Shared, not copied: a context is copied for every item and every element below it, and a
+    // copied resolver would copy the whole chain of enclosing @Each resolvers with it (O(depth)
+    // per copy; found by fuzzing with 14 nested @Each).
+    const auto parent = std::make_shared<const std::function<Value(const std::string&)>>(ctx.resolveRef);
     Array out;
     for (const auto& item : arr.asArray()) {
         const AstPtr substituted = substituteRef(tpl, var, item);
         EvaluationContext child = ctx;
-        child.resolveRef = [&item, &var, parent = ctx.resolveRef](const std::string& ref) -> Value {
+        child.resolveRef = [&item, &var, parent](const std::string& ref) -> Value {
             if (ref == var) return item;
-            return parent(ref);
+            return (*parent)(ref);
         };
         Value result = evaluate(substituted, child, schema);
         if (schema && result.isElement()) result = Value(evaluateElementInline(result.elementPtr(), child, *schema));
@@ -610,7 +617,48 @@ PlanPtr ownSteps(const PlanPtr& plan) {
     return out;
 }
 
+namespace {
+Value evaluateNode(const AstPtr& nodePtr, const EvaluationContext& ctx, const SchemaContext* schema);
+
+[[noreturn]] void stopTooLarge(const EvaluationContext& ctx, const std::string& message) {
+    ctx.budget->tooLarge = true;
+    throw EvaluationTooLarge(message);
+}
+}  // namespace
+
+EvaluationContext withBudget(const EvaluationContext& ctx) {
+    EvaluationContext c = ctx;
+    if (!c.budget) {
+        auto b = std::make_shared<EvaluationBudget>();
+        b->elements = c.maxElements;
+        b->elementsLimited = c.maxElements != 0;
+        b->steps = c.maxSteps;
+        b->stepsLimited = c.maxSteps != 0;
+        c.budget = std::move(b);
+    }
+    return c;
+}
+
 Value evaluate(const AstPtr& nodePtr, const EvaluationContext& ctx, const SchemaContext* schema) {
+    if (!ctx.budget) return evaluate(nodePtr, withBudget(ctx), schema);
+    EvaluationBudget& budget = *ctx.budget;
+    if (budget.tooLarge) throw EvaluationTooLarge("evaluation stopped: it is too large");
+    if (budget.stepsLimited) {
+        if (budget.steps == 0)
+            stopTooLarge(ctx, "evaluation takes more than " + std::to_string(ctx.maxSteps) +
+                                  " steps (statements that reference each other repeatedly, or nested @Each, "
+                                  "multiply it)");
+        --budget.steps;
+    }
+    Value value = evaluateNode(nodePtr, ctx, schema);
+    if (ctx.maxWeight && valueWeight(value) > ctx.maxWeight)
+        stopTooLarge(ctx, "a value is larger than " + std::to_string(ctx.maxWeight) +
+                              " (statements that reference each other repeatedly multiply it)");
+    return value;
+}
+
+namespace {
+Value evaluateNode(const AstPtr& nodePtr, const EvaluationContext& ctx, const SchemaContext* schema) {
     if (!nodePtr) return Value();
     const Ast& node = *nodePtr;
     switch (node.k) {
@@ -720,9 +768,15 @@ Value evaluate(const AstPtr& nodePtr, const EvaluationContext& ctx, const Schema
             const Value right = evaluate(node.b, ctx);
             const std::string& op = node.op;
             if (op == "+") {
-                if (left.isString() || right.isString())
-                    return (left.isNullish() ? std::string() : js::toString(left)) +
-                           (right.isNullish() ? std::string() : js::toString(right));
+                if (left.isString() || right.isString()) {
+                    std::string l = left.isNullish() ? std::string() : js::toString(left);
+                    const std::string r = right.isNullish() ? std::string() : js::toString(right);
+                    // Checked before the copy: doubling a string a few dozen times is terabytes.
+                    if (ctx.maxWeight && (l.size() + r.size()) / 16 >= ctx.maxWeight)
+                        stopTooLarge(ctx, "a string is longer than " + std::to_string(ctx.maxWeight * 16) + " bytes");
+                    l += r;
+                    return l;
+                }
                 return js::toNumber(left) + js::toNumber(right);
             }
             if (op == "-") return js::toNumber(left) - js::toNumber(right);
@@ -776,8 +830,12 @@ Value evaluate(const AstPtr& nodePtr, const EvaluationContext& ctx, const Schema
     return nullptr;
 }
 
-ElementPtr evaluateElementProps(const ElementPtr& el, const EvaluationContext& ctx, const SchemaContext& schema,
+}  // namespace
+
+ElementPtr evaluateElementProps(const ElementPtr& el, const EvaluationContext& ctxIn, const SchemaContext& schema,
                                 std::vector<OpenUIError>* errors) {
+    if (!ctxIn.budget) return evaluateElementProps(el, withBudget(ctxIn), schema, errors);
+    const EvaluationContext& ctx = ctxIn;
     if (el->hasDynamicProps && !*el->hasDynamicProps) return el;
     if (!spendElement(ctx)) return emptied(el);
     std::string key;
@@ -815,6 +873,9 @@ ElementPtr evaluateElementProps(const ElementPtr& el, const EvaluationContext& c
                               };
                               return self(v, r);
                           }));
+        } catch (const EvaluationTooLarge&) {
+            // Reported once, by evaluateRoot. The raw value may itself be the oversized expression.
+            props.set(k, nullptr);
         } catch (const std::exception& e) {
             props.set(k, value);
             report(e.what());
@@ -831,11 +892,23 @@ ElementPtr evaluateRootImpl(const ParseResult& result, const EvaluationContext& 
 
 ElementPtr evaluateRoot(const ParseResult& result, const EvaluationContext& ctxIn, const SchemaContext& schema,
                         std::vector<OpenUIError>* errors) {
-    if (ctxIn.maxElements == 0 || ctxIn.elementBudget) return evaluateRootImpl(result, ctxIn, schema, errors);
-    EvaluationContext ctx = ctxIn;
-    ctx.elementBudget = std::make_shared<std::size_t>(ctx.maxElements);
-    ElementPtr root = evaluateRootImpl(result, ctx, schema, errors);
-    if (*ctx.elementBudget == 0 && errors) {
+    const EvaluationContext ctx = withBudget(ctxIn);
+    ElementPtr root;
+    try {
+        root = evaluateRootImpl(result, ctx, schema, errors);
+    } catch (const EvaluationTooLarge&) {
+        root = nullptr;  // outside any prop (a root expression): nothing to show
+    }
+    if (ctx.budget->tooLarge && errors) {
+        OpenUIError e;
+        e.source = "runtime";
+        e.code = "evaluation-too-large";
+        e.message = "Evaluation stopped: it exceeds " + std::to_string(ctx.maxSteps) + " steps or a value exceeds " +
+                    std::to_string(ctx.maxWeight) + " in size; the affected props are not evaluated";
+        e.hint = "Statements that reference each other repeatedly multiply the work; reference each part once";
+        errors->push_back(std::move(e));
+    }
+    if (ctx.budget->elementsExhausted && errors) {
         OpenUIError e;
         e.source = "runtime";
         e.code = "tree-too-large";

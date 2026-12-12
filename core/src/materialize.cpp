@@ -2,6 +2,8 @@
 #include "materialize.hpp"
 
 #include <algorithm>
+#include <bit>
+#include <cstdint>
 
 #include "openui/js.hpp"
 #include "openui/json.hpp"
@@ -121,6 +123,7 @@ void pushIssue(MatCtx& ctx, const std::string& component, const std::string& pat
     e.message = message;
     e.statementId = ctx.currentStatementId;
     e.warning = warning;
+    ctx.log({{}, e, nullptr});
     ctx.errors->push_back(std::move(e));
 }
 
@@ -399,13 +402,92 @@ AstPtr makePh(const std::string& name) {
     return a;
 }
 
+// A node's share of the budget, in valueWeight's units (a string literal counts its bytes).
+std::size_t nodeWeight(const Ast& node) {
+    return node.k == AstKind::Str ? 1 + node.str.size() / 16 : 1;
+}
+
+// Spends `n` units of the materialization budget; false once it is used up (D17).
+bool spend(MatCtx& ctx, std::size_t n) {
+    if (ctx.overBudget) return false;
+    ctx.work = n > SIZE_MAX - ctx.work ? SIZE_MAX : ctx.work + n;
+    if (ctx.maxWork == 0 || ctx.work <= ctx.maxWork) return true;
+    ctx.overBudget = true;
+    pushIssue(ctx, "", "", "program-too-large",
+              "The program materializes to more than " + std::to_string(ctx.maxWork) +
+                  " nodes (statements that reference each other repeatedly multiply it); the rest is dropped");
+    return false;
+}
+
+// Reports again what a memoized statement reported (MatCtx::Memo), depth first and in order.
+void replay(const MatCtx::Replay& r, MatCtx& ctx) {
+    std::vector<std::pair<const MatCtx::Replay*, std::size_t>> stack{{&r, 0}};
+    while (!stack.empty()) {
+        auto& [cur, i] = stack.back();
+        if (i == cur->pieces.size()) {
+            stack.pop_back();
+            continue;
+        }
+        const MatCtx::Replay::Piece& p = cur->pieces[i++];
+        if (p.nested)
+            stack.emplace_back(p.nested.get(), 0);
+        else if (p.error) {
+            if (ctx.errors) ctx.errors->push_back(*p.error);
+        } else
+            ctx.unres->push_back(p.unres);
+    }
+}
+
+using Keys = MatCtx::Keys;
+
+// The key of a statement in ctx.syms in `value:` or `expr:` mode.
+std::size_t keyOf(MatCtx& ctx, const Sym& sym, bool valueMode) {
+    if (ctx.keyWords == 0) {
+        ctx.keyWords = (2 * ctx.syms->size() + 63) / 64;
+        ctx.visitedKeys.assign(ctx.keyWords, 0);
+        ctx.resolvedKeys.assign(ctx.keyWords, 0);
+        ctx.memoSets.reserve(2 * ctx.syms->size() * ctx.keyWords);  // a set per statement and mode
+    }
+    return 2 * sym.index + (valueMode ? 1 : 0);
+}
+void setKey(std::uint64_t* k, std::size_t i) {
+    k[i / 64] |= std::uint64_t{1} << (i % 64);
+}
+void clearKey(std::uint64_t* k, std::size_t i) {
+    k[i / 64] &= ~(std::uint64_t{1} << (i % 64));
+}
+void addKeys(std::uint64_t* into, const std::uint64_t* k, std::size_t words) {
+    for (std::size_t i = 0; i < words; ++i) into[i] |= k[i];
+}
+std::size_t countResolved(const MatCtx& ctx, const std::uint64_t* touched) {
+    std::size_t n = 0;
+    for (std::size_t i = 0; i < ctx.keyWords; ++i) n += std::popcount(touched[i] & ctx.resolvedKeys[i]);
+    return n;
+}
+// Whether materializing the statement again now would come out as `m` did (MatCtx::Memo).
+bool appliesNow(const MatCtx& ctx, const MatCtx::Memo& m) {
+    const std::uint64_t* touched = ctx.memoSet(m.touched);
+    const std::uint64_t* hits = ctx.memoSet(m.hits);
+    for (std::size_t i = 0; i < ctx.keyWords; ++i)
+        if ((touched[i] & ctx.visitedKeys[i]) != hits[i]) return false;
+    return countResolved(ctx, touched) == m.resolvedSeen;
+}
+
 Value resolveRef(const std::string& name, MatCtx& ctx, bool valueMode) {
+    if (ctx.overBudget) return valueMode ? Value(nullptr) : Value(Ast::null());
     auto it = ctx.syms->find(name);
-    if (ctx.visited.count(name) || it == ctx.syms->end()) {
+    const bool cycle = it != ctx.syms->end() && ctx.visited.count(name);
+    std::size_t key = 0;
+    if (it != ctx.syms->end()) {
+        key = keyOf(ctx, it->second, valueMode);
+        if (!ctx.frames.empty()) setKey(ctx.innermostTouched(), key);
+    }
+    if (cycle || it == ctx.syms->end()) {
         ctx.unres->push_back(name);
+        ctx.log({name, std::nullopt, nullptr});
         return valueMode ? Value(nullptr) : Value(makePh(name));
     }
-    const AstPtr& target = it->second;
+    const AstPtr& target = it->second.expr;
     if (ctx.unreached) ctx.unreached->erase(name);
     if (target->k == AstKind::Comp && isReservedCall(target->name)) {
         auto r = std::make_shared<Ast>();
@@ -414,19 +496,83 @@ Value resolveRef(const std::string& name, MatCtx& ctx, bool valueMode) {
         r->refType = target->name == "Mutation" ? "mutation" : "query";
         return Value(AstPtr(r));
     }
-    const std::string key = (valueMode ? "value:" : "expr:") + name;
-    if (auto m = ctx.memo.find(key); m != ctx.memo.end()) return m->second;
+    MatCtx::MemoSlot& slot = ctx.memo[(valueMode ? "value:" : "expr:") + name];
+    const MatCtx::Memo* hit = slot.resolved ? &*slot.resolved : nullptr;
+    if (!hit && !ctx.referenceMemo)
+        for (const auto& m : slot.conditional)
+            if (appliesNow(ctx, m)) {
+                hit = &m;
+                break;
+            }
+    if (hit) {
+        if (!spend(ctx, hit->work)) return valueMode ? Value(nullptr) : Value(Ast::null());
+        if (hit->replay) {
+            replay(*hit->replay, ctx);
+            ctx.log({{}, std::nullopt, hit->replay});
+        }
+        if (!ctx.frames.empty()) addKeys(ctx.innermostTouched(), ctx.memoSet(hit->touched), ctx.keyWords);
+        return hit->value;
+    }
     ctx.visited.insert(name);
+    setKey(ctx.visitedKeys.data(), key & ~std::size_t{1});
+    setKey(ctx.visitedKeys.data(), key | 1);
     struct Unvisit {
         MatCtx& c;
         const std::string& n;
-        ~Unvisit() { c.visited.erase(n); }
-    } unvisit{ctx, name};
+        std::size_t k;
+        ~Unvisit() {
+            c.visited.erase(n);
+            clearKey(c.visitedKeys.data(), k & ~std::size_t{1});
+            clearKey(c.visitedKeys.data(), k | 1);
+        }
+    } unvisit{ctx, name, key};
     return withStatement(ctx, name, [&] {
         const std::size_t before = ctx.unres->size();
+        const std::size_t workBefore = ctx.work;
+        ctx.frames.emplace_back();
+        ctx.touchedSets.resize(ctx.frames.size() * ctx.keyWords, 0);  // zeroed: it was cut back at the last pop
+        struct Unwind {                                               // when materializing throws
+            MatCtx& c;
+            bool done = false;
+            ~Unwind() {
+                if (done) return;
+                c.frames.pop_back();
+                c.touchedSets.resize(c.frames.size() * c.keyWords);
+            }
+        } unwind{ctx};
         Value value = valueMode ? materializeValue(target, ctx) : Value(materializeExpr(target, ctx));
         if (valueMode && value.isElement()) value = Value(withStatementId(value.elementPtr(), name));
-        if (ctx.unres->size() == before) ctx.memo[key] = value;
+        const std::uint64_t* touched = ctx.innermostTouched();
+        MatCtx::Memo m{value, ctx.work - workBefore, nullptr, ctx.memoSets.size(), 0, 0};
+        ctx.memoSets.insert(ctx.memoSets.end(), touched, touched + ctx.keyWords);
+        MatCtx::Frame frame = std::move(ctx.frames.back());
+        ctx.frames.pop_back();
+        ctx.touchedSets.resize(ctx.frames.size() * ctx.keyWords);
+        unwind.done = true;
+        if (!ctx.frames.empty()) addKeys(ctx.innermostTouched(), ctx.memoSet(m.touched), ctx.keyWords);
+        if (ctx.unres->size() == before) {
+            // Resolved: kept for every later use, as in lang-core, where a hit reports nothing.
+            setKey(ctx.resolvedKeys.data(), key);
+            slot.resolved = std::move(m);  // unordered_map references survive rehashing
+            return value;
+        }
+        // Materialized again at each use in lang-core, so what it reported recurs, in an
+        // enclosing statement's repeat too.
+        auto done = std::make_shared<const MatCtx::Replay>(std::move(frame.log));
+        ctx.log({{}, std::nullopt, done});
+        if (ctx.referenceMemo || ctx.conditionalCount >= MatCtx::kMaxConditional ||
+            slot.conditional.size() >= MatCtx::kMaxConditionalPerStatement)
+            return value;
+        m.replay = std::move(done);
+        m.hits = ctx.memoSets.size();
+        for (std::size_t i = 0; i < ctx.keyWords; ++i)
+            ctx.memoSets.push_back(ctx.memoSets[m.touched + i] & ctx.visitedKeys[i]);
+        clearKey(ctx.memoSets.data() + m.hits,
+                 key & ~std::size_t{1});  // itself: being materialized wherever it is used
+        clearKey(ctx.memoSets.data() + m.hits, key | 1);
+        m.resolvedSeen = countResolved(ctx, ctx.memoSet(m.touched));
+        slot.conditional.push_back(std::move(m));
+        ++ctx.conditionalCount;
         return value;
     });
 }
@@ -524,6 +670,7 @@ AstPtr materializeLazyBuiltin(const Ast& node, MatCtx& ctx, const std::unordered
 }
 
 AstPtr materializeExprInternal(const AstPtr& nodePtr, MatCtx& ctx, const std::unordered_set<std::string>& scoped) {
+    if (!spend(ctx, nodeWeight(*nodePtr))) return Ast::null();
     const Ast& node = *nodePtr;
     auto rec = [&](const AstPtr& p) { return p ? materializeExprInternal(p, ctx, scoped) : p; };
     switch (node.k) {
@@ -601,6 +748,7 @@ AstPtr materializeExpr(const AstPtr& node, MatCtx& ctx) {
 }
 
 Value materializeValue(const AstPtr& nodePtr, MatCtx& ctx) {
+    if (!spend(ctx, nodeWeight(*nodePtr))) return nullptr;
     const Ast& node = *nodePtr;
     switch (node.k) {
         case AstKind::Ref:

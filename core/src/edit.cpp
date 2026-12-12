@@ -2,6 +2,7 @@
 #include "openui/edit.hpp"
 
 #include <algorithm>
+#include <stdexcept>
 #include <unordered_map>
 #include <unordered_set>
 
@@ -253,7 +254,10 @@ std::string serializeValue(const Value& value, const CompiledSchema& schema, Col
         return out + "]";
     }
     if (value.isObject() || value.isPlan() || value.isBinding()) {
-        // Plans and bindings print as the plain objects they are in lang-core.
+        // Plans and bindings print as the plain objects they are in lang-core. A plan prints its
+        // expressions, which share parts: bounded like every such text (D16).
+        if (!value.isObject() && !json::printsWithin(value, json::kMaxSharedText))
+            throw std::length_error("an action plan in the tree is more than 16 MiB as JSON");
         const Value obj = value.isObject() ? value : *json::parse(json::stringify(value));
         std::string out = "{";
         bool first = true;

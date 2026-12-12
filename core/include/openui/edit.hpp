@@ -26,7 +26,8 @@ std::string completeStatements(std::string_view text);
 std::string serializeAst(const Ast& node, const CompiledSchema& schema);
 
 /// Write an element tree back as a program (root first, then named children depth-first,
-/// then non-null state declarations).
+/// then non-null state declarations). Throws std::length_error for an action plan in the tree that
+/// prints to more than json::kMaxSharedText as JSON (its expressions share parts: D16).
 std::string jsonToOpenUI(const Element& root, const CompiledSchema& schema, const Object* stateDeclarations = nullptr);
 
 }  // namespace openui

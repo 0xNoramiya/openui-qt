@@ -514,6 +514,9 @@ struct RendererRuntime::Impl {
         // memo.context([queryManager]): a new evaluation context
         std::weak_ptr<QueryManager> weak = qm;
         ctx = EvaluationContext{};
+        ctx.maxElements = opt.limits.maxElements;
+        ctx.maxSteps = opt.limits.maxSteps;
+        ctx.maxWeight = opt.limits.maxWeight;
         ctx.getState = [this](const std::string& name) { return unwrapFieldValue(store.get(name)); };
         ctx.resolveRef = [weak](const std::string& name) -> Value {
             auto m = weak.lock();
@@ -725,8 +728,14 @@ struct RendererRuntime::Impl {
                          MutationNode n;
                          n.statementId = mn.statementId;
                          if (mn.toolAst) {
-                             const Value v = evaluate(mn.toolAst, ctx);
-                             n.toolName = v.isString() ? v.asString() : js::toString(v);
+                             // A failing tool expression leaves the name empty: firing it then
+                             // reports tool-not-found instead of aborting the whole commit (D18).
+                             try {
+                                 const Value v = evaluate(mn.toolAst, ctx);
+                                 n.toolName = v.isString() ? v.asString() : js::toString(v);
+                             } catch (const std::exception&) {
+                                 n.toolName.clear();
+                             }
                          }
                          nodes.push_back(std::move(n));
                      }

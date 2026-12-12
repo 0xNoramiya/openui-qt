@@ -54,8 +54,9 @@ TEST("message: keeps plain text byte for byte") {
 TEST("message: uses the last content and keeps non-JSON context as text") {
     const std::string raw =
         "]]>openui:content\nold\n]]>openui:context\n{}\n]]>openui:content?v=2\nnew\r\n]]>openui:context\n{\"a\":";
-    CHECK_EQ(shape(parseMessage(raw)),
-             N(R"({"content": "new", "context": "{\"a\":", "attributes": {"v": "2"}, "end": false})"));
+    // Outside the macro: MSVC's preprocessor misreads `\"` in a raw string inside a macro argument.
+    const char* expected = R"({"content": "new", "context": "{\"a\":", "attributes": {"v": "2"}, "end": false})";
+    CHECK_EQ(shape(parseMessage(raw)), N(expected));
 }
 
 TEST("message: holds back a marker line cut mid-stream") {

@@ -503,6 +503,92 @@ TEST("runtime: calls a query's tool once, re-renders with its result and reads a
     msg.unmount();
 }
 
+// D18: lang-core throws out of the commit when a query's tool or arguments fail to evaluate,
+// which here would cross the caller's event loop. The query reports it as its error instead,
+// and the rest of the response renders (found by fuzzing: `@constructor()` as the tool).
+TEST("runtime: a query whose tool expression throws fails alone, reported as a query error") {
+    const std::string program = "root = Stack([t])\nq = Query(@constructor(), {}, {n: 0})\nt = Text(\"shown\")";
+    std::vector<std::vector<OpenUIError>> reported;
+    RendererCallbacks cb;
+    cb.onError = [&](const std::vector<OpenUIError>& e) { reported.push_back(e); };
+    auto load = tool(R"({"n": 1})");
+    Headless msg(cb);
+    msg.update(program, false, Value(), provider({{"load", load}}));
+    msg.settled();
+    CHECK_EQ(textOf(msg.tree(), 0), "shown");
+    CHECK_EQ(load->calls, 0);
+    CHECK(!reported.empty() && reported.back().size() == 1);
+    if (reported.empty() || reported.back().size() != 1) return;
+    const auto& last = reported.back();
+    CHECK_EQ(last[0].code, "runtime-error");
+    CHECK_EQ(last[0].source, "query");
+    CHECK_EQ(last[0].statementId.value_or(""), "q");
+    CHECK(last[0].message.rfind("Query q could not be evaluated: ", 0) == 0);
+
+    // Fixed by the next edit: the query runs and its error is gone.
+    msg.update("root = Stack([t])\nq = Query(\"load\", {}, {n: 0})\nt = Text(\"n=\" + q.n)", false, Value(),
+               provider({{"load", load}}));
+    CHECK(msg.waitFor([&] { return textOf(msg.tree(), 0) == "n=1"; }));
+    CHECK(msg.waitFor([&] { return !reported.empty() && reported.back().empty(); }));
+    msg.unmount();
+}
+
+// D16: an action plan in a query's arguments prints its expressions, whose parts are shared (a
+// component call keeps its arguments twice, as `args` and `mappedProps`), so the text doubles
+// with every level of nesting. The cache key would be gigabytes; the query fails instead.
+TEST("runtime: a query whose arguments print past 16 MiB fails alone") {
+    std::string nested = "Text(\"x\")";
+    for (int i = 0; i < 28; ++i) nested = "Stack([" + nested + "])";
+    const std::string program = "root = Stack([t])\nq = Query(\"load\", {a: Action([@Set($v, -" + nested +
+                                ")])}, {n: 0})\nt = Text(\"shown\")\n$v = 0";
+    std::vector<std::vector<OpenUIError>> reported;
+    RendererCallbacks cb;
+    cb.onError = [&](const std::vector<OpenUIError>& e) { reported.push_back(e); };
+    auto load = tool(R"({"n": 1})");
+    Headless msg(cb);
+    msg.update(program, false, Value(), provider({{"load", load}}));
+    msg.settled();
+    CHECK_EQ(textOf(msg.tree(), 0), "shown");
+    CHECK_EQ(load->calls, 0);
+    CHECK(!reported.empty() && reported.back().size() == 1);
+    if (reported.empty() || reported.back().size() != 1) return;
+    CHECK_EQ(reported.back()[0].message,
+             "Query q could not be evaluated: its arguments, defaults or dependencies are more than 16 MiB as JSON");
+    msg.unmount();
+}
+
+TEST("runtime: RendererOptions::limits bound each render") {
+    // 4^5 items: within the default 500 000 steps, past 100.
+    std::string program = "root = Stack([x0])\n";
+    for (int i = 0; i < 5; ++i)
+        program += "x" + std::to_string(i) + " = @Each([1,2,3,4], \"v" + std::to_string(i) + "\", x" +
+                   std::to_string(i + 1) + ")\n";
+    program += "x5 = Text(\"e\")\n";
+    auto errorsWith = [&](EvaluationLimits limits) {
+        auto scheduler = std::make_shared<ManualScheduler>();
+        auto reported = std::make_shared<std::vector<OpenUIError>>();
+        RendererOptions o;
+        o.library = library();
+        o.scheduler = scheduler;
+        o.limits = limits;
+        o.callbacks = [reported] {
+            RendererCallbacks cb;
+            cb.onError = [reported](const std::vector<OpenUIError>& e) { *reported = e; };
+            return cb;
+        };
+        RendererRuntime rt(std::move(o));
+        rt.render(&program, false);
+        rt.mount();
+        scheduler->run();
+        rt.unmount();
+        return codes(*reported);
+    };
+    CHECK_EQ(errorsWith({}), "");
+    EvaluationLimits tight;
+    tight.maxSteps = 100;
+    CHECK_EQ(errorsWith(tight), "evaluation-too-large");
+}
+
 TEST("runtime: ignores updates after unmount") {
     int parseResults = 0;
     RendererCallbacks cb;

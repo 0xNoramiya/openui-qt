@@ -30,6 +30,8 @@ struct QueryEntry {
     bool waiting = false;
     std::vector<std::string> waitFor;
     std::optional<OpenUIError> error;
+    /// The error is from evaluating the statement (QueryNode::evalError), not from a fetch.
+    bool evalFailed = false;
 };
 
 struct MutationEntry {
@@ -389,6 +391,31 @@ struct QueryManager::Impl : std::enable_shared_from_this<Impl> {
         }
         for (const auto& node : queryNodes) {
             if (!node.complete) continue;
+            if (node.evalError) {
+                // Not run: its expression failed. Its error stands in for a result, so the rest of
+                // the response still renders (lang-core throws out of the whole commit here).
+                QueryEntry* q = query(node.statementId);
+                if (!q) {
+                    queries.emplace_back(node.statementId, QueryEntry{});
+                    q = query(node.statementId);
+                }
+                if (q->timer) {
+                    scheduler->stopTimer(*q->timer);
+                    q->timer.reset();
+                }
+                q->refreshInterval = 0;
+                q->toolName.clear();
+                OpenUIError e;
+                e.source = "query";
+                e.code = "runtime-error";
+                e.component = "Query";
+                e.statementId = node.statementId;
+                e.message = "Query " + node.statementId + " could not be evaluated: " + *node.evalError;
+                e.hint = "Check the Query's tool name and arguments";
+                q->error = std::move(e);
+                q->evalFailed = true;
+                continue;
+            }
             const std::string cacheKey = buildCacheKey(node.toolName, node.args, node.deps);
             if (QueryEntry* existing = query(node.statementId)) {
                 if (existing->cacheKey != cacheKey) existing->prevCacheKey = existing->cacheKey;
@@ -405,6 +432,10 @@ struct QueryManager::Impl : std::enable_shared_from_this<Impl> {
                 queries.emplace_back(node.statementId, std::move(q));
             }
             QueryEntry* q = query(node.statementId);
+            if (q->evalFailed) {
+                q->evalFailed = false;
+                q->error.reset();
+            }
             q->waitFor = node.waitFor;
             q->waiting = std::any_of(node.waitFor.begin(), node.waitFor.end(),
                                      [&](const std::string& dep) { return getData(dep).isUndefined(); });
@@ -615,20 +646,42 @@ void QueryManager::evaluateStatements(const std::vector<QueryStatementInfo>& sta
     d_->toNode = [context, extraDeps](const QueryStatementInfo& s) {
         QueryNode n;
         n.statementId = s.statementId;
-        n.toolName = s.toolAst ? toolNameOf(evaluate(s.toolAst, context)) : "";
-        Object deps;
-        for (const auto& ref : s.deps) deps.set(ref, context.getState(ref));
-        if (extraDeps) {
-            const Value extra = extraDeps(n.toolName);
-            if (extra.isObject())
-                for (const auto& [k, v] : extra.asObject().entries()) deps.set(k, v);
-        }
-        n.args = s.argsAst ? evaluate(s.argsAst, context) : Value(nullptr);
-        n.defaults = s.defaultsAst ? evaluate(s.defaultsAst, context) : Value(nullptr);
-        n.refreshInterval = s.refreshAst ? evaluate(s.refreshAst, context) : Value();
-        if (deps.size() > 0) n.deps = makeObject(std::move(deps));
         n.complete = s.complete;
         n.waitFor = s.waitFor;
+        try {
+            n.toolName = s.toolAst ? toolNameOf(evaluate(s.toolAst, context)) : "";
+        } catch (const std::exception& e) {
+            n.evalError = e.what();
+            return n;
+        }
+        auto fail = [&](std::string why) {
+            n.evalError = std::move(why);
+            n.args = Value(nullptr);
+            n.defaults = Value(nullptr);
+            n.deps = Value();
+            n.refreshInterval = Value();
+            return n;
+        };
+        try {
+            Object deps;
+            for (const auto& ref : s.deps) deps.set(ref, context.getState(ref));
+            if (extraDeps) {
+                const Value extra = extraDeps(n.toolName);
+                if (extra.isObject())
+                    for (const auto& [k, v] : extra.asObject().entries()) deps.set(k, v);
+            }
+            n.args = s.argsAst ? evaluate(s.argsAst, context) : Value(nullptr);
+            n.defaults = s.defaultsAst ? evaluate(s.defaultsAst, context) : Value(nullptr);
+            n.refreshInterval = s.refreshAst ? evaluate(s.refreshAst, context) : Value();
+            if (deps.size() > 0) n.deps = makeObject(std::move(deps));
+        } catch (const std::exception& e) {
+            return fail(e.what());
+        }
+        // They are kept as JSON (the cache key, the snapshot), and an action plan among them
+        // prints its expressions, which share parts: bounded like every such text (D16).
+        for (const Value* v : {&n.args, &n.defaults, &n.deps})
+            if (!json::printsWithin(*v, json::kMaxSharedText))
+                return fail("its arguments, defaults or dependencies are more than 16 MiB as JSON");
         return n;
     };
     d_->nodes.clear();

@@ -19,3 +19,5 @@ target_link_libraries(openui-unit-tests PRIVATE openui::core)
 target_include_directories(openui-unit-tests PRIVATE ${PROJECT_SOURCE_DIR}/core/src)
 openui_set_warnings(openui-unit-tests)
 add_test(NAME unit_tests COMMAND openui-unit-tests)
+# The limits tests hang or exhaust memory if a budget regresses: fail fast instead.
+set_tests_properties(unit_tests PROPERTIES TIMEOUT 300)

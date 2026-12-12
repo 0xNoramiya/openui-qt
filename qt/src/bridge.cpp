@@ -12,6 +12,7 @@
 #include <QUrl>
 #include <cmath>
 #include <map>
+#include <sstream>
 
 #include "openui/json.hpp"
 
@@ -23,9 +24,15 @@ QString qs(const std::string& s) {
     return QString::fromStdString(s);
 }
 
-/// Heap kinds other than arrays and objects (elements, plans, bindings, AST) as their JSON shape.
+/// Heap kinds other than arrays and objects (elements, plans, bindings, AST) as their JSON shape;
+/// null past json::kMaxSharedText (a materialized expression shares subtrees, so its JSON can be
+/// exponentially longer than itself: D16).
 Value jsonShape(const Value& v) {
-    auto parsed = json::parse(json::stringify(v));
+    std::ostringstream text;
+    json::StringifyOptions bounded;
+    bounded.maxBytes = json::kMaxSharedText;
+    if (!json::write(text, v, bounded)) return nullptr;
+    auto parsed = json::parse(text.view());
     return parsed ? *parsed : Value(nullptr);
 }
 
@@ -242,17 +249,31 @@ QtScheduler::~QtScheduler() {
     }
 }
 
+namespace {
+// Tasks run from Qt's event loop, which an exception must not cross (Qt aborts). Callers report
+// their own errors; anything that still escapes is logged here instead of ending the app.
+void runGuarded(const std::function<void()>& task) {
+    try {
+        task();
+    } catch (const std::exception& e) {
+        qWarning("openui: a scheduled task failed: %s", e.what());
+    } catch (...) {
+        qWarning("openui: a scheduled task failed");
+    }
+}
+}  // namespace
+
 void QtScheduler::post(std::function<void()> task) {
     QObject* ctx = d_->context.data();
     if (!ctx) return;
-    QMetaObject::invokeMethod(ctx, [task = std::move(task)] { task(); }, Qt::QueuedConnection);
+    QMetaObject::invokeMethod(ctx, [task = std::move(task)] { runGuarded(task); }, Qt::QueuedConnection);
 }
 
 Scheduler::TimerId QtScheduler::startTimer(double intervalMs, std::function<void()> task) {
     const TimerId id = d_->next++;
     auto* t = new QTimer(d_->context.data());
     t->setInterval(static_cast<int>(std::max(1.0, std::min(intervalMs, 2147483647.0))));
-    QObject::connect(t, &QTimer::timeout, t, [task = std::move(task)] { task(); });
+    QObject::connect(t, &QTimer::timeout, t, [task = std::move(task)] { runGuarded(task); });
     t->start();
     d_->timers[id] = t;
     return id;

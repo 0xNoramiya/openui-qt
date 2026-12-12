@@ -198,6 +198,8 @@ class Cli {
 /** Splits our response line into its JSON parts without re-serializing them. */
 function field(line, key) {
   const obj = JSON.parse(line);
+  // A result whose JSON is too long to print: lang-core's JSON.stringify throws on those.
+  if (obj.error?.startsWith("result-too-large")) return "throws: Invalid string length";
   if (obj.error) return `error: ${obj.error}`;
   return obj[key] === undefined ? undefined : key === "merged" ? obj[key] : json(obj[key]);
 }

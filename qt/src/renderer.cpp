@@ -9,6 +9,7 @@
 #include <QSet>
 #include <QTimer>
 #include <climits>
+#include <stdexcept>
 #include <unordered_map>
 
 #include "openui/edit.hpp"
@@ -49,6 +50,15 @@ Value actionValue(const QVariant& v) {
 }
 
 /// card blocks' `withItemContext` (react-ui genui-lib/cardActionUtils.ts).
+// JSON.stringify for the context text sent with an action: throws past json::kMaxSharedText (an
+// action plan prints its expressions, which share parts), so the action is not sent, as when
+// lang-core's JSON.stringify throws in the click handler (D16).
+std::string contextJson(const Value& v) {
+    if (!json::printsWithin(v, json::kMaxSharedText))
+        throw std::length_error("the item context is more than 16 MiB as JSON");
+    return json::stringify(v);
+}
+
 Value withItemContext(const Value& action, const Value& ctxIn) {
     Object ctx;
     if (ctxIn.isObject())
@@ -62,7 +72,7 @@ Value withItemContext(const Value& action, const Value& ctxIn) {
     }
     if (action.isPlan()) {
         if (ctx.empty()) return action;
-        const std::string suffix = "Selected item: " + json::stringify(makeObject(ctx));
+        const std::string suffix = "Selected item: " + contextJson(makeObject(ctx));
         ActionPlan plan;
         for (const auto& st : action.asPlan().steps) {
             if (st->type != ActionStep::Type::ContinueConversation) {
@@ -74,7 +84,7 @@ Value withItemContext(const Value& action, const Value& ctxIn) {
                 copy.context = suffix;
             else
                 copy.context =
-                    (copy.context.isString() ? copy.context.asString() : json::stringify(copy.context)) + "\n" + suffix;
+                    (copy.context.isString() ? copy.context.asString() : contextJson(copy.context)) + "\n" + suffix;
             plan.steps.push_back(std::make_shared<const ActionStep>(std::move(copy)));
         }
         return Value(std::make_shared<const ActionPlan>(std::move(plan)));
@@ -299,6 +309,12 @@ void OpenUIRenderer::setPreviousProgram(const QString& p) {
     previousProgram_ = p;
     emit previousProgramChanged();
     scheduleRender();
+}
+
+void OpenUIRenderer::setMaxTextLength(int n) {
+    if (n == maxTextLength_) return;
+    maxTextLength_ = n;
+    emit maxTextLengthChanged();
 }
 
 void OpenUIRenderer::setMaxNodes(int n) {
@@ -612,6 +628,17 @@ struct OpenUIRenderer::Reconciler {
             for (const auto& [k, x] : v.asObject().entries())
                 if (!x.isUndefined()) out.insert(qs(k), value(key + QLatin1Char('.') + qs(k), x, owner));
             return out;
+        }
+        if (v.isString() && r->maxTextLength_ > 0) {
+            QString text = qs(v.asString());
+            if (text.size() > r->maxTextLength_) {
+                // Not inside a surrogate pair.
+                qsizetype cut = r->maxTextLength_;
+                if (text.at(cut - 1).isHighSurrogate()) --cut;
+                text.truncate(cut);
+                text += QChar(0x2026);
+            }
+            return text;
         }
         return toVariant(v);
     }

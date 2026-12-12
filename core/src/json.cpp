@@ -6,6 +6,8 @@
 #include <algorithm>
 #include <charconv>
 #include <cmath>
+#include <set>
+#include <unordered_map>
 
 #include "openui/ast.hpp"
 #include "openui/js.hpp"
@@ -282,20 +284,27 @@ const char* kindName(AstKind k) {
     return "Null";
 }
 
-Value astShape(const Ast& a);
+// The JSON shape of each AST node, built once per node. A materialized expression shares nodes
+// (mappedProps alias args; an inlined reference appears at every use), so its printed form can be
+// exponentially larger than the nodes: sharing the shapes keeps memory linear while the writer
+// streams the expansion.
+using ShapeMemo = std::unordered_map<const Ast*, Value>;
 
-Value astOrNull(const AstPtr& p) {
-    return p ? astShape(*p) : Value(nullptr);
+Value astShape(const Ast& a, ShapeMemo& memo);
+
+Value astOrNull(const AstPtr& p, ShapeMemo& memo) {
+    return p ? astShape(*p, memo) : Value(nullptr);
 }
 
-Value astShape(const Ast& a) {
+Value astShape(const Ast& a, ShapeMemo& memo) {
+    if (auto it = memo.find(&a); it != memo.end()) return it->second;
     Object o;
     o.set("k", kindName(a.k));
     switch (a.k) {
         case AstKind::Comp: {
             o.set("name", a.name);
             Array args;
-            for (const auto& x : a.args) args.push_back(astShape(*x));
+            for (const auto& x : a.args) args.push_back(astShape(*x, memo));
             o.set("args", makeArray(std::move(args)));
             // lang-core's order: the parser sets fn, the statement pass stamps componentId, and
             // materialization spreads mappedProps in last.
@@ -303,7 +312,7 @@ Value astShape(const Ast& a) {
             if (!a.componentId.empty()) o.set("componentId", a.componentId);
             if (a.hasMapped) {
                 Object m;
-                for (const auto& [k, v] : a.mappedProps) m.set(k, astShape(*v));
+                for (const auto& [k, v] : a.mappedProps) m.set(k, astShape(*v, memo));
                 o.set("mappedProps", makeObject(std::move(m)));
             }
             break;
@@ -319,13 +328,13 @@ Value astShape(const Ast& a) {
             break;
         case AstKind::Arr: {
             Array els;
-            for (const auto& x : a.args) els.push_back(astShape(*x));
+            for (const auto& x : a.args) els.push_back(astShape(*x, memo));
             o.set("els", makeArray(std::move(els)));
             break;
         }
         case AstKind::Obj: {
             Array entries;
-            for (const auto& [k, v] : a.entries) entries.push_back(makeArray({Value(k), astShape(*v)}));
+            for (const auto& [k, v] : a.entries) entries.push_back(makeArray({Value(k), astShape(*v, memo)}));
             o.set("entries", makeArray(std::move(entries)));
             break;
         }
@@ -340,37 +349,39 @@ Value astShape(const Ast& a) {
             break;
         case AstKind::BinOp:
             o.set("op", a.op);
-            o.set("left", astOrNull(a.a));
-            o.set("right", astOrNull(a.b));
+            o.set("left", astOrNull(a.a, memo));
+            o.set("right", astOrNull(a.b, memo));
             break;
         case AstKind::UnaryOp:
             o.set("op", a.op);
-            o.set("operand", astOrNull(a.a));
+            o.set("operand", astOrNull(a.a, memo));
             break;
         case AstKind::Ternary:
-            o.set("cond", astOrNull(a.a));
-            o.set("then", astOrNull(a.b));
-            o.set("else", astOrNull(a.c));
+            o.set("cond", astOrNull(a.a, memo));
+            o.set("then", astOrNull(a.b, memo));
+            o.set("else", astOrNull(a.c, memo));
             break;
         case AstKind::Member:
-            o.set("obj", astOrNull(a.a));
+            o.set("obj", astOrNull(a.a, memo));
             o.set("field", a.str);
             break;
         case AstKind::Index:
-            o.set("obj", astOrNull(a.a));
-            o.set("index", astOrNull(a.b));
+            o.set("obj", astOrNull(a.a, memo));
+            o.set("index", astOrNull(a.b, memo));
             break;
         case AstKind::Assign:
             o.set("target", a.name);
-            o.set("value", astOrNull(a.a));
+            o.set("value", astOrNull(a.a, memo));
             break;
         case AstKind::Null:
             break;
     }
-    return makeObject(std::move(o));
+    Value shape = makeObject(std::move(o));
+    memo.emplace(&a, shape);
+    return shape;
 }
 
-Value stepShape(const ActionStep& s) {
+Value stepShape(const ActionStep& s, ShapeMemo& memo) {
     Object o;
     switch (s.type) {
         case ActionStep::Type::Run:
@@ -390,7 +401,7 @@ Value stepShape(const ActionStep& s) {
         case ActionStep::Type::Set:
             o.set("type", "set");
             o.set("target", s.target);
-            o.set("valueAST", astOrNull(s.valueAst));
+            o.set("valueAST", astOrNull(s.valueAst, memo));
             break;
         case ActionStep::Type::Reset: {
             o.set("type", "reset");
@@ -476,10 +487,20 @@ public:
     void flush() {
         if (!sink_) return;
         sink_->write(out.data(), static_cast<std::streamsize>(out.size()));
+        written_ += out.size();
         out.clear();
+    }
+    /// Also counts what is written after the last check (the last value, closing brackets).
+    [[nodiscard]] bool overflowed() const {
+        return overflow_ || (opt_.maxBytes && written_ + out.size() > opt_.maxBytes);
     }
 
     void write(const Value& v, int depth) {
+        if (overflow_) return;
+        if (opt_.maxBytes && written_ + out.size() > opt_.maxBytes) {
+            overflow_ = true;
+            return;
+        }
         if (sink_ && out.size() >= (1u << 16)) flush();
         if (v.isUndefined()) {
             out += depth == 0 ? "undefined" : "null";
@@ -536,12 +557,12 @@ public:
             return;
         }
         if (v.isAst()) {
-            write(astShape(*v.asAst()), depth);
+            write(astShape(*v.asAst(), shapes_), depth);
             return;
         }
         if (v.isPlan()) {
             Array steps;
-            for (const auto& s : v.asPlan().steps) steps.push_back(stepShape(*s));
+            for (const auto& s : v.asPlan().steps) steps.push_back(stepShape(*s, shapes_));
             Object o;
             o.set("steps", makeArray(std::move(steps)));
             writeObject(o, depth);
@@ -551,7 +572,7 @@ public:
             Object o;
             o.set("__reactive", "assign");
             o.set("target", v.asBinding().target);
-            o.set("expr", astOrNull(v.asBinding().expr));
+            o.set("expr", astOrNull(v.asBinding().expr, shapes_));
             writeObject(o, depth);
             return;
         }
@@ -560,6 +581,9 @@ public:
 private:
     const StringifyOptions& opt_;
     std::ostream* sink_ = nullptr;
+    ShapeMemo shapes_;
+    std::size_t written_ = 0;
+    bool overflow_ = false;
 
     void newline(int depth) {
         if (opt_.indent <= 0) return;
@@ -600,10 +624,125 @@ std::string stringify(const Value& value, const StringifyOptions& options) {
     return std::move(w.out);
 }
 
-void write(std::ostream& out, const Value& value, const StringifyOptions& options) {
+bool write(std::ostream& out, const Value& value, const StringifyOptions& options) {
     Writer w(options, &out);
     w.write(value, 0);
+    if (w.overflowed()) return false;
     w.flush();
+    return true;
+}
+
+bool printsWithin(const Value& value, std::size_t maxBytes, const StringifyOptions& options) {
+    struct Discard : std::streambuf {
+        int overflow(int c) override { return c == traits_type::eof() ? 0 : c; }
+        std::streamsize xsputn(const char*, std::streamsize n) override { return n; }
+    } discard;
+    std::ostream sink(&discard);
+    StringifyOptions o = options;
+    o.maxBytes = maxBytes;
+    return write(sink, value, o);
+}
+
+namespace {
+
+// Decides whether two values print the same text without printing either: the text of a value
+// with shared parts can be exponentially longer than the value. Each pair of shared arrays or
+// objects is compared once.
+class SameText {
+public:
+    bool eq(const Value& a, const Value& b, bool top) {
+        if (a.isUndefined() || b.isUndefined()) {
+            // "undefined" at top level, null inside an array (object members are skipped earlier).
+            if (top) return a.isUndefined() && b.isUndefined();
+        }
+        const Value x = printable(a);
+        const Value y = printable(b);
+        if (x.index() != y.index()) return false;
+        if (x.isNull()) return true;
+        if (x.isBool()) return x.asBool() == y.asBool();
+        if (x.isNumber()) return x.asNumber() == y.asNumber();  // -0 and 0 both print "0"
+        if (x.isString()) return x.asString() == y.asString();
+        if (x.isArray()) return arrays(x.asArray(), y.asArray());
+        if (x.isObject()) return objects(x.asObject(), y.asObject());
+        if (x.isElement()) {
+            // The writer's element form, field by field.
+            const Element& p = x.asElement();
+            const Element& q = y.asElement();
+            return p.typeName == q.typeName && objects(p.props, q.props) && p.partial == q.partial &&
+                   p.hasDynamicProps == q.hasDynamicProps && p.componentId == q.componentId &&
+                   p.statementId == q.statementId;
+        }
+        return false;  // printable() leaves no other kinds
+    }
+
+private:
+    ShapeMemo shapes_;
+    std::unordered_map<const ActionPlan*, Value> plans_;
+    std::set<std::pair<const void*, const void*>> same_;
+
+    // What the writer prints for v, as plain data: AST nodes, plans and bindings as their shapes,
+    // undefined and non-finite numbers as null.
+    Value printable(const Value& v) {
+        if (v.isUndefined()) return nullptr;
+        if (v.isNumber() && !std::isfinite(v.asNumber())) return nullptr;
+        if (v.isAst()) return astShape(*v.asAst(), shapes_);
+        if (v.isPlan()) {
+            const ActionPlan* key = &v.asPlan();
+            if (auto it = plans_.find(key); it != plans_.end()) return it->second;
+            Array steps;
+            for (const auto& st : v.asPlan().steps) steps.push_back(stepShape(*st, shapes_));
+            Object o;
+            o.set("steps", makeArray(std::move(steps)));
+            Value shape = makeObject(std::move(o));
+            plans_.emplace(key, shape);
+            return shape;
+        }
+        if (v.isBinding()) {
+            Object o;
+            o.set("__reactive", "assign");
+            o.set("target", v.asBinding().target);
+            o.set("expr", astOrNull(v.asBinding().expr, shapes_));
+            return makeObject(std::move(o));
+        }
+        return v;
+    }
+
+    bool arrays(const Array& p, const Array& q) {
+        if (&p == &q) return true;
+        if (same_.count({&p, &q})) return true;
+        if (p.size() != q.size()) return false;
+        for (std::size_t i = 0; i < p.size(); ++i)
+            if (!eq(p[i], q[i], false)) return false;
+        same_.insert({&p, &q});
+        return true;
+    }
+
+    bool objects(const Object& p, const Object& q) {
+        if (&p == &q) return true;
+        if (same_.count({&p, &q})) return true;
+        // Members print in order, undefined ones not at all.
+        auto pi = p.entries().begin();
+        auto qi = q.entries().begin();
+        const auto pe = p.entries().end();
+        const auto qe = q.entries().end();
+        for (;;) {
+            while (pi != pe && pi->second.isUndefined()) ++pi;
+            while (qi != qe && qi->second.isUndefined()) ++qi;
+            if (pi == pe || qi == qe) break;
+            if (pi->first != qi->first || !eq(pi->second, qi->second, false)) return false;
+            ++pi;
+            ++qi;
+        }
+        if (pi != pe || qi != qe) return false;
+        same_.insert({&p, &q});
+        return true;
+    }
+};
+
+}  // namespace
+
+bool samePrintedForm(const Value& a, const Value& b) {
+    return SameText().eq(a, b, true);
 }
 
 }  // namespace openui::json

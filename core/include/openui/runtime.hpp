@@ -133,6 +133,8 @@ struct RendererOptions {
     /// The app's tool provider. Switching to or from null builds a new query manager.
     std::function<std::shared_ptr<ToolProvider>()> toolProvider;
     std::function<RendererCallbacks()> callbacks;
+    /// Per render: past them, part of the tree comes back empty and a runtime error says why.
+    EvaluationLimits limits;
 };
 
 class RendererRuntime {

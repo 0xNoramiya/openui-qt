@@ -132,7 +132,7 @@ build/examples/replay/openui-replay         # watch bundled responses stream in
 - **CodeBlock highlighting is a small tokenizer** with VS Code colors, not Prism.
 - **DatePicker stores ISO date strings**, which survive saved state, where react-ui stores `Date` objects (SPEC_NOTES D13).
 - **OpenUI Cloud scripts are read but not run.** Their revision triggers refetches, but executing script code needs Cloud.
-- **Protective limits** stop pathological programs whose references fan out exponentially: `Renderer.maxNodes` and an evaluation budget (SPEC_NOTES D14, D15).
+- **Protective limits** keep a hostile or broken response from exhausting memory or stalling a stream: a few lines can describe an exponentially large tree. Parsing, evaluation, the renderer, JSON made from shared values and the CLI each have a budget far above real responses, with identical output below it; a query that cannot be evaluated fails alone instead of taking the app down ([STREAMING.md](docs/STREAMING.md#limits), SPEC_NOTES D14–D18).
 
 ## Docs
 

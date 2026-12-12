@@ -114,6 +114,11 @@ class OpenUIRenderer : public QQuickItem {
     /// Most nodes (delegates) one response may create; 0 for no limit. A short program whose
     /// statements reference each other repeatedly can describe an exponentially large tree.
     Q_PROPERTY(int maxNodes READ maxNodes WRITE setMaxNodes NOTIFY maxNodesChanged)
+    /// Longest string (UTF-16 code units) a component is given to display; longer ones are cut and
+    /// end in "…". 0 for no limit. Qt takes about a second to lay out 20 000 characters, and shared
+    /// references can build far longer ones. Applies to display only: actions, form state and the
+    /// store keep full values.
+    Q_PROPERTY(int maxTextLength READ maxTextLength WRITE setMaxTextLength NOTIFY maxTextLengthChanged)
 
 public:
     explicit OpenUIRenderer(QQuickItem* parent = nullptr);
@@ -145,6 +150,8 @@ public:
     [[nodiscard]] qreal contentHeight() const;
     [[nodiscard]] int maxNodes() const { return maxNodes_; }
     void setMaxNodes(int n);
+    [[nodiscard]] int maxTextLength() const { return maxTextLength_; }
+    void setMaxTextLength(int n);
 
     /// Render now when a render is pending (tests; normally renders run on the next event loop turn).
     Q_INVOKABLE void flush();
@@ -196,6 +203,7 @@ signals:
     void nodeCountChanged();
     void contentHeightChanged();
     void maxNodesChanged();
+    void maxTextLengthChanged();
     /// An ActionEvent: `{ type, params, humanFriendlyMessage, formState, formName }`.
     void action(const QVariantMap& event);
     /// The state to persist (pass it back as initialState).
@@ -223,6 +231,7 @@ private:
     QString response_, previousProgram_, program_, correction_;
     bool streaming_ = false, blocked_ = true, queryLoading_ = false;
     int maxNodes_ = 2000;
+    int maxTextLength_ = 20000;
     bool tearingDown_ = false;
     QVariant initialState_;
     openui::Value initialStateValue_;

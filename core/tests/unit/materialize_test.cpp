@@ -90,7 +90,7 @@ std::vector<ValidationError> errorsFor(std::string_view src) {
 
 /// Run validateSchemaValue directly against a raw schema fragment.
 std::vector<ValidationError> directErrors(const Value& value, const Value& s, bool partial = false) {
-    std::unordered_map<std::string, AstPtr> syms;
+    detail::Syms syms;
     std::vector<ValidationError> errs;
     std::vector<std::string> unres;
     detail::MatCtx ctx;

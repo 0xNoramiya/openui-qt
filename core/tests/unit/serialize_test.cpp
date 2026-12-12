@@ -184,7 +184,9 @@ TEST("serialize: jsonToOpenUI: nested components: inlines components without sta
 // ── value types ──
 
 TEST("serialize: jsonToOpenUI: value types: serializes strings with escaping") {
-    CHECK_EQ(ser(el("Title", {{"text", "Hello \"world\""}})), std::string(R"~(root = Title("Hello \"world\""))~"));
+    // Outside the macro: MSVC's preprocessor misreads `\"` in a raw string inside a macro argument.
+    const std::string expected = R"~(root = Title("Hello \"world\""))~";
+    CHECK_EQ(ser(el("Title", {{"text", "Hello \"world\""}})), expected);
 }
 
 TEST("serialize: jsonToOpenUI: value types: serializes numbers") {
