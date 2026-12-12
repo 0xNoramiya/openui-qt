@@ -84,6 +84,8 @@ jobs:
         run: |
           npm ci
           node --experimental-require-module run.mjs --out ../CONFORMANCE.md
+      - name: The committed report and README headline are the generated ones
+        run: git diff --exit-code -- CONFORMANCE.md README.md
       - uses: actions/upload-artifact@v4
         if: always()
         with:

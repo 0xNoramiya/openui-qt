@@ -1,7 +1,11 @@
 // openui-qt conformance harness. The oracle is @openuidev/lang-core (the reference
 // implementation, pinned in package.json); the subject is openui_core through `openui-parse --jsonl`.
 //
-//   node --experimental-require-module run.mjs [--cli PATH] [--quick] [--out ../CONFORMANCE.md]
+//   node --experimental-require-module run.mjs [--build DIR] [--cli PATH] [--quick]
+//                                              [--out ../CONFORMANCE.md] [--readme ../README.md | --no-readme]
+//
+// Writes CONFORMANCE.md, and the headline between the conformance markers in README.md (not in
+// --quick mode, whose numbers are smaller).
 //
 // Areas:
 //   parse      one-shot ParseResult of every corpus program, compared as exact JSON
@@ -47,6 +51,7 @@ const CLI = opt("--cli", exe("cli/openui-parse") ?? path.join(BIN, "cli", "openu
 const FIXTURES_BIN = opt("--fixtures-bin", exe("core/tests/openui-fixtures"));
 const PROMPT_BIN = opt("--prompt-bin", exe("cli/openui-prompt"));
 const OUT = path.resolve(here, opt("--out", "../CONFORMANCE.md"));
+const README = QUICK || args.includes("--no-readme") ? null : path.resolve(here, opt("--readme", "../README.md"));
 
 // ─── Libraries ───
 
@@ -239,6 +244,8 @@ function withoutCount(text) {
 // ─── Areas ───
 
 const results = { parse: [], streaming: [], edit: [], prompt: [], message: [], fixtures: [] };
+/** Intermediate ParseResults (one after every chunk) found identical to the oracle's. */
+let streamedIdentical = 0;
 function record(area, id, ok, detail) {
   const known = ok ? null : knownDivergence(area, id);
   results[area].push({ id, status: ok ? "pass" : known ? "known" : "fail", detail, reason: known?.reason });
@@ -277,6 +284,7 @@ async function runParseAndStreaming(cases) {
         else if (!JSON.parse(got).meta?.incomplete && withoutCount(final) !== withoutCount(got))
           detail = `final streamed result differs from our one-shot parse`;
         record("streaming", id, !detail, detail);
+        if (!detail) streamedIdentical += trace.length;
       }
     }),
   );
@@ -508,6 +516,8 @@ function pct(n, d) {
   return d ? `${((100 * n) / d).toFixed(1)}%` : "n/a";
 }
 
+const num = (n) => n.toLocaleString("en-US");
+
 function writeReport(corpus) {
   const versions = Object.fromEntries(
     ["@openuidev/lang-core", "@openuidev/react-ui"].map((n) => [
@@ -515,42 +525,78 @@ function writeReport(corpus) {
       JSON.parse(fs.readFileSync(path.join(here, "node_modules", n, "package.json"), "utf8")).version,
     ]),
   );
-  const AREAS = [
+  const coreVersion = versions["@openuidev/lang-core"];
+  // The language itself: what the headline counts.
+  const LANGUAGE = [
     ["fixtures", "Official conformance fixtures (spec/fixtures/1.0)"],
     ["parse", "One-shot parse, exact ParseResult JSON"],
-    ["streaming", "Streaming: every intermediate result + final"],
+    ["streaming", "Streaming: chunked streams, every intermediate result + final"],
     ["edit", "Edit mode (mergeStatements)"],
     ["prompt", "System prompt generation"],
-    ["message", "Stored messages and Cloud bundles (parseMessage, parseResponseBundle, buildMessage)"],
   ];
-  let total = 0;
-  let passed = 0;
-  const rows = AREAS.map(([k, label]) => {
-    const rs = results[k];
-    const p = rs.filter((r) => r.status === "pass").length;
-    const kn = rs.filter((r) => r.status === "known").length;
-    total += rs.length;
-    passed += p;
-    return `| ${label} | ${rs.length} | ${p} | ${kn} | ${rs.length - p - kn} | **${pct(p, rs.length)}** |`;
-  });
+  // The message protocol around it: stored-message markers and Cloud bundles. Reported apart.
+  const PROTOCOL = [["message", "Stored messages and Cloud bundles (parseMessage, parseResponseBundle, buildMessage)"]];
+  const tally = (areas) => {
+    let total = 0;
+    let passed = 0;
+    let open = 0;
+    const rows = areas.map(([k, label]) => {
+      const rs = results[k];
+      const p = rs.filter((r) => r.status === "pass").length;
+      const kn = rs.filter((r) => r.status === "known").length;
+      total += rs.length;
+      passed += p;
+      open += rs.length - p;
+      return `| ${label} | ${num(rs.length)} | ${num(p)} | ${kn} | ${rs.length - p - kn} | **${pct(p, rs.length)}** |`;
+    });
+    return { total, passed, open, rows };
+  };
+  const language = tally(LANGUAGE);
+  const protocol = tally(PROTOCOL);
+  const fx = results.fixtures;
+  const fxPass = fx.filter((r) => r.status === "pass").length;
+  const fxInteractions = fx.filter((r) => r.id.includes("#interactions")).length;
+  const headline =
+    language.open === 0
+      ? `**${fxPass}/${fx.length} official spec fixture checks and ${num(streamedIdentical)} streaming intermediate results, identical to \`@openuidev/lang-core\` ${coreVersion}.**`
+      : `**${fxPass}/${fx.length} official spec fixture checks; ${num(language.passed)} of ${num(language.total)} language checks identical to \`@openuidev/lang-core\` ${coreVersion}.**`;
+  const table = ["| Area | Checks | Pass | Known divergence | Fail | Rate |", "| --- | ---: | ---: | ---: | ---: | ---: |"];
   const groups = {};
   for (const c of corpus) groups[c.group] = (groups[c.group] ?? 0) + 1;
   const lines = [
     "# Conformance",
     "",
-    `**${pct(passed, total)}** of ${total} checks agree exactly with the reference implementation.`,
+    headline,
     "",
-    `Oracle: \`@openuidev/lang-core\` ${versions["@openuidev/lang-core"]} (library specs from \`@openuidev/react-ui\` ${versions["@openuidev/react-ui"]}).`,
+    `Oracle: \`@openuidev/lang-core\` ${coreVersion} (library specs from \`@openuidev/react-ui\` ${versions["@openuidev/react-ui"]}).`,
     `Generated by \`conformance/run.mjs\`${QUICK ? " (quick mode)" : ""}. Do not edit by hand.`,
     "",
-    "| Area | Checks | Pass | Known divergence | Fail | Rate |",
-    "| --- | ---: | ---: | ---: | ---: | ---: |",
-    ...rows,
+    "## The language",
+    "",
+    `${num(language.passed)} of ${num(language.total)} checks agree exactly (${pct(language.passed, language.total)}). ` +
+      `The ${fx.length} fixture checks are the ${fx.length - fxInteractions} cases in \`spec/fixtures/1.0\`, ` +
+      `plus ${fxInteractions} that also replay the case's interactions (events, state, tool calls). ` +
+      `The ${num(results.streaming.length)} streaming checks are chunked streams; each compares every intermediate ` +
+      `\`ParseResult\` (one after every chunk) and the final one: ${num(streamedIdentical)} intermediate results in all.`,
+    "",
+    ...table,
+    ...language.rows,
     "",
     `Corpus: ${Object.entries(groups).map(([g, n]) => `${n} ${g}`).join(", ")} programs. ` +
       "`malformed` are seeded mutations (truncation, deletion, insertion, swap) of the others. " +
       "Streaming runs each program through 3 seeded random chunkings (1 to 24 code points, so chunks split tokens, strings and escapes) " +
-      "plus one code point at a time for programs up to 400 code points, and compares every intermediate `ParseResult`.",
+      "plus one code point at a time for programs up to 400 code points.",
+    "",
+    "## The message protocol",
+    "",
+    "Stored assistant messages wrap a program in markers, and OpenUI Cloud bundles add scripts. These checks " +
+      "cover that envelope, not the language, so the headline leaves them out. They are many because " +
+      "every streaming prefix of every message is checked.",
+    "",
+    `${num(protocol.passed)} of ${num(protocol.total)} checks agree exactly (${pct(protocol.passed, protocol.total)}).`,
+    "",
+    ...table,
+    ...protocol.rows,
     "",
   ];
   const known = Object.values(results).flat().filter((r) => r.status === "known");
@@ -571,7 +617,20 @@ function writeReport(corpus) {
     for (const f of failed.slice(0, 200))
       lines.push(`- **${f.a}** \`${f.id}\``, "  ```", `      ${f.detail ?? ""}`.replace(/```/g, "ˋˋˋ"), "  ```");
   fs.writeFileSync(OUT, lines.join("\n") + "\n");
-  return { total, passed, failed: failed.length };
+  if (README) writeReadmeHeadline(headline);
+  return { language, protocol, failed: failed.length };
+}
+
+/** Replaces the README's generated headline (between the conformance markers). */
+function writeReadmeHeadline(headline) {
+  const begin = "<!-- conformance:begin (generated by conformance/run.mjs) -->";
+  const end = "<!-- conformance:end -->";
+  const text = fs.readFileSync(README, "utf8");
+  const a = text.indexOf(begin);
+  const b = text.indexOf(end);
+  if (a === -1 || b < a) throw new Error(`${README}: conformance markers not found`);
+  const block = [begin, `${headline} [Report](CONFORMANCE.md).`, end].join("\n");
+  fs.writeFileSync(README, text.slice(0, a) + block + text.slice(b + end.length));
 }
 
 // ─── Main ───
@@ -587,10 +646,12 @@ await runParseAndStreaming(corpus);
 await runEdit(corpus);
 runPrompt();
 await runMessage(corpus);
-const { total, passed, failed } = writeReport(corpus);
+const { language, protocol, failed } = writeReport(corpus);
 for (const [area, rs] of Object.entries(results)) {
   const p = rs.filter((r) => r.status === "pass").length;
   console.log(`${area.padEnd(10)} ${p}/${rs.length}`);
 }
-console.log(`${passed}/${total} (${pct(passed, total)}), ${failed} failing, ${((Date.now() - t0) / 1000).toFixed(1)}s → ${path.relative(process.cwd(), OUT)}`);
+console.log(`language ${language.passed}/${language.total} (${pct(language.passed, language.total)}), ${streamedIdentical} streaming intermediates identical`);
+console.log(`protocol ${protocol.passed}/${protocol.total} (${pct(protocol.passed, protocol.total)})`);
+console.log(`${failed} failing, ${((Date.now() - t0) / 1000).toFixed(1)}s → ${path.relative(process.cwd(), OUT)}`);
 process.exit(failed ? 1 : 0);
