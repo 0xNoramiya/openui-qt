@@ -41,13 +41,13 @@ jobs:
       - uses: ilammy/msvc-dev-cmd@v1
         if: runner.os == 'Windows'
       - uses: jurplel/install-qt-action@v4
-        if: runner.arch != 'ARM64'
+        if: runner.os != 'Linux' || runner.arch != 'ARM64'
         with:
           version: ${{ env.QT_VERSION }}
           modules: qtshadertools  # examples/custom-item bakes its shaders with qt_add_shaders
           cache: true
       - uses: jurplel/install-qt-action@v4
-        if: runner.arch == 'ARM64'
+        if: runner.os == 'Linux' && runner.arch == 'ARM64'
         with:
           version: ${{ env.QT_VERSION }}
           host: linux_arm64
@@ -77,6 +77,9 @@ jobs:
         shell: bash
         env:
           QT_QPA_PLATFORM: offscreen
+          # The examples are GUI-subsystem executables on Windows, where Qt otherwise logs to the
+          # debugger and the step would show nothing.
+          QT_FORCE_STDERR_LOGGING: "1"
         # --check fails on a crash, render errors, an empty tree or QML warnings; the last frame
         # of the frame dump is the screenshot.
         run: |

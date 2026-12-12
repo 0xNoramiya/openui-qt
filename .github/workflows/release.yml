@@ -45,13 +45,13 @@ jobs:
       - uses: ilammy/msvc-dev-cmd@v1
         if: runner.os == 'Windows'
       - uses: jurplel/install-qt-action@v4
-        if: runner.arch != 'ARM64'
+        if: runner.os != 'Linux' || runner.arch != 'ARM64'
         with:
           version: ${{ env.QT_VERSION }}
           modules: qtshadertools  # examples/custom-item bakes its shaders with qt_add_shaders
           cache: true
       - uses: jurplel/install-qt-action@v4
-        if: runner.arch == 'ARM64'
+        if: runner.os == 'Linux' && runner.arch == 'ARM64'
         with:
           version: ${{ env.QT_VERSION }}
           host: linux_arm64
