@@ -12,6 +12,7 @@ ApplicationWindow {
     property string theme: "system"
     property string framesDir: ""
     property bool quitAtEnd: false
+    property bool uiOnly: false
     property int current: 0
     property int chunk: 0
     property string text: ""
@@ -56,7 +57,11 @@ ApplicationWindow {
     }
     Timer { id: hold; interval: 1500; onTriggered: { app.holdFrames = false; if (app.quitAtEnd) Qt.quit() } }
 
+    // R replays the current stream (also with --ui-only, which hides the toolbar).
+    Shortcut { sequence: "R"; onActivated: app.play(app.current) }
+
     header: ToolBar {
+        visible: !app.uiOnly
         RowLayout {
             anchors.fill: parent
             anchors.leftMargin: 12; anchors.rightMargin: 12
@@ -82,13 +87,13 @@ ApplicationWindow {
     SplitView {
         anchors.fill: parent
         ScrollView {
-            SplitView.preferredWidth: app.width * 0.62
+            SplitView.preferredWidth: app.uiOnly ? app.width : app.width * 0.62
             contentWidth: availableWidth
             Renderer {
                 id: renderer
                 x: 24; y: 24
                 width: parent.width - 48
-                library: DefaultLibrary
+                library: app.streams[app.current] && app.streams[app.current].library === "chat" ? ChatLibrary : DefaultLibrary
                 response: app.text
                 isStreaming: app.playing
                 onRendered: if (app.firstPaintMs < 0 && rootNode) app.firstPaintMs = Date.now() - app.startedAt
@@ -96,6 +101,7 @@ ApplicationWindow {
             }
         }
         ColumnLayout {
+            visible: !app.uiOnly
             spacing: 0
             ScrollView {
                 Layout.fillWidth: true

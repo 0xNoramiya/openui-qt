@@ -52,7 +52,9 @@ endif()
 if(OPENUI_BUILD_EXAMPLES AND OPENUI_BUILD_QT)
   add_subdirectory(examples)
 elseif(OPENUI_BUILD_TESTS AND OPENUI_BUILD_QT)
-  add_subdirectory(examples/custom-item)  # its test (custom_native_item) runs even without the examples
+  # Their tests (custom_native_item, chat_record) run even without the examples.
+  add_subdirectory(examples/chat)
+  add_subdirectory(examples/custom-item)
 endif()
 if(OPENUI_BUILD_BENCH)
   add_subdirectory(bench)

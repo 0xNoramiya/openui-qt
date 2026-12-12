@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: MIT
 // openui-replay: play an OpenUI Lang stream into a Renderer, with the raw source beside it.
 //
-//   openui-replay [FILE...] [--speed 1.0] [--theme light|dark] [--frames DIR] [--quit-at-end]
+//   openui-replay [FILE...] [--speed 1.0] [--theme light|dark] [--library default|chat]
+//                 [--ui-only] [--frames DIR] [--quit-at-end]
 //
 // A stream is either a program (.oui: played at ~60 tokens/s) or a recording (.jsonl: one
-// {"t": ms, "text": "chunk"} per line, played with its own timing). Without files, the bundled
-// streams are listed. --frames writes one PNG per frame (for GIFs); --quit-at-end exits after the
-// first stream.
+// {"t": ms, "text": "chunk"} per line, played with its own timing; a line without "text" is
+// metadata, and its "library" picks the component library, as openui-chat --record writes).
+// Without files, the bundled streams are listed. --library sets the library for streams that
+// don't name one. --ui-only shows only the rendered UI (for screen recordings); R replays. --frames writes one PNG per
+// frame (for GIFs); --quit-at-end exits after the first stream.
 #include <QtQml/qqmlextensionplugin.h>
 #include <QCommandLineParser>
 #include <QDir>
@@ -23,21 +26,26 @@ Q_IMPORT_QML_PLUGIN(OpenUIPlugin)
 
 namespace {
 
-/// A stream as chunks with delays: {delay ms, text}.
-QVariantList loadStream(const QString& path) {
+/// A stream: {chunks: [{delay ms, text}], library: "" | "default" | "chat"}.
+QVariantMap loadStream(const QString& path) {
     QFile f(path);
     if (!f.open(QIODevice::ReadOnly)) return {};
     const QString text = QString::fromUtf8(f.readAll());
     QVariantList chunks;
+    QString library;
     if (path.endsWith(".jsonl")) {
         double last = 0;
         for (const QString& line : text.split('\n', Qt::SkipEmptyParts)) {
             const QJsonObject o = QJsonDocument::fromJson(line.toUtf8()).object();
+            if (!o.contains("text")) {
+                library = o.value("library").toString(library);
+                continue;
+            }
             const double t = o.value("t").toDouble(last);
             chunks << QVariantMap{{"delay", std::max(0.0, t - last)}, {"text", o.value("text").toString()}};
             last = t;
         }
-        return chunks;
+        return {{"chunks", chunks}, {"library", library}};
     }
     // A plain program: ~4 characters per token, ~60 tokens per second, split at token-ish edges.
     int i = 0;
@@ -46,7 +54,7 @@ QVariantList loadStream(const QString& path) {
         chunks << QVariantMap{{"delay", 16}, {"text", text.mid(i, n)}};
         i += n;
     }
-    return chunks;
+    return {{"chunks", chunks}, {"library", library}};
 }
 
 }  // namespace
@@ -58,23 +66,31 @@ int main(int argc, char* argv[]) {
     p.addPositionalArgument("files", "Streams to play (.oui or .jsonl).");
     p.addOption({"speed", "Playback speed.", "x", "1"});
     p.addOption({"theme", "light, dark or system.", "theme", "system"});
+    p.addOption({"library", "default or chat, for streams that don't name one.", "name", "default"});
     p.addOption({"frames", "Write PNG frames to this directory.", "dir"});
     p.addOption({"width", "Window width.", "px", "1200"});
     p.addOption({"height", "Window height.", "px", "800"});
     p.addOption({"quit-at-end", "Exit when the first stream ends."});
+    p.addOption({"ui-only", "Show only the rendered UI, without the source and status pane."});
     p.process(app);
 
+    if (const QString lib = p.value("library"); lib != QLatin1String("default") && lib != QLatin1String("chat")) {
+        qWarning("openui-replay: --library must be default or chat, not %s", qPrintable(lib));
+        return 2;
+    }
     QStringList files = p.positionalArguments();
     if (files.isEmpty())
         for (const QString& n : QDir(":/streams").entryList(QDir::Files, QDir::Name)) files << ":/streams/" + n;
     QVariantList streams;
     for (const QString& f : files) {
-        const QVariantList chunks = loadStream(f);
-        if (chunks.isEmpty()) {
+        QVariantMap stream = loadStream(f);
+        if (stream.value("chunks").toList().isEmpty()) {
             qWarning("openui-replay: cannot read %s", qPrintable(f));
             continue;
         }
-        streams << QVariantMap{{"name", QFileInfo(f).fileName()}, {"chunks", chunks}};
+        if (stream.value("library").toString().isEmpty()) stream["library"] = p.value("library");
+        stream["name"] = QFileInfo(f).fileName();
+        streams << stream;
     }
 
     QQmlApplicationEngine engine;
@@ -83,6 +99,7 @@ int main(int argc, char* argv[]) {
                                  {"theme", p.value("theme")},
                                  {"framesDir", p.value("frames")},
                                  {"quitAtEnd", p.isSet("quit-at-end")},
+                                 {"uiOnly", p.isSet("ui-only")},
                                  {"width", p.value("width").toInt()},
                                  {"height", p.value("height").toInt()}});
     QObject::connect(

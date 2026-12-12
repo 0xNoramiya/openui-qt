@@ -14,9 +14,11 @@ ApplicationWindow {
     visible: true
     title: "OpenUI chat · " + client.model
     color: Theme.background
+    property string recordDir: ""
 
     ChatClient {
         id: client
+        recordDir: app.recordDir
         onDelta: text => {
             const i = messages.count - 1
             messages.setProperty(i, "content", messages.get(i).content + text)
@@ -56,7 +58,7 @@ ApplicationWindow {
             messages.append({ role: "assistant", content: "", display: "", previous: "", merged: "",
                               streaming: true, hidden: false, savedState: {} })
         }
-        client.send(h)
+        client.send(h, !hidden)
     }
     /// ActionEvent → the next user turn (continue_conversation) or a link (open_url).
     function onAction(event) {
@@ -95,6 +97,8 @@ ApplicationWindow {
             leftMargin: 24; rightMargin: 24
             onCountChanged: Qt.callLater(positionViewAtEnd)
             delegate: Message {
+                // A delegate with required properties gets no `model` context property: ask for it.
+                required property var model
                 width: list.width - 48
                 role: model.role
                 content: model.role === "user" ? model.display : model.content

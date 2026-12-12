@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MIT -->
+<!--
+  The browser half of the side-by-side demo: OpenUI's own React renderer (@openuidev/browser-bundle,
+  the prebuilt react-lang + react-ui bundle) plays a recorded stream with the same timing as
+  openui-replay, which plays it natively. See README.md here and docs/VIDEO.md.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenUI in a browser</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@openuidev/browser-bundle@0.2.4/dist/openui-styles.css"
+      integrity="sha384-yf4Z0I2dFT5fOYebCSGTJ5MqbAT7o21aaaJx/VyrSgyxaPKh/SSvR4IlGXFlu7J7" crossorigin="anonymous">
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; color: #111; font: 14px/1.4 system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header, footer { display: flex; gap: 12px; align-items: center; padding: 8px 16px; color: #555; }
+  header { border-bottom: 1px solid #e5e5e5; }
+  footer { border-top: 1px solid #e5e5e5; font-variant-numeric: tabular-nums; }
+  header strong { color: #111; }
+  header .spacer { flex: 1; }
+  main { flex: 1; overflow: auto; padding: 24px; }
+  body.clean header, body.clean footer { display: none; }
+  #error { color: #b42318; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<header>
+  <strong>OpenUI in a browser</strong>
+  <span id="source"></span>
+  <span class="spacer"></span>
+  <label>File <input id="file" type="file" accept=".jsonl"></label>
+  <button id="play" type="button">Play</button>
+</header>
+<main><div id="root"></div><p id="error"></p></main>
+<footer><span id="status">Loading…</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/@openuidev/browser-bundle@0.2.4/dist/openui-bundle.min.js"
+        integrity="sha384-YVAK1qg3zWvwq9Xeld3u4azPJKA9WNCwJ9Eh8h/jkoOpfTTHZlcEXQ5aKgnvX5gu" crossorigin="anonymous"></script>
+<script>
+"use strict";
+// Query parameters:
+//   stream    the .jsonl to play, relative to this page (default: the committed recording)
+//   speed     playback speed, as openui-replay --speed (default 1)
+//   autoplay  start as soon as the stream loads (any value)
+//   clean     hide the header and footer, for recording the screen
+const params = new URLSearchParams(location.search);
+const streamUrl = params.get("stream") ?? "../../examples/streams/recorded.jsonl";
+const speed = Number(params.get("speed") ?? "1") || 1;
+if (params.has("clean")) document.body.classList.add("clean");
+
+const $ = (id) => document.getElementById(id);
+const { React, createRoot, Renderer, openuiChatLibrary } = window.__OpenUI;
+const root = createRoot($("root"));
+
+/**
+ * A recording as openui-replay reads it (examples/replay/main.cpp, loadStream): one JSON object a
+ * line, {"t": ms, "text": chunk}; a chunk's delay is its time minus the previous one's. A line
+ * without "text" is metadata; its "library" names the component library.
+ */
+function parseRecording(text) {
+  const chunks = [];
+  let library = "";
+  let last = 0;
+  for (const line of text.split("\n")) {
+    if (line === "") continue;
+    let o;
+    try { o = JSON.parse(line); } catch { o = {}; }
+    if (o === null || typeof o !== "object") o = {};
+    if (!("text" in o)) {
+      if (typeof o.library === "string") library = o.library;
+      continue;
+    }
+    const t = typeof o.t === "number" ? o.t : last;
+    chunks.push({ delay: Math.max(0, t - last), text: typeof o.text === "string" ? o.text : "" });
+    last = t;
+  }
+  return { chunks, library };
+}
+
+let stream = null;
+let timer = 0;
+
+function show(text, streaming) {
+  root.render(React.createElement(Renderer, { response: text, library: openuiChatLibrary, isStreaming: streaming }));
+}
+
+// The same schedule as openui-replay's Timer: the first chunk at once, then each chunk after its
+// own delay (divided by the speed).
+function play() {
+  if (!stream) return;
+  clearTimeout(timer);
+  let text = "";
+  let i = 0;
+  const started = performance.now();
+  show("", true);
+  const step = () => {
+    if (i >= stream.chunks.length) {
+      show(text, false);
+      $("status").textContent = `chunk ${i} / ${stream.chunks.length} · done in ${Math.round(performance.now() - started)} ms`;
+      return;
+    }
+    text += stream.chunks[i].text;
+    i++;
+    show(text, true);
+    $("status").textContent = `chunk ${i} / ${stream.chunks.length}`;
+    const next = stream.chunks[i];
+    timer = setTimeout(step, next ? Math.max(0, next.delay / speed) : 0);
+  };
+  timer = setTimeout(step, 0);
+}
+
+function load(text, name) {
+  stream = parseRecording(text);
+  $("source").textContent = name;
+  $("error").textContent = stream.library && stream.library !== "chat"
+    ? `This recording names the "${stream.library}" library; the browser bundle has only openuiChatLibrary.`
+    : "";
+  $("status").textContent = `${stream.chunks.length} chunks`;
+  if (params.has("autoplay")) play();
+}
+
+$("play").addEventListener("click", play);
+// R replays, as in openui-replay.
+document.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() === "r" && !e.ctrlKey && !e.metaKey && !e.altKey && e.target.tagName !== "INPUT") play();
+});
+$("file").addEventListener("change", async (e) => {
+  const f = e.target.files[0];
+  if (f) load(await f.text(), f.name);
+});
+
+fetch(streamUrl)
+  .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`${r.status} ${r.statusText}`))))
+  .then((text) => load(text, streamUrl.split("/").pop()))
+  .catch((err) => {
+    $("status").textContent = "No stream loaded";
+    $("error").textContent = `Could not load ${streamUrl} (${err.message}). Serve the repository over HTTP ` +
+      `(python3 -m http.server from its root) and open /demo/side-by-side/, or pick a .jsonl file above.`;
+  });
+</script>
+</body>
+</html>

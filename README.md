@@ -92,9 +92,10 @@ build/examples/replay/openui-replay         # watch bundled responses stream in
 | Example | What it shows |
 | --- | --- |
 | [`minimal`](examples/minimal/Main.qml) | One QML file: a `Renderer` fed a streaming program |
-| [`replay`](examples/replay) | Bundled or recorded streams, the raw source beside the UI, timing, a frame dump for GIFs |
-| [`chat`](examples/chat) | An OpenAI-compatible SSE chat. It uses a generated system prompt, turns actions into the next user turn, sends errors back to the model and merges its fix with edit mode, and has a source pane. Set `OPENUI_API_KEY`, and optionally `OPENUI_BASE_URL` (default OpenUI Cloud) and `OPENUI_MODEL` |
+| [`replay`](examples/replay) | Bundled or recorded streams, the raw source beside the UI, timing, a frame dump for GIFs; `--ui-only` for screen recordings |
+| [`chat`](examples/chat) | An OpenAI-compatible SSE chat. It uses a generated system prompt, turns actions into the next user turn, sends errors back to the model and merges its fix with edit mode, and has a source pane. Set `OPENUI_API_KEY`, and optionally `OPENUI_BASE_URL` (default OpenUI Cloud) and `OPENUI_MODEL`. `--record DIR` saves each reply with its timing |
 | [`custom-component`](examples/custom-component) | Components, functions and tools added from QML and from C++, and the prompt they produce |
+| [`demo/side-by-side`](demo/side-by-side) | The same recorded reply in OpenUI's React renderer in a browser and in `openui-replay`, with the same timing |
 | [`custom-item`](examples/custom-item) | A C++ `QQuickItem` drawn with a scene-graph shader, registered as a component, with `$state` bound both ways ([how](docs/ARCHITECTURE.md#custom-native-items)) |
 
 ## What's supported
@@ -157,6 +158,7 @@ build/examples/replay/openui-replay         # watch bundled responses stream in
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): layers, the keyed model, async without JavaScript, the delegate API
 - [docs/STREAMING.md](docs/STREAMING.md): the per-chunk pipeline, its guarantees, benchmarks
 - [docs/DEMO.md](docs/DEMO.md): a guided tour
+- [docs/VIDEO.md](docs/VIDEO.md): the one-minute video, shot by shot
 - [docs/SPEC_NOTES.md](docs/SPEC_NOTES.md): spec notes and divergences
 - [docs/react-ui-visual.md](docs/react-ui-visual.md): the react-ui reference the components follow
 
