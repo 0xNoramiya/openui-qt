@@ -361,11 +361,12 @@ TEST("serialize: jsonToOpenUI: edge cases: handles duplicate statementIds withou
 }
 
 TEST("json: surrogates are written as JSON.stringify writes the UTF-16 string") {
-    // Lone halves are escaped; a high half followed by a low half is one character.
-    CHECK_EQ(json::quote("\xED\xA0\xBD"), std::string(R"("\ud83d")"));
-    CHECK_EQ(json::quote("a\xED\xB8\x80"), std::string(R"("a\ude00")"));
+    // Lone halves are escaped; a high half followed by a low half is one character. (No raw
+    // strings here: MSVC reads \u in them as a universal-character-name.)
+    CHECK_EQ(json::quote("\xED\xA0\xBD"), std::string("\"\\ud83d\""));
+    CHECK_EQ(json::quote("a\xED\xB8\x80"), std::string("\"a\\ude00\""));
     CHECK_EQ(json::quote("\xED\xA0\xBD\xED\xB8\x80"), std::string("\"\xF0\x9F\x98\x80\""));
-    CHECK_EQ(json::quote("\xED\xB8\x80\xED\xA0\xBD"), std::string(R"("\ude00\ud83d")"));  // low, then high
+    CHECK_EQ(json::quote("\xED\xB8\x80\xED\xA0\xBD"), std::string("\"\\ude00\\ud83d\""));  // low, then high
     // ED A0..BF not followed by a continuation byte is not a surrogate: its bytes are kept.
     CHECK_EQ(json::quote("\xED\xAD\xED\xBF\xED\x61"), std::string("\"\xED\xAD\xED\xBF\xED\x61\""));
 }
