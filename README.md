@@ -84,6 +84,7 @@ build/examples/replay/openui-replay         # watch bundled responses stream in
 | [`replay`](examples/replay) | Bundled or recorded streams, the raw source beside the UI, timing, a frame dump for GIFs |
 | [`chat`](examples/chat) | An OpenAI-compatible SSE chat. It uses a generated system prompt, turns actions into the next user turn, sends errors back to the model and merges its fix with edit mode, and has a source pane. Set `OPENUI_API_KEY`, and optionally `OPENUI_BASE_URL` (default OpenUI Cloud) and `OPENUI_MODEL` |
 | [`custom-component`](examples/custom-component) | Components, functions and tools added from QML and from C++, and the prompt they produce |
+| [`custom-item`](examples/custom-item) | A C++ `QQuickItem` drawn with a scene-graph shader, registered as a component, with `$state` bound both ways ([how](docs/ARCHITECTURE.md#custom-native-items)) |
 
 ## What's supported
 

@@ -114,6 +114,34 @@ deliberate divergence, is listed in [SPEC_NOTES.md](SPEC_NOTES.md).
 - **Helpers in `qt/qml/private`.** Shared building blocks: flex stacks, card blocks, buttons, text
   fields, and chart primitives drawn with Qt Quick Shapes.
 
+## Custom native items
+
+A component's delegate can be a C++ `QQuickItem` that draws with the scene graph, for content QML
+does not draw well: image or video viewports, plots, maps, anything that wants its own GPU
+pipeline. `examples/custom-item` shows the whole path with `ImageViewport(source, zoom?,
+brightness?, contrast?)`, an image drawn by a `QSGMaterial` shader.
+
+1. **The item.** An ordinary `QQuickItem` with `QML_ELEMENT`, `ItemHasContents` and
+   `updatePaintNode`. Build its shaders with `qt_add_shaders(... BATCHABLE ...)`: the scene graph
+   batches materials and needs the batchable vertex variant.
+2. **The delegate.** A QML file whose root object is the item, declaring `node`, `props` and `ui`
+   like every delegate. It maps props to the item's properties and does nothing else. The item is
+   the delegate, so the renderer keeps that C++ object for as long as the element exists.
+3. **Registration.** `OpenUILibrary::addComponent(name, description, schema, delegate, bindable)`
+   adds it to the library and the system prompt. Props listed as bindable accept `$variables`
+   and appear as `$binding<...>` in the signature.
+4. **Two-way state.** In the delegate, `ui.stateField(name, props.zoom)` reads the bound
+   `$variable` and writes it with `setValue`. Let the item ask rather than change itself: on a
+   drag, `ImageViewport` emits `adjustRequested(zoom, brightness)` and the delegate writes the
+   fields. `$state` stays the only source of truth, so a `Button` running `@Set($zoom, 2)`, a
+   readout using `$zoom` and the item never disagree.
+
+Two things to know. A static QML module's target name must differ from the app's even after `-`
+becomes `_`, because rcc names resources after the target and one set silently replaces the
+other. The software scene graph does not draw custom materials, so test the pixels on a GPU
+backend; `tst_custom_item` checks them under Xvfb with Mesa's OpenGL
+(`custom_native_item_gpu`).
+
 ## Testing
 
 | What | Where | Checks |
@@ -123,4 +151,5 @@ deliberate divergence, is listed in [SPEC_NOTES.md](SPEC_NOTES.md).
 | Unit tests | `core/tests/unit` | lang-core's vitest suites, ported |
 | Signatures | `core/tests/signature_check.cpp` | schema-derived signatures equal Zod-derived ones |
 | Identity | `qt/tests/tst_identity.cpp` | no delegate recreated while streaming; focus, text and cursor survive |
+| Custom native item | `examples/custom-item/tests` | a C++ `QQuickItem` component is created once while streaming; `$state` binds both ways; shaders baked for every API; pixels on OpenGL |
 | Fuzzing | `fuzz/` (libFuzzer, ASan, UBSan) | six targets with invariants; committed corpora |
