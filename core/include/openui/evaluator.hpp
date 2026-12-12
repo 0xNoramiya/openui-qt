@@ -30,6 +30,12 @@ struct EvalError : std::runtime_error {
     using std::runtime_error::runtime_error;
 };
 
+/// Thrown when evaluation nests deeper than EvaluationContext::maxDepth (D19); caught per prop,
+/// as lang-core's RangeError for an exhausted call stack is.
+struct EvaluationTooDeep : EvalError {
+    using EvalError::EvalError;
+};
+
 /// Thrown when an evaluation passes EvaluationContext::maxSteps or maxWeight (D17).
 struct EvaluationTooLarge : EvalError {
     using EvalError::EvalError;
@@ -49,11 +55,18 @@ struct EvaluationLimits {
     /// The largest valueWeight an expression may produce: shared values can stand for
     /// exponentially large ones, and anything that prints, compares or displays a value expands it.
     std::size_t maxWeight = 2'000'000;
+    /// Nested evaluations (an expression inside an expression or an element, an element inside
+    /// an element). A state whose default contains an element that reads that state nests without
+    /// end; past this, the innermost prop fails with a runtime error (D19). The deepest program
+    /// the materializer builds is far shallower than this.
+    std::size_t maxDepth = 256;
 };
 
 struct EvaluationBudget {
     std::size_t elements = 0;
     std::size_t steps = 0;
+    /// Evaluations under way (see maxDepth).
+    std::size_t depth = 0;
     bool elementsLimited = false;
     bool stepsLimited = false;
     bool elementsExhausted = false;
@@ -84,6 +97,9 @@ struct EvaluationContext {
     /// Past maxSteps or maxWeight, evaluation throws EvaluationTooLarge; evaluateRoot reports it
     /// once as an `evaluation-too-large` runtime error (docs/SPEC_NOTES.md D17).
     std::size_t maxWeight = EvaluationLimits{}.maxWeight;
+    /// Nested evaluations allowed (0: no limit); past it, EvaluationTooDeep fails the innermost
+    /// prop, which reports a runtime error (docs/SPEC_NOTES.md D19).
+    std::size_t maxDepth = EvaluationLimits{}.maxDepth;
     /// Remaining budget, shared by one whole evaluation: set by the outermost evaluate(),
     /// evaluateElementProps() or evaluateRoot() when absent.
     std::shared_ptr<EvaluationBudget> budget;

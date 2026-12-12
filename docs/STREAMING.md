@@ -81,7 +81,8 @@ over the stream.
 ## Limits
 
 A few lines can describe an exponentially large tree (`a1 = Stack([a0, a0])`, `a2 = Stack([a1,
-a1])`, …), string (`s1 = s0 + s0`, …) or amount of work (nested `@Each`). lang-core has no limits
+a1])`, …), string (`s1 = s0 + s0`, …), amount of work (nested `@Each`) or depth (a state whose
+default holds an element that reads it). lang-core has no limits
 here; fuzzing found inputs that exhausted memory in every layer, so each layer has one. They are
 far above anything a real response needs, and below them the output is identical to lang-core's:
 
@@ -89,6 +90,7 @@ far above anything a real response needs, and below them the output is identical
 | --- | --- | --- |
 | Materialization (parser) | 250 000 weight units per parse; the 500-statement report needs ~5 000 | one `program-too-large` issue; the rest is null (SPEC_NOTES D17) |
 | Evaluation | 20 000 elements, 500 000 steps, values of weight ≤ 2 000 000 per render (`RendererOptions::limits`); a 1 000-row table takes 43 000 steps | one `tree-too-large` or `evaluation-too-large` runtime error (D14, D17) |
+| Nesting | expressions 2 000 levels deep when parsing; 256 nested evaluations (`RendererOptions::limits.maxDepth`), so a tree about 250 levels deep evaluates in full | the rest of the statement reads as null; the innermost prop fails with a `runtime-error` (D19) |
 | Renderer | `maxNodes` 2 000 delegates, `maxTextLength` 20 000 characters shown per string | a render error; long text ends in "…" (D15) |
 | JSON made from values with shared parts | 16 MiB (`json::kMaxSharedText`): query arguments, an action's item context, `jsonToOpenUI`, values handed to QML | the query fails alone (D18), the action is not sent, `std::length_error`, null (D16) |
 | `openui-parse` | `--max-output` 512 MiB of JSON | exit 4; JSONL answers `result-too-large` (D16) |

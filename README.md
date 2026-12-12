@@ -76,7 +76,7 @@ Q_IMPORT_QML_PLUGIN(OpenUIPlugin)
 
 ### Build this repository
 
-You need Qt 6.8+, CMake 3.21+ and a C++20 compiler. Linux also needs `libgl-dev libegl-dev libxkbcommon-dev`.
+You need Qt 6.8+ with the Qt Shader Tools module (for the custom-item example), CMake 3.21+ and a C++20 compiler. Linux also needs `libgl-dev libegl-dev libxkbcommon-dev`.
 
 ```sh
 cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/Qt/6.8.3/gcc_64
@@ -136,7 +136,7 @@ build/examples/replay/openui-replay         # watch bundled responses stream in
   - streaming one code point at a time never recreates a delegate
   - typing survives a streaming edit, with focus, text and cursor intact
   - lists growing mid-stream show every row
-- **Fuzzing:** six libFuzzer targets under ASan and UBSan, with committed corpora (5,400 inputs).
+- **Fuzzing:** six libFuzzer targets under ASan and UBSan, with committed corpora (5,500 inputs).
 - **CI:** Linux (GCC and Clang), macOS and Windows, plus conformance, fuzzing, clang-tidy and clang-format.
 
 [SPEC_NOTES.md](docs/SPEC_NOTES.md) records every place where the reference's source and its docs disagree (the source wins), and every deliberate divergence.
@@ -149,7 +149,8 @@ build/examples/replay/openui-replay         # watch bundled responses stream in
 - **CodeBlock highlighting is a small tokenizer** with VS Code colors, not Prism.
 - **DatePicker stores ISO date strings**, which survive saved state, where react-ui stores `Date` objects (SPEC_NOTES D13).
 - **OpenUI Cloud scripts are read but not run.** Their revision triggers refetches, but executing script code needs Cloud.
-- **Protective limits** keep a hostile or broken response from exhausting memory or stalling a stream: a few lines can describe an exponentially large tree. Parsing, evaluation, the renderer, JSON made from shared values and the CLI each have a budget far above real responses, with identical output below it; a query that cannot be evaluated fails alone instead of taking the app down ([STREAMING.md](docs/STREAMING.md#limits), SPEC_NOTES D14–D18).
+- **Protective limits** keep a hostile or broken response from exhausting memory or stalling a stream: a few lines can describe an exponentially large tree. Parsing, evaluation, the renderer, JSON made from shared values and the CLI each have a budget far above real responses, with identical output below it; a query that cannot be evaluated fails alone instead of taking the app down; a value that contains itself fails at one prop ([STREAMING.md](docs/STREAMING.md#limits), SPEC_NOTES D14–D19).
+- **Deep nesting needs stack.** Parsing and rendering recurse once per level of nesting. A program 300 levels deep fits Windows' default 1 MiB main-thread stack; deeper ones need more, so link Windows apps that render untrusted text with `/STACK:8388608` (8 MiB, the Linux and macOS default), as this repository's executables are (SPEC_NOTES D19).
 
 ## Docs
 

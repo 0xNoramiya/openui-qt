@@ -517,6 +517,7 @@ struct RendererRuntime::Impl {
         ctx.maxElements = opt.limits.maxElements;
         ctx.maxSteps = opt.limits.maxSteps;
         ctx.maxWeight = opt.limits.maxWeight;
+        ctx.maxDepth = opt.limits.maxDepth;
         ctx.getState = [this](const std::string& name) { return unwrapFieldValue(store.get(name)); };
         ctx.resolveRef = [weak](const std::string& name) -> Value {
             auto m = weak.lock();

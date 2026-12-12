@@ -624,6 +624,24 @@ Value evaluateNode(const AstPtr& nodePtr, const EvaluationContext& ctx, const Sc
     ctx.budget->tooLarge = true;
     throw EvaluationTooLarge(message);
 }
+
+/// One nested evaluation, for as long as it runs (EvaluationLimits::maxDepth, D19).
+class DepthGuard {
+public:
+    explicit DepthGuard(const EvaluationContext& ctx) : budget_(*ctx.budget) {
+        if (ctx.maxDepth && budget_.depth >= ctx.maxDepth)
+            throw EvaluationTooDeep("evaluation nests deeper than " + std::to_string(ctx.maxDepth) +
+                                    " levels (does a value contain itself, such as a state whose default "
+                                    "reads that state?)");
+        ++budget_.depth;
+    }
+    ~DepthGuard() { --budget_.depth; }
+    DepthGuard(const DepthGuard&) = delete;
+    DepthGuard& operator=(const DepthGuard&) = delete;
+
+private:
+    EvaluationBudget& budget_;
+};
 }  // namespace
 
 EvaluationContext withBudget(const EvaluationContext& ctx) {
@@ -650,6 +668,7 @@ Value evaluate(const AstPtr& nodePtr, const EvaluationContext& ctx, const Schema
                                   "multiply it)");
         --budget.steps;
     }
+    const DepthGuard depth(ctx);
     Value value = evaluateNode(nodePtr, ctx, schema);
     if (ctx.maxWeight && valueWeight(value) > ctx.maxWeight)
         stopTooLarge(ctx, "a value is larger than " + std::to_string(ctx.maxWeight) +
@@ -838,6 +857,7 @@ ElementPtr evaluateElementProps(const ElementPtr& el, const EvaluationContext& c
     const EvaluationContext& ctx = ctxIn;
     if (el->hasDynamicProps && !*el->hasDynamicProps) return el;
     if (!spendElement(ctx)) return emptied(el);
+    const DepthGuard depth(ctx);
     std::string key;
     auto report = [&](const std::string& msg) {
         if (!errors) return;

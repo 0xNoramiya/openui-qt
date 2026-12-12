@@ -4,7 +4,7 @@ A walkthrough from a fresh clone, in about ten minutes.
 
 ## 1. Build
 
-You need Qt 6.8 or newer, CMake 3.21 or newer, and a C++20 compiler (GCC 13, Clang 16 or
+You need Qt 6.8 or newer with the Qt Shader Tools module, CMake 3.21 or newer, and a C++20 compiler (GCC 13, Clang 16 or
 MSVC 2022). On Debian or Ubuntu, Qt Quick also needs `libgl-dev libegl-dev libxkbcommon-dev`.
 
 ```sh

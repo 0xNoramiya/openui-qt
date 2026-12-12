@@ -18,6 +18,13 @@ option(OPENUI_WERROR "Treat warnings as errors" ${PROJECT_IS_TOP_LEVEL})
 
 include(cmake/Warnings.cmake)
 
+# Parsing, materializing and evaluating recurse once per level of nesting. Windows gives a main
+# thread 1 MiB of stack where Linux and macOS give 8 MiB; this project's programs get 8 MiB
+# everywhere (docs/SPEC_NOTES.md D19). Only this project's own executables: not a parent's.
+if(MSVC)
+  string(APPEND CMAKE_EXE_LINKER_FLAGS " /STACK:8388608")
+endif()
+
 if(OPENUI_SANITIZE)
   add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer)
   add_link_options(-fsanitize=address,undefined)

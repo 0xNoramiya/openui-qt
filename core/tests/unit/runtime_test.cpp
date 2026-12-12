@@ -587,6 +587,82 @@ TEST("runtime: RendererOptions::limits bound each render") {
     EvaluationLimits tight;
     tight.maxSteps = 100;
     CHECK_EQ(errorsWith(tight), "evaluation-too-large");
+
+    // maxDepth: the same @Each chain nests 2 evaluations per level, 12 in all.
+    EvaluationLimits shallow;
+    shallow.maxDepth = 6;
+    CHECK_EQ(errorsWith(shallow), "runtime-error");
+    shallow.maxDepth = 0;  // no limit
+    CHECK_EQ(errorsWith(shallow), "");
+}
+
+// D19: a state whose default holds a value that reads that state nests without end when
+// evaluated. lang-core runs out of call stack and the innermost prop catches the RangeError; here
+// the innermost prop fails at EvaluationLimits::maxDepth, and the rest renders (found by fuzzing).
+namespace {
+std::vector<OpenUIError> renderErrors(const std::string& program, RendererTree* tree = nullptr) {
+    std::vector<OpenUIError> reported;
+    RendererCallbacks cb;
+    cb.onError = [&](const std::vector<OpenUIError>& e) { reported = e; };
+    Headless msg(cb);
+    msg.update(program, false, Value(), provider({{"load", tool(R"({"n": 1})")}}));
+    msg.settled();
+    if (tree) *tree = msg.tree();
+    msg.unmount();
+    return reported;
+}
+bool tooDeep(const OpenUIError& e) {
+    return e.message.find("evaluation nests deeper than 256 levels") != std::string::npos;
+}
+}  // namespace
+
+TEST("runtime: a state whose default holds an element that reads it fails at maxDepth, alone") {
+    RendererTree tree;
+    const auto errors = renderErrors("$q = Stack([Text($q)])\nroot = Stack([Text($q), Text(\"shown\")])", &tree);
+    CHECK_EQ(textOf(tree, 1), "shown");
+    CHECK_EQ(errors.size(), std::size_t(1));
+    if (errors.size() != 1) return;
+    CHECK_EQ(errors[0].code, "runtime-error");
+    CHECK_EQ(errors[0].component.value_or(""), "Text");
+    CHECK(errors[0].message.rfind("Evaluating prop \"text\" on Text failed: ", 0) == 0);
+    CHECK(tooDeep(errors[0]));
+}
+
+TEST("runtime: a state whose default is an array or object holding it is not a cycle") {
+    // The store evaluates a default once, when the state is created: `$q` reads as null in it.
+    for (const char* program : {"$q = [$q]\nroot = Stack([Text(\"\" + $q), Text(\"shown\")])",
+                                "$q = {a: $q}\nroot = Stack([Text(\"\" + $q.a), Text(\"shown\")])"}) {
+        RendererTree tree;
+        CHECK_EQ(codes(renderErrors(program, &tree)), "");
+        CHECK_EQ(textOf(tree, 1), "shown");
+    }
+}
+
+TEST("runtime: a query whose arguments hold a self-reading element runs: its props are not evaluated") {
+    RendererTree tree;
+    const auto errors = renderErrors(
+        "$q = Stack([Text($q)])\nd = Query(\"load\", {x: $q}, {n: 0})\nroot = Stack([Text(\"n=\" + d.n)])", &tree);
+    CHECK_EQ(codes(errors), "");
+    CHECK_EQ(textOf(tree, 0), "n=1");
+}
+
+TEST("runtime: a deep tree that reads state evaluates in full, below maxDepth") {
+    std::string program = "$x = \"leaf\"\nroot = Stack([";
+    for (int i = 0; i < 100; ++i) program += "Stack([";
+    program += "Text($x)";
+    for (int i = 0; i < 100; ++i) program += "])";
+    program += "])";
+    RendererTree tree;
+    CHECK(renderErrors(program, &tree).empty());
+    ElementPtr el = tree.root;
+    for (int i = 0; i <= 100 && el; ++i) {
+        const Value children = el->props.get("children");
+        el = children.isArray() && !children.asArray().empty() && children.asArray()[0].isElement()
+                 ? children.asArray()[0].elementPtr()
+                 : nullptr;
+    }
+    CHECK(el != nullptr && el->typeName == "Text");
+    if (el) CHECK_EQ(S(el->props.get("text")), "\"leaf\"");
 }
 
 TEST("runtime: ignores updates after unmount") {

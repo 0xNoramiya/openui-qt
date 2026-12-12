@@ -40,6 +40,7 @@ jobs:
       - uses: jurplel/install-qt-action@v4
         with:
           version: ${{ env.QT_VERSION }}
+          modules: qtshadertools  # examples/custom-item bakes its shaders with qt_add_shaders
           cache: true
       - name: Configure
         shell: bash
