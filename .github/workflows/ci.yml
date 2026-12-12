@@ -99,17 +99,22 @@ jobs:
       - name: Smoke on the framebuffer (linuxfb, eglfs)
         if: matrix.smoke && runner.os == 'Linux'
         shell: bash
+        env:
+          QT_FORCE_STDERR_LOGGING: "1"
         # The runner VM has a framebuffer (/dev/fb0) and a KMS device (/dev/dri/card*), as an
         # embedded board does: no X11 or Wayland. linuxfb draws into /dev/fb0, whose contents are
-        # saved too, as proof the pixels reached the device; eglfs renders with EGL on GBM and
-        # shows the result with KMS.
+        # saved too, as proof the pixels reached the device (fb2png.py fails on a blank dump).
+        # eglfs renders with EGL on GBM and shows the result with KMS, which scans out its own
+        # buffer, not /dev/fb0: its proof is the app's own frame, and the device is kept only if
+        # it shows something.
         run: |
           sudo chmod a+rw /dev/fb0 /dev/dri/card*
           for platform in linuxfb eglfs; do
+            head -c "$(( $(cut -d, -f2 /sys/class/graphics/fb0/virtual_size) * $(cat /sys/class/graphics/fb0/stride) ))" /dev/zero > /dev/fb0
             ( while sleep 0.2; do cat /dev/fb0 > fb.tmp 2>/dev/null && mv fb.tmp fb-$platform.raw; done ) &
             dump=$!
-            QT_QPA_PLATFORM=$platform QT_QPA_FB_DISABLE_INPUT=1 QT_QPA_EGLFS_DISABLE_INPUT=1 \
-            QT_QPA_EGLFS_INTEGRATION=eglfs_kms QT_QPA_EGLFS_HIDECURSOR=1 \
+            QT_QPA_PLATFORM=$platform QT_QPA_FB_DISABLE_INPUT=1 QT_QPA_FB_HIDECURSOR=1 \
+            QT_QPA_EGLFS_DISABLE_INPUT=1 QT_QPA_EGLFS_INTEGRATION=eglfs_kms QT_QPA_EGLFS_HIDECURSOR=1 \
               build/examples/replay/openui-replay :/streams/dashboard.oui --theme light --speed 4 \
                 --frames frames-$platform --quit-at-end --check 2>&1 | tee smoke/summary-$platform.txt
             status=${PIPESTATUS[0]}
@@ -118,10 +123,11 @@ jobs:
             test "$status" -eq 0
             cp "$(ls frames-$platform/frame-*.png | sort | tail -n 1)" smoke/$platform.png
           done
-          # linuxfb must have reached the device; for eglfs the device dump is informative only
-          # (KMS may scan out a buffer other than the fbdev one).
           python3 .github/scripts/fb2png.py fb-linuxfb.raw smoke/linuxfb-device.png
-          python3 .github/scripts/fb2png.py fb-eglfs.raw smoke/eglfs-device.png || true
+          if ! python3 .github/scripts/fb2png.py fb-eglfs.raw smoke/eglfs-device.png; then
+            rm -f smoke/eglfs-device.png
+            echo "/dev/fb0 stayed blank under eglfs (KMS scans out its own buffer)" | tee -a smoke/summary-eglfs.txt
+          fi
       - uses: actions/upload-artifact@v4
         if: matrix.smoke && always()
         with:
