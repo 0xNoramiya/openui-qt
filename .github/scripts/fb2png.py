@@ -5,12 +5,15 @@
 
 Reads the geometry from sysfs (virtual_size, bits_per_pixel, stride); 32 bpp is read as BGRX, the
 layout of the framebuffers Qt's linuxfb writes to. Prints how many distinct colours the image has,
-and exits 1 when it has only one (nothing was drawn).
+and exits 1 when it has fewer than 16: nothing was drawn (a cleared framebuffer with a stray cursor
+or a few dim pixels has two or three; a rendered UI, hundreds).
 """
 import pathlib
 import struct
 import sys
 import zlib
+
+MIN_COLOURS = 16
 
 
 def main() -> int:
@@ -45,7 +48,7 @@ def main() -> int:
     png += chunk(b"IEND", b"")
     out.write_bytes(png)
     print(f"{out}: {width}x{len(rows)}, {len(colours)}{'+' if len(colours) == 256 else ''} colours")
-    return 0 if len(colours) > 1 else 1
+    return 0 if len(colours) >= MIN_COLOURS else 1
 
 
 if __name__ == "__main__":

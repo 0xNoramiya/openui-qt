@@ -111,7 +111,9 @@ jobs:
         # buffer, not /dev/fb0: its proof is the app's own frame, and the device is kept only if
         # it shows something.
         run: |
-          sudo chmod a+rw /dev/fb0 /dev/dri/card*
+          # The console too, so linuxfb can switch it to graphics mode and the kernel's text
+          # cursor does not blink over the UI (as when run from the board's own console).
+          sudo chmod a+rw /dev/fb0 /dev/dri/card* /dev/tty0
           for platform in linuxfb eglfs; do
             head -c "$(( $(cut -d, -f2 /sys/class/graphics/fb0/virtual_size) * $(cat /sys/class/graphics/fb0/stride) ))" /dev/zero > /dev/fb0
             ( while sleep 0.2; do cat /dev/fb0 > fb.tmp 2>/dev/null && mv fb.tmp fb-$platform.raw; done ) &
