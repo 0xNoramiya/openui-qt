@@ -4,19 +4,19 @@ openui-qt is three layers. Each one depends only on the one below it.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ QML module `OpenUI` (qt/qml)                                                  │
-│   Renderer · RenderNode · Library · DefaultLibrary · ChatLibrary · Theme      │
-│   86 delegates (qt/qml/components) = react-ui's openuiLibrary + chat library  │
+│ QML module `OpenUI` (qt/qml)                                                 │
+│   Renderer · RenderNode · Library · DefaultLibrary · ChatLibrary · Theme     │
+│   86 delegates (qt/qml/components) = react-ui's openuiLibrary + chat library │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ Qt bridge `openui_qt` (qt/src, qt/include/openui/qt) — C++, Qt 6.8            │
-│   Value ⇄ QVariant/QJSValue/QJsonValue · QtScheduler · keyed Node model       │
-│   tool providers: FunctionTools (JS, Promise) · FutureTools (QFuture) ·       │
-│                   McpTools (MCP, Streamable HTTP) · ToolSet                   │
+│ Qt bridge `openui_qt` (qt/src, qt/include/openui/qt): C++, Qt 6.8            │
+│   Value ⇄ QVariant/QJSValue/QJsonValue · QtScheduler · keyed Node model      │
+│   tool providers: FunctionTools (JS, Promise) · FutureTools (QFuture) ·      │
+│                   McpTools (MCP, Streamable HTTP) · ToolSet                  │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ Core `openui_core` (core) — C++20, no Qt                                      │
-│   parser (batch + streaming) · materializer + schema validation · evaluator   │
+│ Core `openui_core` (core): C++20, no Qt                                      │
+│   parser (batch + streaming) · materializer + schema validation · evaluator  │
 │   store · query manager · actions · errors · edit (merge, serialize)         │
-│   stored messages + Cloud bundles · prompt generation · form validation       │
+│   stored messages + Cloud bundles · prompt generation · form validation      │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 

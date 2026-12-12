@@ -372,7 +372,7 @@ Inside card blocks, Tags are always forced to **sm** (and neutral when no varian
 | size | left | right (text) | right (number) | header | footer right (text / number) |
 |---|---|---|---|---|---|
 | default | body default 16 | body heavy 560 16 | number heavy 560 16 | both cells text-secondary | body large-heavy 560 18 / number large-heavy 560 18 (footer left: body default) |
-| small | body small 14 | body small-heavy 560 14 | number small-heavy 560 14 | — | — |
+| small | body small 14 | body small-heavy 560 14 | number small-heavy 560 14 | not rendered | not rendered |
 
 ### ListBlock / ListItem (`genui-lib/ListBlock`, `components/ListBlock`, `components/ListItem`)
 - `ListBlock(items: ListItem[], variant number|image = number, size default|small = default)`. `ListItem(title, subtitle?, image?{src, alt}, actionLabel?, action?)`.
