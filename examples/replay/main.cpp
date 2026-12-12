@@ -2,14 +2,20 @@
 // openui-replay: play an OpenUI Lang stream into a Renderer, with the raw source beside it.
 //
 //   openui-replay [FILE...] [--speed 1.0] [--theme light|dark] [--library default|chat]
-//                 [--ui-only] [--frames DIR] [--quit-at-end]
+//                 [--ui-only] [--frames DIR] [--quit-at-end [--check]]
 //
 // A stream is either a program (.oui: played at ~60 tokens/s) or a recording (.jsonl: one
 // {"t": ms, "text": "chunk"} per line, played with its own timing; a line without "text" is
 // metadata, and its "library" picks the component library, as openui-chat --record writes).
-// Without files, the bundled streams are listed. --library sets the library for streams that
-// don't name one. --ui-only shows only the rendered UI (for screen recordings); R replays. --frames writes one PNG per
-// frame (for GIFs); --quit-at-end exits after the first stream.
+// Without files, the bundled streams are listed.
+//
+//   --library    the library for streams that don't name one
+//   --ui-only    only the rendered UI, for screen recordings (R replays)
+//   --frames     one PNG per frame, for GIFs
+//   --quit-at-end  exit after the first stream
+//   --check      a smoke test, with --quit-at-end: the exit status is 0 when the stream rendered a
+//                tree with no errors and QML printed no warnings; 3 for render errors, 4 for an
+//                empty tree, 5 for QML warnings. A crash ends the process as usual.
 #include <QtQml/qqmlextensionplugin.h>
 #include <QCommandLineParser>
 #include <QDir>
@@ -18,6 +24,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QQmlApplicationEngine>
+#include <QQmlError>
 #include <QQuickWindow>
 
 #include "../common/screenshot.h"
@@ -72,6 +79,7 @@ int main(int argc, char* argv[]) {
     p.addOption({"height", "Window height.", "px", "800"});
     p.addOption({"quit-at-end", "Exit when the first stream ends."});
     p.addOption({"ui-only", "Show only the rendered UI, without the source and status pane."});
+    p.addOption({"check", "With --quit-at-end: exit non-zero on render errors, an empty tree or QML warnings."});
     p.process(app);
 
     if (const QString lib = p.value("library"); lib != QLatin1String("default") && lib != QLatin1String("chat")) {
@@ -100,11 +108,15 @@ int main(int argc, char* argv[]) {
                                  {"framesDir", p.value("frames")},
                                  {"quitAtEnd", p.isSet("quit-at-end")},
                                  {"uiOnly", p.isSet("ui-only")},
+                                 {"check", p.isSet("check")},
                                  {"width", p.value("width").toInt()},
                                  {"height", p.value("height").toInt()}});
     QObject::connect(
         &engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); },
         Qt::QueuedConnection);
+    int qmlWarnings = 0;
+    QObject::connect(&engine, &QQmlEngine::warnings, &app,
+                     [&qmlWarnings](const QList<QQmlError>& w) { qmlWarnings += static_cast<int>(w.size()); });
     engine.loadFromModule("Replay", "Main");
     if (engine.rootObjects().isEmpty()) return 1;
 
@@ -120,5 +132,10 @@ int main(int argc, char* argv[]) {
         });
     }
     openuiScreenshotOnRequest();
-    return app.exec();
+    const int status = app.exec();
+    if (p.isSet("check") && status == 0 && qmlWarnings > 0) {
+        qWarning("openui-replay: %d QML warning(s)", qmlWarnings);
+        return 5;
+    }
+    return status;
 }

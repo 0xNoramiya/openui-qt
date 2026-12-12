@@ -17,12 +17,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: Linux GCC, os: ubuntu-24.04, cc: gcc, cxx: g++, type: Release, extra: "" }
-          - { name: Linux Clang, os: ubuntu-24.04, cc: clang, cxx: clang++, type: Release, extra: "" }
-          - { name: Linux ASan+UBSan (Qt included), os: ubuntu-24.04, cc: clang, cxx: clang++, type: RelWithDebInfo, extra: "-DOPENUI_SANITIZE=ON -DOPENUI_BUILD_EXAMPLES=OFF" }
+          # smoke: play a bundled stream in openui-replay offscreen and keep its last frame (the
+          # sanitizer job builds no examples; the core and Qt tests run under it instead).
+          - { name: Linux GCC, id: linux-gcc, os: ubuntu-24.04, cc: gcc, cxx: g++, type: Release, extra: "", smoke: true }
+          - { name: Linux Clang, id: linux-clang, os: ubuntu-24.04, cc: clang, cxx: clang++, type: Release, extra: "", smoke: true }
+          - { name: Linux arm64, id: linux-arm64, os: ubuntu-24.04-arm, cc: gcc, cxx: g++, type: Release, extra: "", smoke: true }
+          - { name: Linux ASan+UBSan (Qt included), id: linux-asan, os: ubuntu-24.04, cc: clang, cxx: clang++, type: RelWithDebInfo, extra: "-DOPENUI_SANITIZE=ON -DOPENUI_BUILD_EXAMPLES=OFF", smoke: false }
           # macos-15: Qt 6.8 links the AGL framework, which the SDK on macos-latest no longer has.
-          - { name: macOS, os: macos-15, cc: clang, cxx: clang++, type: Release, extra: "" }
-          - { name: Windows MSVC, os: windows-2022, cc: cl, cxx: cl, type: Release, extra: "" }
+          - { name: macOS, id: macos, os: macos-15, cc: clang, cxx: clang++, type: Release, extra: "", smoke: true }
+          - { name: Windows MSVC, id: windows, os: windows-2022, cc: cl, cxx: cl, type: Release, extra: "", smoke: true }
     steps:
       - uses: actions/checkout@v4
       - name: Linux packages
@@ -31,16 +34,25 @@ jobs:
         run: >
           sudo apt-get update && sudo apt-get install -y libgl-dev libegl-dev libxkbcommon-dev ninja-build
           xvfb libgl1-mesa-dri libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1
-          libxcb-render-util0 libxcb-xkb1 libxcb-image0 libxcb-shape0
+          libxcb-render-util0 libxcb-xkb1 libxcb-image0 libxcb-shape0 libgbm1 libdrm2 libegl-mesa0
       - name: macOS packages
         if: runner.os == 'macOS'
         run: brew install ninja
       - uses: ilammy/msvc-dev-cmd@v1
         if: runner.os == 'Windows'
       - uses: jurplel/install-qt-action@v4
+        if: runner.arch != 'ARM64'
         with:
           version: ${{ env.QT_VERSION }}
           modules: qtshadertools  # examples/custom-item bakes its shaders with qt_add_shaders
+          cache: true
+      - uses: jurplel/install-qt-action@v4
+        if: runner.arch == 'ARM64'
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: linux_arm64
+          arch: linux_gcc_arm64
+          modules: qtshadertools
           cache: true
       - name: Configure
         shell: bash
@@ -60,6 +72,59 @@ jobs:
         if: runner.os == 'Linux'
         shell: bash
         run: ctest --test-dir build -N | grep -q custom_native_item_gpu
+      - name: Smoke (openui-replay, offscreen)
+        if: matrix.smoke
+        shell: bash
+        env:
+          QT_QPA_PLATFORM: offscreen
+        # --check fails on a crash, render errors, an empty tree or QML warnings; the last frame
+        # of the frame dump is the screenshot.
+        run: |
+          case "$RUNNER_OS" in
+            Linux) app=build/examples/replay/openui-replay ;;
+            macOS) app=build/examples/replay/openui-replay.app/Contents/MacOS/openui-replay ;;
+            Windows) app=build/openui-replay.exe ;;
+          esac
+          mkdir -p smoke
+          "$app" :/streams/dashboard.oui --theme light --speed 4 --width 1200 --height 800 \
+            --frames smoke-frames --quit-at-end --check 2>&1 | tee smoke/summary.txt
+          status=${PIPESTATUS[0]}
+          echo "exit status $status" >> smoke/summary.txt
+          test "$status" -eq 0
+          last=$(ls smoke-frames/frame-*.png | sort | tail -n 1)
+          cp "$last" smoke/smoke.png
+      - name: Smoke on the framebuffer (linuxfb, eglfs)
+        if: matrix.smoke && runner.os == 'Linux'
+        shell: bash
+        # The runner VM has a framebuffer (/dev/fb0) and a KMS device (/dev/dri/card*), as an
+        # embedded board does: no X11 or Wayland. linuxfb draws into /dev/fb0, whose contents are
+        # saved too, as proof the pixels reached the device; eglfs renders with EGL on GBM and
+        # shows the result with KMS.
+        run: |
+          sudo chmod a+rw /dev/fb0 /dev/dri/card*
+          for platform in linuxfb eglfs; do
+            ( while sleep 0.2; do cat /dev/fb0 > fb.tmp 2>/dev/null && mv fb.tmp fb-$platform.raw; done ) &
+            dump=$!
+            QT_QPA_PLATFORM=$platform QT_QPA_FB_DISABLE_INPUT=1 QT_QPA_EGLFS_DISABLE_INPUT=1 \
+            QT_QPA_EGLFS_INTEGRATION=eglfs_kms QT_QPA_EGLFS_HIDECURSOR=1 \
+              build/examples/replay/openui-replay :/streams/dashboard.oui --theme light --speed 4 \
+                --frames frames-$platform --quit-at-end --check 2>&1 | tee smoke/summary-$platform.txt
+            status=${PIPESTATUS[0]}
+            kill $dump
+            echo "exit status $status" >> smoke/summary-$platform.txt
+            test "$status" -eq 0
+            cp "$(ls frames-$platform/frame-*.png | sort | tail -n 1)" smoke/$platform.png
+          done
+          # linuxfb must have reached the device; for eglfs the device dump is informative only
+          # (KMS may scan out a buffer other than the fbdev one).
+          python3 .github/scripts/fb2png.py fb-linuxfb.raw smoke/linuxfb-device.png
+          python3 .github/scripts/fb2png.py fb-eglfs.raw smoke/eglfs-device.png || true
+      - uses: actions/upload-artifact@v4
+        if: matrix.smoke && always()
+        with:
+          name: smoke-${{ matrix.id }}
+          path: smoke/
+          if-no-files-found: error
       - name: Benchmark
         shell: bash
         run: cmake --build build --target openui-bench-run

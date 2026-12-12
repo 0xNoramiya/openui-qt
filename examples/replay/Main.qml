@@ -13,6 +13,7 @@ ApplicationWindow {
     property string framesDir: ""
     property bool quitAtEnd: false
     property bool uiOnly: false
+    property bool check: false
     property int current: 0
     property int chunk: 0
     property string text: ""
@@ -44,8 +45,10 @@ ApplicationWindow {
             if (!s || app.chunk >= s.chunks.length) {
                 app.playing = false
                 app.totalMs = Date.now() - app.startedAt
-                if (app.framesDir !== "") { app.holdFrames = true; hold.start() }
-                else if (app.quitAtEnd) Qt.quit()
+                // Hold the last frame, and let the final render (errors come once the stream
+                // ends) settle before quitting.
+                app.holdFrames = app.framesDir !== ""
+                if (app.holdFrames || app.quitAtEnd) hold.start()
                 return
             }
             app.text += s.chunks[app.chunk].text
@@ -55,7 +58,18 @@ ApplicationWindow {
             restart()
         }
     }
-    Timer { id: hold; interval: 1500; onTriggered: { app.holdFrames = false; if (app.quitAtEnd) Qt.quit() } }
+    Timer { id: hold; interval: 1500; onTriggered: { app.holdFrames = false; if (app.quitAtEnd) app.finish() } }
+
+    /// --quit-at-end: exit; with --check, with a status that says whether the stream rendered.
+    function finish() {
+        if (!check) { Qt.quit(); return }
+        const s = streams[current]
+        const errors = renderer.errors
+        console.info("openui-replay: " + (s ? s.name : "no stream") + ": " + chunk + " chunks, " + renderer.nodeCount
+                     + " nodes, " + errors.length + " errors, " + totalMs + " ms")
+        for (const e of errors) console.info("  " + e.code + ": " + e.message)
+        Qt.exit(!s || !renderer.rootNode || renderer.nodeCount === 0 ? 4 : errors.length > 0 ? 3 : 0)
+    }
 
     // R replays the current stream (also with --ui-only, which hides the toolbar).
     Shortcut { sequence: "R"; onActivated: app.play(app.current) }

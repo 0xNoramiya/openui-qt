@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Prebuilt openui-replay and openui-chat, so nobody needs Qt to try them:
-# Linux AppImage, macOS .app (zip), Windows folder (zip). Runs on a version tag, or by hand.
+# Linux AppImages (x86_64 and arm64), macOS .app (zip), Windows folder (zip). Runs on a version
+# tag, or by hand.
 name: Release
 
 on:
@@ -22,7 +23,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # The oldest glibc each architecture's Qt allows: Qt's x86_64 binaries are built on
+          # RHEL 8, its arm64 ones on Ubuntu 24.04.
           - { name: Linux, os: ubuntu-22.04 }
+          - { name: Linux arm64, os: ubuntu-24.04-arm }
           # macos-15: Qt 6.8 links the AGL framework, which the SDK on macos-latest no longer has.
           - { name: macOS, os: macos-15 }
           - { name: Windows, os: windows-2022 }
@@ -33,16 +37,26 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ninja-build libgl-dev libegl-dev libxkbcommon-dev libxkbcommon-x11-0 \
-            libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-render-util0 libxcb-xkb1 libxcb-image0 libxcb-shape0 libfuse2
+            libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-render-util0 libxcb-xkb1 libxcb-image0 libxcb-shape0 \
+            libopengl0 libgbm1 libdrm2 libegl-mesa0 libgl1-mesa-dri
       - name: macOS packages
         if: runner.os == 'macOS'
         run: brew install ninja
       - uses: ilammy/msvc-dev-cmd@v1
         if: runner.os == 'Windows'
       - uses: jurplel/install-qt-action@v4
+        if: runner.arch != 'ARM64'
         with:
           version: ${{ env.QT_VERSION }}
           modules: qtshadertools  # examples/custom-item bakes its shaders with qt_add_shaders
+          cache: true
+      - uses: jurplel/install-qt-action@v4
+        if: runner.arch == 'ARM64'
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: linux_arm64
+          arch: linux_gcc_arm64
+          modules: qtshadertools
           cache: true
       - name: Build
         shell: bash
@@ -52,20 +66,39 @@ jobs:
 
       - name: AppImages (Linux)
         if: runner.os == 'Linux'
+        # linuxfb and eglfs are for screens without X11 or Wayland (docs/EMBEDDED.md). eglfs draws
+        # through a device integration plugin that linuxdeploy-plugin-qt does not deploy, so it is
+        # added before the AppImage is made.
         run: |
-          curl -sSLO https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
-          curl -sSLO https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
+          arch=$(uname -m)
+          case "$arch" in x86_64) name=x86_64 ;; aarch64) name=arm64 ;; *) echo "unknown $arch"; exit 1 ;; esac
+          curl -sSLO https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-$arch.AppImage
+          curl -sSLO https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-$arch.AppImage
           chmod +x linuxdeploy*.AppImage
           mkdir -p dist
           for app in replay chat; do
             rm -rf AppDir
             QMAKE=$(which qmake) QML_SOURCES_PATHS="$PWD/qt/qml:$PWD/examples/$app" \
-            EXTRA_PLATFORM_PLUGINS="libqoffscreen.so;libqwayland-egl.so;libqwayland-generic.so" \
-              ./linuxdeploy-x86_64.AppImage --appimage-extract-and-run --appdir AppDir \
+            EXTRA_PLATFORM_PLUGINS="libqoffscreen.so;libqwayland-egl.so;libqwayland-generic.so;libqlinuxfb.so;libqeglfs.so" \
+              ./linuxdeploy-$arch.AppImage --appimage-extract-and-run --appdir AppDir \
                 -e build/examples/$app/openui-$app -d packaging/openui-$app.desktop -i packaging/openui.png \
-                --plugin qt --output appimage
-            mv OpenUI_*-x86_64.AppImage dist/openui-$app-linux-x86_64.AppImage
+                --plugin qt
+            mkdir -p AppDir/usr/plugins/egldeviceintegrations
+            cp "$QT_ROOT_DIR/plugins/egldeviceintegrations/libqeglfs-kms-integration.so" AppDir/usr/plugins/egldeviceintegrations/
+            ./linuxdeploy-$arch.AppImage --appimage-extract-and-run --appdir AppDir \
+              --deploy-deps-only AppDir/usr/plugins/egldeviceintegrations --output appimage
+            mv OpenUI_*-$arch.AppImage dist/openui-$app-linux-$name.AppImage
           done
+
+      - name: Smoke the AppImage (Linux)
+        if: runner.os == 'Linux'
+        # The packaged replay, as a user runs it: offscreen, and on the runner's framebuffer.
+        run: |
+          app=$(ls dist/openui-replay-linux-*.AppImage)
+          QT_QPA_PLATFORM=offscreen "$app" --appimage-extract-and-run :/streams/dashboard.oui --speed 4 --quit-at-end --check
+          sudo chmod a+rw /dev/fb0
+          QT_QPA_PLATFORM=linuxfb QT_QPA_FB_DISABLE_INPUT=1 \
+            "$app" --appimage-extract-and-run :/streams/dashboard.oui --speed 4 --quit-at-end --check
 
       - name: Apps (macOS)
         if: runner.os == 'macOS'
@@ -90,7 +123,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: openui-${{ runner.os }}
+          name: openui-${{ runner.os }}-${{ runner.arch }}
           path: dist/*
 
   publish:
@@ -110,7 +143,10 @@ jobs:
             - **openui-replay**: watch bundled OpenUI Lang responses stream into native Qt Quick UI.
             - **openui-chat**: chat with a model; set `OPENUI_API_KEY` (and optionally `OPENUI_BASE_URL`, `OPENUI_MODEL`).
 
-            Linux: `chmod +x openui-replay-linux-x86_64.AppImage && ./openui-replay-linux-x86_64.AppImage`.
+            Linux (x86_64 or arm64): `chmod +x openui-replay-linux-x86_64.AppImage && ./openui-replay-linux-x86_64.AppImage`.
+            The arm64 AppImages need glibc 2.39 or newer (Ubuntu 24.04, Debian 13, Raspberry Pi OS 13);
+            on a screen without a desktop, run them with `QT_QPA_PLATFORM=eglfs` or `linuxfb`
+            (docs/EMBEDDED.md).
             It uses the system's OpenGL library, as AppImages should; if it reports `libOpenGL.so.0`
             missing, install it (`sudo apt install libopengl0` on Debian and Ubuntu).
             macOS: the apps are not notarized; the first time, right-click → Open.
