@@ -27,14 +27,18 @@ openui-qt is a C++20 port of OpenUI's reference runtime, plus a QML renderer wit
 
 ## Try it without building anything
 
-Download `openui-replay` for Linux (AppImage), macOS or Windows from the [latest release](https://github.com/0xNoramiya/openui-qt/releases/latest). Run it and watch bundled responses stream into native components. `openui-chat` is there too; set `OPENUI_API_KEY` and chat with a model. On Linux the AppImage uses the system's OpenGL library; if it reports `libOpenGL.so.0` missing, install it (`sudo apt install libopengl0` on Debian and Ubuntu).
+Download `openui-replay` for Linux (x86_64 or arm64 AppImage), macOS or Windows from the [latest release](https://github.com/0xNoramiya/openui-qt/releases/latest). Run it and watch bundled responses stream into native components. `openui-chat` is there too; set `OPENUI_API_KEY` and chat with a model. On Linux the AppImage uses the system's OpenGL library; if it reports `libOpenGL.so.0` missing, install it (`sudo apt install libopengl0` on Debian and Ubuntu). For a board with no desktop, such as a Raspberry Pi, see [docs/EMBEDDED.md](docs/EMBEDDED.md).
 
 ## Why Qt
 
-- **No browser to ship.** The renderer is Qt Quick: on embedded Linux it draws straight to the display with `eglfs` or `linuxfb`, with no X11, Wayland or web engine. The `openui-replay` AppImage is 45 MB with Qt included.
+- **No browser to ship.** The renderer is Qt Quick: on embedded Linux it draws straight to the display with `eglfs` or `linuxfb`, with no X11, Wayland or web engine. CI runs it that way on Linux arm64 and x86_64 virtual machines; it has not yet run on a Raspberry Pi ([EMBEDDED.md](docs/EMBEDDED.md) separates the two). The `openui-replay` AppImage is 45 MB with Qt included.
 - **Native in the same tree.** Generated UI sits beside your own QML and C++ items. A GPU-drawn C++ `QQuickItem` can be an OpenUI component ([custom-item](examples/custom-item)), so a viewport, plot or map lives inside the model's layout and shares its `$state`.
 - **One implementation of the language.** The core is a C++ port checked against the reference on every chunk, so what the model writes behaves as it does in OpenUI's browser renderer.
-- **Qt's platforms.** Linux, Windows and macOS from one CMake build, each built and tested in CI.
+- **Qt's platforms.** Linux (x86_64 and arm64), Windows and macOS from one CMake build, each built, tested and smoke-run in CI.
+
+![openui-replay on Linux arm64, read back from the framebuffer](docs/images/arm64-framebuffer.png)
+
+*Linux arm64 in CI, no display server: `openui-replay` drew the bundled dashboard with `linuxfb` into the runner's framebuffer, and this is `/dev/fb0` read back (artifact `smoke-linux-arm64`). A GitHub-hosted arm64 VM, not a Raspberry Pi.*
 
 ## Quick start
 
@@ -132,13 +136,13 @@ build/examples/replay/openui-replay         # watch bundled responses stream in
   ```sh
   cmake -S . -B build -DOPENUI_BUILD_QT=OFF && cmake --build build && cd conformance && npm ci && node --experimental-require-module run.mjs
   ```
-- **Unit tests:** lang-core's own suites, ported to C++ (209 cases).
+- **Unit tests:** 235 cases: lang-core's own suites ported to C++, plus this port's limits and divergences.
 - **Identity test** ([`qt/tests/tst_identity.cpp`](qt/tests/tst_identity.cpp)):
   - streaming one code point at a time never recreates a delegate
   - typing survives a streaming edit, with focus, text and cursor intact
   - lists growing mid-stream show every row
 - **Fuzzing:** six libFuzzer targets under ASan and UBSan, with committed corpora (5,500 inputs).
-- **CI:** Linux (GCC and Clang), macOS and Windows, plus conformance, fuzzing, clang-tidy and clang-format.
+- **CI:** Linux (GCC, Clang and arm64), Debian 13 arm64 with Debian's own Qt, macOS and Windows, plus conformance, fuzzing, clang-tidy and clang-format. Every job that builds the apps smoke-runs them: `openui-replay --check` plays a bundled stream offscreen and fails on a crash, render errors, an empty tree or QML warnings, and its last frame is uploaded as a screenshot; on Linux it also runs under `linuxfb` and `eglfs`. The release workflow runs the AppImages in a clean Debian 13 and the kiosk unit from [EMBEDDED.md](docs/EMBEDDED.md).
 
 [SPEC_NOTES.md](docs/SPEC_NOTES.md) records every place where the reference's source and its docs disagree (the source wins), and every deliberate divergence.
 

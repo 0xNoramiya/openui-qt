@@ -19,7 +19,7 @@ Checked by CI, on GitHub-hosted runners:
 | The replay smoke under `eglfs` with `eglfs_kms` on the VM's KMS device, rendered by Mesa in software (llvmpipe); the app's last frame is `eglfs.png` | CI, `Linux arm64`, artifact `smoke-linux-arm64` |
 | Build and every test with Debian 13's own Qt (6.8.2) on arm64, installed with the build command below as written | CI, job `Debian 13 arm64 (Debian's Qt)` |
 | The arm64 AppImage, built on `ubuntu-24.04-arm`, run offscreen, under `linuxfb` and under `eglfs` | Release workflow, `Linux arm64` |
-| The AppImages in a clean Debian 13 container with only the runtime packages below: every bundled library resolves, and the replay smoke passes | Release workflow, both Linux jobs |
+| The AppImages in a clean Debian 13 container with only the runtime packages below: every bundled library resolves, the replay smoke passes, and `openui-chat --check` finds OpenSSL for HTTPS (and fails with libssl hidden, so the check is known to work) | Release workflow, both Linux jobs |
 | The kiosk unit below, as written: systemd starts `openui-chat` under `eglfs` as an unprivileged user and it is still running, never restarted, 20 seconds later | Release workflow, both Linux jobs |
 
 Not tested anywhere:
@@ -55,7 +55,7 @@ Install the runtime libraries, the same list the release workflow installs in a 
 
 ```sh
 sudo apt update
-sudo apt install -y --no-install-recommends libegl1 libgl1 libglx0 libopengl0 libx11-6 libx11-xcb1 libxcb1 libcom-err2 libdrm2 libgbm1 libfontconfig1 libfreetype6 libgpg-error0 libwayland-client0 fonts-dejavu-core libegl-mesa0 libgl1-mesa-dri
+sudo apt install -y --no-install-recommends libegl1 libgl1 libglx0 libopengl0 libx11-6 libx11-xcb1 libxcb1 libice6 libsm6 libcom-err2 libdrm2 libgbm1 libfontconfig1 libfreetype6 libgpg-error0 libwayland-client0 fonts-dejavu-core libegl-mesa0 libgl1-mesa-dri libssl3t64 ca-certificates
 ```
 
 Download both apps from the [latest release](https://github.com/0xNoramiya/openui-qt/releases/latest)

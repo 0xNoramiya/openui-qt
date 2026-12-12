@@ -137,8 +137,8 @@ jobs:
         # installed; the doc must carry the script's exact list.
         run: |
           grep -qF "$(.github/scripts/appimage-in-debian.sh --print-packages)" docs/EMBEDDED.md
-          docker run --rm -v "$PWD:/w" -w /w debian:trixie \
-            .github/scripts/appimage-in-debian.sh "$(ls dist/openui-replay-linux-*.AppImage)"
+          docker run --rm -v "$PWD:/w" -w /w debian:trixie .github/scripts/appimage-in-debian.sh \
+            "$(ls dist/openui-replay-linux-*.AppImage)" "$(ls dist/openui-chat-linux-*.AppImage)"
 
       - name: Apps (macOS)
         if: runner.os == 'macOS'

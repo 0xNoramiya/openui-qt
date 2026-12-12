@@ -84,11 +84,15 @@ jobs:
         # of the frame dump is the screenshot.
         run: |
           case "$RUNNER_OS" in
-            Linux) app=build/examples/replay/openui-replay ;;
-            macOS) app=build/examples/replay/openui-replay.app/Contents/MacOS/openui-replay ;;
+            Linux) app=build/examples/replay/openui-replay; chat=build/examples/chat/openui-chat ;;
+            macOS) app=build/examples/replay/openui-replay.app/Contents/MacOS/openui-replay
+                   chat=build/examples/chat/openui-chat.app/Contents/MacOS/openui-chat ;;
             # Offscreen on Windows reads fonts from a directory, not from DirectWrite.
-            Windows) app=build/openui-replay.exe; export QT_QPA_FONTDIR='C:\Windows\Fonts' ;;
+            Windows) app=build/openui-replay.exe; chat=build/openui-chat.exe
+                     export QT_QPA_FONTDIR='C:\Windows\Fonts' ;;
           esac
+          # The chat's UI loads without QML warnings and it has a TLS library (it sends nothing).
+          "$chat" --check
           mkdir -p smoke
           set +e  # record the status even when the run fails
           "$app" :/streams/dashboard.oui --theme light --speed 4 --width 1200 --height 800 \
