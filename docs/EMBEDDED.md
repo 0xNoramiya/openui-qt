@@ -59,7 +59,9 @@ sudo apt install -y --no-install-recommends libegl1 libgl1 libglx0 libopengl0 li
 ```
 
 Download both apps from the [latest release](https://github.com/0xNoramiya/openui-qt/releases/latest)
-and unpack them into `/opt`. Unpacking avoids FUSE, which Raspberry Pi OS Lite does not install:
+and unpack them into `/opt`. Unpacking avoids FUSE, which Raspberry Pi OS Lite does not install. An
+AppImage unpacks readable by your user only, so the last two lines give the apps to root and let
+every user run them, which the kiosk unit below needs:
 
 ```sh
 for app in replay chat; do
@@ -67,6 +69,8 @@ for app in replay chat; do
   chmod +x "openui-$app-linux-arm64.AppImage"
   "./openui-$app-linux-arm64.AppImage" --appimage-extract >/dev/null
   sudo mv squashfs-root "/opt/openui-$app"
+  sudo chown -R root:root "/opt/openui-$app"
+  sudo chmod -R a+rX,go-w "/opt/openui-$app"
 done
 ```
 

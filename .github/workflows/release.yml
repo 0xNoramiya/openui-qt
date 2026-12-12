@@ -99,6 +99,11 @@ jobs:
           sudo useradd --system --create-home --shell /usr/sbin/nologin kiosk
           ( cd "$RUNNER_TEMP" && "$GITHUB_WORKSPACE"/dist/openui-chat-linux-*.AppImage --appimage-extract >/dev/null \
             && sudo mv squashfs-root /opt/openui-chat )
+          # The doc's own lines, which the kiosk user needs to run the app:
+          grep -qxF '  sudo chown -R root:root "/opt/openui-$app"' docs/EMBEDDED.md
+          grep -qxF '  sudo chmod -R a+rX,go-w "/opt/openui-$app"' docs/EMBEDDED.md
+          sudo chown -R root:root /opt/openui-chat
+          sudo chmod -R a+rX,go-w /opt/openui-chat
           sudo install -d /etc/openui
           sudo install -m 600 /dev/null /etc/openui/chat.env
           echo "OPENUI_API_KEY=placeholder" | sudo tee /etc/openui/chat.env >/dev/null

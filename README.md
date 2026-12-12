@@ -144,7 +144,7 @@ build/examples/replay/openui-replay         # watch bundled responses stream in
 
 ## Known gaps
 
-- **Streaming scales with program size.** Per-chunk work grows with the program, as in the reference: about 25 µs per chunk for a dashboard, about 1.2 ms for a 500-statement report ([STREAMING.md](docs/STREAMING.md)). Incremental materialization is the next step.
+- **Streaming scales with program size.** Every update re-renders the whole program, as the reference does. The core takes about 25 µs per chunk for a dashboard and about 1.2 ms for a 500-statement report. The Qt renderer's reconcile pass, which visits every node on each update, costs more: about 3 ms per update for a 44-node dashboard, but about 100 ms near the end of the 500-statement report (902 nodes). So a response that long updates about ten times a second while it streams, and keeps the UI thread busy ([STREAMING.md](docs/STREAMING.md#the-qt-side)). Making both incremental is the next step.
 - **Charts are drawn natively, not with react-ui's d3/SVG code.** Scales, ticks, curves, colors and number formats are ported. Some interactions are simplified: the "N more" legend collapse, scroll buttons in horizontal bar charts, and the pie legend's "Show more".
 - **Markdown uses Qt's renderer** (CommonMark with GFM). There is no KaTeX math, and `[n]` citations aren't linked to the chat Card's sources.
 - **CodeBlock highlighting is a small tokenizer** with VS Code colors, not Prism.

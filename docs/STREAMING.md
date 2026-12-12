@@ -73,6 +73,26 @@ its results bit for bit. Up to a few hundred statements this stays far below a 1
 materialization incremental (reusing a completed statement's subtree when nothing it references
 changed) is the planned next step; the harness's per-chunk comparison makes it safe to do.
 
+### The Qt side
+
+`OPENUI_TRACE_RENDER=1` logs each update's time in the core and in the renderer's reconcile pass,
+which walks the whole tree to update, create and remove items. Release build, AMD Ryzen 5 6600H,
+`openui-replay --ui-only` offscreen, mean per update:
+
+| Stream | Nodes | Core | Reconcile |
+| --- | ---: | ---: | ---: |
+| forms (end) | 40 | 0.25 ms | 1.1 ms |
+| dashboard (end) | 44 | 0.29 ms | 2.8 ms |
+| report, first 2 KB | | 0.16 ms | 1.3 ms |
+| report, 8 to 10 KB | | 1.4 ms | 28 ms |
+| report, 17 to 19 KB | | 2.9 ms | 57 ms |
+| report, last 2 KB | 902 | 5.7 ms | 99 ms |
+
+Reconcile grows with the tree and dominates for long responses: near the end of the report an update
+takes about 0.1 s, so the UI follows the stream about ten times a second and its thread stays busy.
+Updates never queue up, because a render that is already pending absorbs later chunks. Making
+reconcile skip subtrees whose props did not change is the Qt side of the same next step.
+
 **Delegates.** Creating QML items dominates the Qt side. Measured with `OPENUI_TRACE_RENDER=1`
 (100 of each, created at once): text components ≈ 0.5–0.8 ms each, tables ≈ 3 ms, cartesian charts
 ≈ 5 ms. While streaming, delegates are created as their statements complete, so the cost is spread
