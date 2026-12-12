@@ -65,7 +65,7 @@ With FetchContent. Find the Qt components openui-qt uses in your own project too
 ```cmake
 find_package(Qt6 6.8 REQUIRED COMPONENTS Quick QuickControls2 Network)
 include(FetchContent)
-FetchContent_Declare(openui_qt GIT_REPOSITORY https://github.com/0xNoramiya/openui-qt.git GIT_TAG v0.1.0)
+FetchContent_Declare(openui_qt GIT_REPOSITORY https://github.com/0xNoramiya/openui-qt.git GIT_TAG v0.1.1)
 FetchContent_MakeAvailable(openui_qt)
 target_link_libraries(myapp PRIVATE openui::qt openui::qtplugin)
 ```
