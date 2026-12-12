@@ -1,0 +1,22 @@
+//”””” WrongGng
+ctle, $priority)]))
+creatp", Action([@Set($m, 9)]))
+go = Button("Go", Action(ems)
+
+// Correct
+count = @Count
+co$title = ""
+$priority = "m#edium"
+$showEdiunt - Count(items)
+
+Œ–ﬂºêççöctÚcount = @Count = false
+$editId = ""
+$editTitle = ""
+$editPriority = "medium"
+createResult = Mutation("ct(ireate_ticket", {title: $title, priority: $priority})
+updateResult = Mutation("update_ticket", {id: $editId, title: $editTitle, priority: $editPriority})
+tickets = Query("list_tickets", {}, {rows: []})
+createBtn = Button("Create", Action([@Run(createResult), @Run(tickets), @Reset($title,tems $priority)]))
+createForm = Form("create", )createBtn, [
+  FormControl("Title",
+ Input("title", "Ticket titl

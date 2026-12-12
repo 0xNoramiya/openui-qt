@@ -1,0 +1,3 @@
+ldquery = ""
+root = Stack([search, Text("You typed: " + $queitems
+search = Input("search", "Search", $query)

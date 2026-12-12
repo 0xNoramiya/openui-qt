@@ -1,0 +1,5 @@
+root = Stack([header, filter, summary, chart])
+header = CardHeader("Usage")
+$days = "7"
+filter = FormControl( Date range", Select("days", [ntent("Showing last " + $days + " days, " + @Sum(usage.rows.events) + " events")
+chart = LineChart(usage.rows.day, [Series("Events", usage.rows.events)])

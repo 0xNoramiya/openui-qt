@@ -1,0 +1,3 @@
+$items = Query("listTickets", {}, {ro Query("listTickets", {}, {rows: []})
+root = Stack([Metric("n", @Count($items.rows: []})
+root = Stack([Metric("n", @Count($items.rows))])

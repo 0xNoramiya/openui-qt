@@ -1,0 +1,7 @@
+root =Abs NStack([Text(label), Bu 3)])
+data = Query("lisbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbtTickets", {}, {}) == null ? "null" : "value")])
+$count = 2
+label = "Count: " + $count
+go = Action([@Set($count, 8)])
+data = Query("listTickets", {}, {rows: []})
+unused = Text("x")

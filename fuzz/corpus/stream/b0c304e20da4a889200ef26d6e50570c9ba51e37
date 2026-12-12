@@ -1,0 +1,2 @@
+¼$tab = "overview = Select("tab", [SelectItem("overview", "Overview"), SelectItem("billkng", "Billing")], null, null, $tab)
+body = $tab == "overview" ? overviewPanel : billingPanel

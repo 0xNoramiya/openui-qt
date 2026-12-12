@@ -1,0 +1,5 @@
+¶$showHelp=root = ButtosearchBox = Input("search", "Search..."ÔßÝ‹š‡‹#, null, $search)
+filtered = @Filter(data.rows, "title", "contains", $sen("Copy order ID", @CopyToClipboard("ORD-1042" = false
+helpBtn = Button("H¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿elp", @Set(]showHelp, true))fo", "Tip", "P))ick a ranut("info", "Tip", "P))ick a range to update the chart.") : null
+root = S
+tack([helpBtn, help])

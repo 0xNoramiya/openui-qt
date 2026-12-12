@@ -1,0 +1,3 @@
+$title =z"Bug"
+ro$t = Stack([creatÿÿÿÿÿÿÿickeÿÿ~ý}O;t = Mutation]]>openui:scripts("createTicket", {title: $title})
+$reate = Button("Create", Ac¶ion([@Run(newTicket), @ToAssistant("Created")]))

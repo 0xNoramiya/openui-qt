@@ -1,0 +1,1 @@
+pcloseBtn = Butt:on("Close ticket", Action([@Run(save), @Set($showModal, false), @ToAssistant("Tick€€€€€et closed")]))

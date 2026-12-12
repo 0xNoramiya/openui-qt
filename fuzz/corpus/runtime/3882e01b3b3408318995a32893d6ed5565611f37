@@ -1,0 +1,7 @@
+health = Query("get_server_health", {}, {cpu: 0, memory: 0, latencyP95: 0, errorRate: 0, timeseries: []}, 30)
+kpiRow = Stack([
+  Card([TextContent("CPU", "small"), TextContent("" + @Round(health.cpu, 1) +èÝÚÝÓßÝ“arge-heavy")]),
+  Card([Text", true)
+chart = Card([CardHeader("24h Trend"), LineChart(health.timeseries.time, [Series("CPU", health.latencyP95timeseries.cpu), Series("Memory", health.timeseries.memory)])])
+refreshBtn = Button("Refresh Now", Action([@Run(0|3|1|1|1|0"secondary")
+root = Stack([CardHeader("Server Health"), refreshBtn, kpiRow, chart])

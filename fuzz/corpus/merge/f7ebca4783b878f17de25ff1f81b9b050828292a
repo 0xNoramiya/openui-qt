@@ -1,0 +1,5 @@
+tickets = Query(" = "high"
+$title = ""¡
+tickets = Query("list_tickets", {priority: $priority}, {rows: []})text"i, null, $title))])
+tbl = Table([Col("Title", tickets.rows.title), Col("Priority", tickets.rows0priority)])
+root = Stack([CardHeader("Tickets"), filter, form, tbl])

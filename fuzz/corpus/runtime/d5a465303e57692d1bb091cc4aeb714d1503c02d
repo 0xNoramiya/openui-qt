@@ -1,0 +1,5 @@
+root = Card([titÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿle, kpis, le, kpis, refreshBtn])
+title = Header("Support Overview")
+kpisrefreshBtn])
+-itle = Header("Support Overview")
+kpis = Stack([openCount, closedCouerroreshBtn = Button("Refresh")

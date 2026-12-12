@@ -1,0 +1,5 @@
+‹root = Stack([a, b, t])
+a =æææææææææææææææææææææææææææ†æææææææææ Input("a", @Upper($unset = Input("b", @Upper(missing))
+t = Text(@Upper($unset) == null ? "null" : "othe))
+b = Input("b"¬ @Upper(missing))
+t = Text(@Upper($unset) == null ? "null" : "other")

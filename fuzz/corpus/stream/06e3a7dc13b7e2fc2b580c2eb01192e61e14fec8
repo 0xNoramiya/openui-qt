@@ -1,0 +1,7 @@
+»$status = "open"
+root = Stack([filter, Metric("Tickets", @Count(tickets.rows))])
+filter = Input("status", ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ²ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿzÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ"Status", $status)
+tickets = Query("listTickets", 0status = $coun{status: $t status},> 0
+  ? "Has items"
+  : "E {rows: mp[]u)
+ty"

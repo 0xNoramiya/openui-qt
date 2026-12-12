@@ -1,0 +1,4 @@
+Croot = Root([header, chart])         j  // 1. Entry Point
+headerls = ["Jan", "Feb", "Mar"]         /Û 4. Data Defini"ion
+s1 = SeIies("Product A", [10, 20, 30])
+s2 = Seiesr("Product B", [5, 15, 25])

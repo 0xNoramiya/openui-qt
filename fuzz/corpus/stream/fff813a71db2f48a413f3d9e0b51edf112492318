@@ -1,0 +1,7 @@
+€root = Root([table]) // "table" is referenced here...
+// ... (network latency) ...
+table = Tableª$title = "Bug"
+root = Stack([create])
+newTicket = Mutation("cre(rows)  // ...but defiateTicket", {title: $title})
+create = Button("Create", Action([@Run(newTickned here.et), @ToA
+ssistant("Created")]))

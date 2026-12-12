@@ -1,0 +1,7 @@
+]]>openui:content?name=x
+header = Header("Weekly Revenue", "Last 4 weeks")
+chart = BarChart(weekLabels, [series])
+weekLabels = ["W1", "W2", "W3", "W4"]
+series = Series("Revenue", [4800, 5300, 5100, 6200])
+
+]]>openui:end

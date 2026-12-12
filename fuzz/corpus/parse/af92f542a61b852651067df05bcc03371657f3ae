@@ -1,0 +1,12 @@
+root = Stack([Text(label), Button("Go", go), Text(Query("listTickets", {}, {}) == null ? "null" : "value")])unt: " + ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^$count
+go = Action([@Set($count, 3)])
+d
+$c)
+misc = Col("misc"ot = Stack([Text(label), Button("Go", go), Text(Query("listTickets", {}, {}) == null ? "null" : "value")])unt: " + ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^$count
+go = Action([@Set($count, 3)])
+d
+$c)
+misc = Co, [rows.l ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^$count
+go = Action([@Set($count, 3)])
+data = Query("listTickets", {}, {rows: []})
+unused = Text("x")

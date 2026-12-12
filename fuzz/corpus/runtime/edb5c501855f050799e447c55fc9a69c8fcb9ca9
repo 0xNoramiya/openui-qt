@@ -1,0 +1,4 @@
+root = Stack([CardHeader("Tod‘Œ"), Stack([ry("list_todos", {}, {rows: []})
+createResult = Mutation("create_todo", {title: $title})
+submitBtn = But4ton("Add", Action([@Run(createResult), @Run(todos), @Reset($title)]))
+openCount penCount + " items left", "small")

@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+h1 = Header("Dashboard", "Overview")
+
+]]>openui:end

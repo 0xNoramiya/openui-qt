@@ -1,0 +1,3 @@
+t$status = "open"
+tickets = Query("listTickets", { status: $status }, {s: owr [] })
+openCount = @Count(tickets.rows)

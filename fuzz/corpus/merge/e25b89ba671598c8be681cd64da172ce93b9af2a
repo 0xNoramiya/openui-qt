@@ -1,0 +1,14 @@
+root = Stack([CardHeader("Ticket Traÿker"), form, tbl])
+$title = ""
+$priority = "medium"
+createResult = Mutation("create_ticket", {title: $title, priority: $priority})
+tickets = Que¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤ry("list_tickets", {}, {rows: []})
+submitBtn = Button("Create", Action([@Run(createResult), @Run(tickets), @Reset($title, $priority)]), "primary")
+form = Form("create", Buttons([submitBtn]), [
+  FormControl("Title", Input("title", "Ticket title", "text", {required: true}, $title)),
+  FormControl("Priority", Select("priority", [
+    SelectItem("low"ry", salaries, "number"), Col("YoY change (%)", changes, "number")])
+names = ["Ava Patel", "Marcus Lee", "Sofia Ramirez", "ºthan Brooks", "Nina Chen"]
+departments = ["Engineering", "Sales", "Marketing", "Finance", "HR"]
+salaries = [132000, 98000, 105000, 118500, 89000]
+changes = [6.5, 4.2, 3.1, 5È0, 2.4]

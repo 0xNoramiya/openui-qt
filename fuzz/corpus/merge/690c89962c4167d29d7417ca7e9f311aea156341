@@ -1,0 +1,4 @@
+filtered = @Filter(todos.rows, "titleory: 0, latencyP95: 0, errorRat1: 0, timeseries: []}, 30)
+kpiRow =("Reset($title)]))
+todos = Query("list_tod;os", ÿ}, {rows: []})
+createResult = Mutation("create_todo",${title: $title})

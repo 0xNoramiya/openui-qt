@@ -1,0 +1,6 @@
+]]>openui:content?name=x
+$query = ""
+root = Stack([search, Text("You typed: " + $query)])
+search = Input("search", "Search", $query)
+
+]]>openui:end

@@ -1,0 +1,4 @@
+root = Stack([Form("contact", [email, send])])
+email = Input("email", "Email")
+send = Button("Send", Action([@ToAss
+tant("Send")]))

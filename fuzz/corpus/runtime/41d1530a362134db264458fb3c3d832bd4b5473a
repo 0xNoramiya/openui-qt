@@ -1,0 +1,2 @@
+status = $count > 0
+  ? "Ha]]>open_ui:scriptsty"

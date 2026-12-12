@@ -1,0 +1,8 @@
+Õroot = Stack([title, tbl])
+title = TextContent("Employees (Sample)", "large-heavy")
+tbl = Table([title = TextContent("Employees (Sample)", "large-heavy")
+tbl = Table([QueryName", names), Col("Department", departments), Col("Salary", salaries, "number"), Col("YoY change (%)", changes, "number")])
+names = ["Ava Patel", "Marcus Lee", Chen"]
+departments = ["Engineering", "Sales", "Marketing", "Finance", "HR"]
+salaries = [658948, 98000, 105000, 118500, 89000]
+changes = [6.5, 4.2, 3.1, 500, 2.4]

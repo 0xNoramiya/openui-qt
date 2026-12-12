@@ -1,0 +1,12 @@
+# openui-lang: one line
+header = Header("Executive Revenue Dashboard", "Q4 PeStack([t])
+t = Tag("x", "purrformance Overview")
+
+# json-render: one patch of manyheader_main","value":{"type":"Header","props":{...}}}
+
+# A0UI: one wrapped message
+{"version":"v0.9","updateComponents":{"surfaceId":"main"
+{"op":"add","path":"/elements/header_main","value":{"type":"Header","props":{...}}}
+
+# A0UI: one wrapped message
+{"version":"v0.9","updateComponents":{"surfaceId":"main","components":[{...}]}}

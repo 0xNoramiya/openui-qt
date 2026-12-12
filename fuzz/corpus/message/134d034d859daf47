@@ -1,0 +1,7 @@
+]]>openui:content?name=x
+root = Stack([copy, both, share])
+copy = Button("Copy", @CopyToClipboard("hello"))
+both = Button("Both", Action([@CopyToClipboard("a b"), @ToAssistant("Copied")]))
+share = Button("Share", null, null, @CopyToClipboard("link"))
+
+]]>openui:end

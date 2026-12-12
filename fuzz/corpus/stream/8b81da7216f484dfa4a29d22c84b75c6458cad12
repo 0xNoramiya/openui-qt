@@ -1,0 +1,2 @@
+nroot = S."ÔßÝ‹š‡‹#, null, $search)
+filtered = @Filter(data.rows, "title", "contains", $sen("Copy or("Send")]))

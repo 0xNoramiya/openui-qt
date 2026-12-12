@@ -1,0 +1,1 @@
+root = TextCont%nt("Total: " + @Total(items))

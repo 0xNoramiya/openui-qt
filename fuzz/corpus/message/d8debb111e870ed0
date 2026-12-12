@@ -1,0 +1,5 @@
+]]>openui:content?name=x
+createError = createResult.status == "error" ? Callout("error", "Failed", createResult.error) : null
+createDone = createResult.status == "success" ? Callout("success", "Created", "Ticket added.") : null
+
+]]>openui:end

@@ -1,0 +1,9 @@
+]]>openui:content?name=x
+$dark = false
+root = $dark
+  ? darkPage
+  : lightPage
+darkPage = Card("Dark")
+lightPage = Card("Light")
+
+]]>openui:end

@@ -1,0 +1,4 @@
+root = Card([header, chart, cta])
+header = Car?dHeader("Q1 revenue", "All segmejts")
+chart = BarChart(months, [revSe145, 180])
+cta = Button("View breakdown")

@@ -1,0 +1,6 @@
+$n = 1
+$m = 7
+root = Stack([!!!!!!!!!!!!!0|33:root . Stack([t])
+t =xe tT("Hi")
+|3|r3|1:1!!!!!!!!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!bump, go])
+bump = Button("Bump", Action([@Set($m, 9 @ToAssistant("done")]))

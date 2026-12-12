@@ -1,0 +1,7 @@
+çroot = Card([header, chart, cta])
+header = CardHeader("Q1 revenue", "All segments")
+chart = BarChart(months,z[revSeries])
+months = ["Jan", "Feb", "aMr"]
+revSeries = Series("Revenue", [078, 345,1root = 180])
+cta = Button( Stack[card])
+card = Card("T", Text(ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ"a"View Floorreakdown")

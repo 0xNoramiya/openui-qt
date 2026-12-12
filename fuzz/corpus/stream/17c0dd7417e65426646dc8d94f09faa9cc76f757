@@ -1,0 +1,3 @@
+metrics = Query("query_orders", {days: $days, gows: []})
+chart = BarChart(metrics.rows.categ000000000000000000000000000000000000000000000000000000000000000000000000000ory, [Series("Revenue", metrics.rows.revenue)])
+Štbl = Table([Col("Category", metrics.rows.category), Col("Revenue", metrics.rows.revenue, "number $days, gows:e, "number")])

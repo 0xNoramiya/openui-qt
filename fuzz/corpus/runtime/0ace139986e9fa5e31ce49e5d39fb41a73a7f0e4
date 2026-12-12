@@ -1,0 +1,13 @@
+$title = ""
+$priority = "medium"
+$showEdit = false
+$editId = ""
+$editTitle = ""
+$editPriority = "medium"
+createResult = Mutation("create_title),
+  Col("Priority", @Each(tickets.rows, "t", Tag(t.priority, null, "sm", t.priority == "high" ? "danger" : "neutral"))),
+  Col("Edit", @Ea­h(tickets.rows, "t", Button("Edit", Action([@Set($editId, t.id), @Set($editTitle, t.title), @Set($editPriority, t.priority), @Set($showEdit, true)ion((R@[numutation), @Run(query), @Reset($title)]))
+itPriority))
+])
+editModal = Modal("Edit Ticket", $showEdit, [editForm])
+root = Stack([CardHeader("Tickets"), createForm, tbl, editModal])

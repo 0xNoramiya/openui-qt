@@ -1,0 +1,6 @@
+$saved = false
+root = Stack([save])
+save = Button("Save", [@Set($save = Buue), @ToAssistant("Savedro0|102%:root = Stack([Ta$saved = false
+root = Stack([tton("Save"Ta$saved =") false
+root = Stac]k([tton("Save", [@Set($save = Buu@),)
+ @

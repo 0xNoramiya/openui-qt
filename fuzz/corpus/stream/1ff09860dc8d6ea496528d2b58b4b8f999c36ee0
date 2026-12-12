@@ -1,0 +1,1 @@
+3root = Stack([Text("a"~), Chart(0),(null,tBResult), @Run(tickets), @ missing]]

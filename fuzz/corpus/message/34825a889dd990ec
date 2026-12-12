@@ -1,0 +1,6 @@
+]]>openui:content?name=x
+$title = ""
+$priority = "medium"
+resetBtn = Button("Clear", @Reset($title, $priority))
+
+]]>openui:end

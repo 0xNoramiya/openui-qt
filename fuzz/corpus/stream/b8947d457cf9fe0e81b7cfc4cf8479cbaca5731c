@@ -1,0 +1,4 @@
+7root = Stack([t]Content("Showing last " + $days + " days")
+data = Query("analytics", {days: $days}, {r)
+t = Text("first")
+t = Text("second")

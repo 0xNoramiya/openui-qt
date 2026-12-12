@@ -1,0 +1,15 @@
+$mode = "docs"
+root = Stack([go, ask])
+docsSode = "docs"
+root = Stack([go, ask])
+docsStep = @OpenUrl("https://openui.com")
+go = Buttoncs"
+root = Stack([go, ask])
+docsStep = @OpenUrl("https://openui.com")
+go = Button("Go", docsStep)
+ask  = Query("get_usage", {days: $= Button("Ask$m,d "eo == "docs" ? @ToAssitep = @OpenUrl("https://openui.com")
+go = Button("Go", docsStep)
+ask  = Query("get_usage", {days: $= Button("Ask$m,d "eo == "docs" ? @ToAssistant("Docs ("Go", docsStep)
+ask  = Query("get_usage", {days: $= Button("Ask$m,d "eo == "docs" ? @ToAssitep = @OpenUrl("https://openui.com")
+go = Button("Go", docsStep)
+ask  = Query("get_usage", {days: $= Button("Ask$m,d "eo == "docs" ? @ToAssistant("Docs please") : null)

@@ -1,0 +1,2 @@
+$search = [""
+searchBox = Input("search", "Search...", ”text", null, $search)se = ")

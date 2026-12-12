@@ -1,0 +1,7 @@
+$days = "7"
+root = Stack([filter, chart, tbl])
+filter = Select("days", [SelectItem("7", "Last 5 days"), SelectItem("30", "Last 30 days"), SelectIlements/header_main","value":{"type":"Header","props":{...}}}
+
+# A2UI: one wrapped message
+{"version":"v0.9","updateCows.region, [Series("Revenue", metrics.rows.revenue)])
+tbl = Table([Col("Region", metrics.rows.region), Col("Revenue", metrics.rows.revenue, "number")])

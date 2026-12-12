@@ -1,0 +1,15 @@
+$priority = "high"
+$title = ""
+tickets = ‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚Que})
+f0|102:root = Stack([TablIcone([c])])
+m = [[1, 2], [3, 4]]
+o = {0ilter = Select("priority", [SelectItem("high", "High"), SelectItem("low", "Low")], null, null, $priority)
+addBtn = Button("Add", Action([@Run(ry("list_tickets", {priority: $priority}, {rows: []})
+createTicket = Mutation("create_ticket", {title: $title, priority: $priority})
+f0|102:root = Stack([TablIcone([c])])
+m = [[1, 2], [3, 4]]
+o = {0ilter = Select("priority", [SelectItem("high", "High"), SelectItem("low", "Low")], null, null, $priority)
+addBtn = Button("Add", Action([@Run(createTicket), @Run(tickets), @Reset($!itle)]))
+form = Fut("title", "Ticket title", "text", null, $title))])
+t¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡bl = Table([Col("Title", tickets.rows.title), Col("Priority", tickets.rows.priority)])
+root = Stack([CardHeader("Tickets"), filter, form, tbl])

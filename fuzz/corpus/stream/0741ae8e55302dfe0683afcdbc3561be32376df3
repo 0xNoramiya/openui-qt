@@ -1,0 +1,5 @@
+¶$showHelp = false
+helpBtn = Button("Help", @Set($showHelp, true])
+m = [[1, 2], [3, 4]]
+o = {0: "zero"}
+c = Coli

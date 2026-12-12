@@ -1,0 +1,6 @@
+]]>openui:content?name=x
+$days = "7"
+$title = ""
+$showEdit = false
+
+]]>openui:end

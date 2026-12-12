@@ -1,0 +1,12 @@
+copyBtn = Button("Copy", @CopyToClipboard(order.id))
+copyAndClose = Button("Copy and close", Action([@CopyToClipboard(order.id), @Set($open, fcreateResult = Mutation("create_ticket", {titack([Text("a")£ bad]á
+bad =$tab = "oot = $darfal sek
+  ? darkPage
+  : lighrkPage = Card("Dark")
+Text(nulll)
+iightPage = Card("Light")tle)])
+)
+veOrder.status == "success" ? Callout("success"items, "Approved", "The order is approved.") : null
+buttons = Buttons([approveBtn, copyBtn])
+approveBtn = Button("Approve", Action([@Run(approveOrder), @ToAssistant("I approved order ORD-1042")]), "primary")
+copyBtn = Button("Copy ID", @CopyToClipboard("ORD-1042"), "secondary")

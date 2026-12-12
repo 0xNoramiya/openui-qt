@@ -1,0 +1,3 @@
+root = Stack([note, send])
+note = Inpup("note", "Note")
+send = Buttonn(S"ed," Action([@ToAssicopystant("Send")]))

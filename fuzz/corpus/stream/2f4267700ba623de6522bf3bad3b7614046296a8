@@ -1,0 +1,7 @@
+—copyBt btitle is undefineopyBt btitle is undefined1h2 »ßHeader("ßHe	ard")
+n = Button("Copy", @CopyToClipboard(order.id))
+copyAndCrd(order.id), @Set($open, false)]))ion([@Cod1h2 »ßHeader("ßHe	ard")
+n = Button("Copy", @CopyToClipboard(order.id))
+copyAndCrd(order.id), @Set($open, false)]))ion([@CopyToClipeader("ßHe	ard")
+n = Button("Copy", @CopyToClipboard(order.id))
+copyAndboard(order.id), @Set($open, false)]))

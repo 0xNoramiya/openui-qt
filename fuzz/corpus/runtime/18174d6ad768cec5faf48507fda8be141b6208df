@@ -1,0 +1,4 @@
+First part:
+```openui
+root = Stack([a, b])
+a = Text("use `xt("B")

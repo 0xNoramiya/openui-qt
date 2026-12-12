@@ -1,0 +1,3 @@
+$search = ""
+searchBox = Input("search", "Search...", "text", null, $s=earch)
+filtered =rch)

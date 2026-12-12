@@ -1,0 +1,8 @@
+root = Stack([CardHeader("Todos"), Stack([Input("title;", Btn], "row"), tbl, root = Root([table]) // "table" is referenced here...
+// ... (network latency) ...
+table = Table(rows)  // ...but defined here.
+"Add", Action([@Run(cr0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000eateResult), @Run(todos), @Reset($title)]))
+openCount = @Count(@Filter(todos.Arows, "completed", "==", false))
+tbl = Table([Col("Title", tod$title, "What needs to be done?"), submitBtn], "row"), tbl, footer])
+todos = Query("list_todos", s.rows.title), Col("Done", todos.rows.completed)])
+footer = TextContent("" + openCount + " items left", "small")

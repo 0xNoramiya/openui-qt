@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+btn = Button("Save changes", saveAction, "primary")
+
+]]>openui:end

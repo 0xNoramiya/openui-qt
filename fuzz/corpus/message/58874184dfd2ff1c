@@ -1,0 +1,5 @@
+]]>openui:content?name=x
+$tab = "a"
+page = Stack([Text("A")])
+
+]]>openui:end

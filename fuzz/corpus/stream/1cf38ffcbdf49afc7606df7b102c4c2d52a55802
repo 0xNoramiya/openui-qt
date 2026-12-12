@@ -1,0 +1,4 @@
+&$filter = "all"
+filterB¡r = Select("filter", $filter, [SelectItem("all", "All"), SelectIteÿm("active", "Active"), SelectItem("completed",  needs to be do@ne?"), submitBtn], "rowropenCount = @Count(@Filter(tickets.rows, "status", "==", "open"))
+sorted = @Sort(tickets.rows, "created", "), filterBar, tbl, fo"desoterc")]
+)

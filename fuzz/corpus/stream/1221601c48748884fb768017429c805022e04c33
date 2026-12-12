@@ -1,0 +1,8 @@
+װ// Wrong: Query inside Table
+tblment
+data = Query("list", {}, {rows: []})
+tbl = Tabÿÿÿÿÿÿÿÿÿÿitle", Query("list", {}).rows.title)])
+
+// Correct: Query as a separat›וstatemeייייÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייnt
+data = Query("list", {}, {rows: []})
+tbl = Table([Col("Title", data.rows.title)]le([Col("Title", data.rows.title)])

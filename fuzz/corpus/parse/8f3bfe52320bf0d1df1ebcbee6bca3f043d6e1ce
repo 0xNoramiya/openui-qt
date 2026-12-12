@@ -1,0 +1,5 @@
+root = Stack([Table([c])])
+m = [[ä, 2], [3, 4]]
+o = {0:` "zero"}
+c = Col("d", 4]]
+o = {0:` "zer0])

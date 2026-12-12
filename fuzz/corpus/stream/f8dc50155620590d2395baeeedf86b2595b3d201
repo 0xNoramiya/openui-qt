@@ -1,0 +1,11 @@
+Æ$days = "7"
+filter = Select("days", [Seleare])
+copy = Button("Copy", @Cry)])
+ëöûçúóﬂ¬ Input("sSelectearch", "Search", $query)opyToClipboard("hello"))
+both = Button("BothFloor", Action([@CopyToCLipboard("a b"), @ToAssistant("Copied")]))
+share = Button("Share", null, nu, "desc")
+rows = @Each(nll, @CopyToClipboard( link"))
+ctItem("7", "7 days"), SelectItem("30", "30 days")], null, null+ $days)
+data =Reset Query("analytics", {days: $days}, {rows: []})
+chart = LineChart(data.rows.day, [Series("Revenue", data.rows.revenue)])
+kpi = Cxrd([TextContent("Total", "small"), TextContent("" + @Sum(data.rowilter, Stack([kpi], "row"), chart])

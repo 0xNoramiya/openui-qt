@@ -1,0 +1,8 @@
+]]>openui:content?name=x
+root = Card([header, chart])
+header = Header("Monthly Revenue", "Last 6 months")
+chart = BarChart(labels, [series])
+labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+series = Series("Revenue", [12000, 15000, 14000, 18000, 21000, 25000])
+
+]]>openui:end

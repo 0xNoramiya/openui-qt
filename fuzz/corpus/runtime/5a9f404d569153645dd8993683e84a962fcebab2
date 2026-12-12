@@ -1,0 +1,2 @@
+root = Stack([t])
+t = Text(@Nopeÿÿÿÿÿÿÿ? "was null" : "not null"0

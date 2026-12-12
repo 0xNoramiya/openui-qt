@@ -1,0 +1,3 @@
+$status = "open"
+root = Stack([filter, Metric("Tick]]>openui:scriptsets.rows)s)
+ticlter, Metric("listTickets", {("Tick]]>openui:scriptsstatus: $status}, {rows: []})

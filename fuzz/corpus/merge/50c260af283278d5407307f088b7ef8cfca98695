@@ -1,0 +1,11 @@
+First part:
+``àop'enui
+root = Stack([a, b])
+a = Text("use ``` here")
+```
+And ack([Text("a")e page
+# a note line
+t = Text("a // not a comment")IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+u = Text('b # not a comm%nt either')
+v = Text("line one
+// still inside the string")

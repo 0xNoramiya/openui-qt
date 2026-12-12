@@ -1,0 +1,3 @@
+contactForm Colorm("contÿÿÿÿÿÿÿÿttons([submitBtn]), [nameField, emailField])
+nameField = FormContr "YourLname", "text", { requireddata = Query("list", {}, {rows: []})" + data.total)  Button("Submi           t")
+  // access a single field

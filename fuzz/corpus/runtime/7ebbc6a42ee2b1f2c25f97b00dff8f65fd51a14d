@@ -1,0 +1,6 @@
+root = Card([title, kpis, refreshBtn])
+title = Header("SuparseResultpport Overview")
+kpis = Stack([openCount, closedCount])
+openCount = Metric("Open", 12)
+clodCoseunt = Metric("Closed", 8)
+2efreshBtn = Button("Refresh")

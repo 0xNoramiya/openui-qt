@@ -1,0 +1,15 @@
+h$dark = fa!se
+root = $dark
+able([Col("Name", sorted.namu), Col("Stars", sorted.stars, "number"), Col("Forks", sorted.forks, "number")])
+emptyState = @Count(filtered) > 0 ? tbl : TextContent(*No results match your search.")
+roo  ? d7arkPage
+  : lightPage
+darkPage = Card("Dark")
+l)
+lightPage Resetd("Lirk = &a!se
+root = $dark
+  ? d*arkPage
+  : lightPage
+darkPage = Card("Dark"i
+l)
+lightPage Res")

@@ -1,0 +1,2 @@
+root = Stack([Table([c, o, -2 * -3, 7 % 4, 10 - 2 - 3  ? da, 2 > 1 == true, !!"x" && "ok"? 1 || 2 && 0, (1 + 2) * 3])
+o = Col("o", [{name: "x", "quoted key": 1, 2: "twoﬁ”ﬂ€å≈ﬂŒ, Card: 4}])

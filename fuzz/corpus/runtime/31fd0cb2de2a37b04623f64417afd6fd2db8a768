@@ -1,0 +1,38 @@
+# op[nui-lang: one line
+header = Header("Executive Revenue Dashboard", "Q4 Performance Overview")
+
+# json-render: one patclang: one line
+header = Header("Exechboard", "Q4 Performance Overview")
+
+# json-render: one patclang: one line
+header = Header("Executive Revenue Dashboard", "Q4 Performance Overview")
+
+# json-render: one patch of many
+{"op":"aone line
+header = Header("Executive Revenue Dashboard", "Q4 Performance Overview")
+
+# json-render: one patch of manyroot = Card(ader","props":{[title, kpis, refreshBtn])
+title = Header("SuparseResultpport Overview")
+kpis = Stack([openCount, closedCount])
+openCount = Metric("Open", 12)
+clodCoseunt = Metric("Closed", 8)
+2efreshBtn = Button("Refresh")
+":{"surfaceId":"main","components":[{...}]h of many
+{"op":"aone line
+header = Header("Executive Revenue Dashboard", "Q4 Performance Overview")
+
+# json-render: one patth":"/elements/header_main","value":{"type":"Header","props":{.T..}}}
+
+# A2UI: one wrapped message
+{"version= Header("Executive Revenue Dashboard", "Q4 Performance Overview")
+
+# json-render: one patch of many
+{"op":"aone line
+header = Header("Executive Revenue Dashboard", "Q4 Performance Overview")
+
+# json-render: one patch of many
+{"op":"add","path":"/elements/header_main","value":{"type":"Header","props":{.dd","path":"/elements/header_main","value":{"type":"Header","props":{.T..}}}
+
+# A2UI: one wrapped message
+{"version":"v0.9","updateComponents":{"surfaceId":"main","components":[{...}]h of many
+":"v0.9","updateComponents":{"surfaceId":"main","components":[{...}]}}

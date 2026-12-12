@@ -1,0 +1,136 @@
+// SPDX-License-Identifier: MIT
+// Replay: the rendered UI on the left, the raw stream on the right, errors and timing below.
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import OpenUI
+
+ApplicationWindow {
+    id: app
+    property var streams: []
+    property real speed: 1
+    property string theme: "system"
+    property string framesDir: ""
+    property bool quitAtEnd: false
+    property int current: 0
+    property int chunk: 0
+    property string text: ""
+    property bool playing: false
+    property bool holdFrames: false
+    property real startedAt: 0
+    property real firstPaintMs: -1
+    property real totalMs: 0
+    visible: true
+    title: "OpenUI replay"
+    color: Theme.background
+    Component.onCompleted: { Theme.mode = theme; play(0) }
+
+    function play(i) {
+        current = i
+        chunk = 0
+        text = ""
+        firstPaintMs = -1
+        renderer.reset()
+        startedAt = Date.now()
+        playing = streams.length > 0
+        next.interval = 0
+        next.restart()
+    }
+    Timer {
+        id: next
+        onTriggered: {
+            const s = app.streams[app.current]
+            if (!s || app.chunk >= s.chunks.length) {
+                app.playing = false
+                app.totalMs = Date.now() - app.startedAt
+                if (app.framesDir !== "") { app.holdFrames = true; hold.start() }
+                else if (app.quitAtEnd) Qt.quit()
+                return
+            }
+            app.text += s.chunks[app.chunk].text
+            app.chunk++
+            const n = s.chunks[app.chunk]
+            interval = n ? Math.max(0, n.delay / app.speed) : 0
+            restart()
+        }
+    }
+    Timer { id: hold; interval: 1500; onTriggered: { app.holdFrames = false; if (app.quitAtEnd) Qt.quit() } }
+
+    header: ToolBar {
+        RowLayout {
+            anchors.fill: parent
+            anchors.leftMargin: 12; anchors.rightMargin: 12
+            ComboBox {
+                model: app.streams.map(s => s.name)
+                currentIndex: app.current
+                onActivated: i => app.play(i)
+                implicitWidth: 260
+            }
+            Button { text: app.playing ? "Restart" : "Replay"; onClicked: app.play(app.current) }
+            Label { text: "Speed" }
+            Slider { from: 0.25; to: 8; value: app.speed; onMoved: app.speed = value; implicitWidth: 140 }
+            Label { text: app.speed.toFixed(2) + "×" }
+            Item { Layout.fillWidth: true }
+            ComboBox {
+                model: ["system", "light", "dark"]
+                currentIndex: model.indexOf(Theme.mode)
+                onActivated: i => Theme.mode = model[i]
+            }
+        }
+    }
+
+    SplitView {
+        anchors.fill: parent
+        ScrollView {
+            SplitView.preferredWidth: app.width * 0.62
+            contentWidth: availableWidth
+            Renderer {
+                id: renderer
+                x: 24; y: 24
+                width: parent.width - 48
+                library: DefaultLibrary
+                response: app.text
+                isStreaming: app.playing
+                onRendered: if (app.firstPaintMs < 0 && rootNode) app.firstPaintMs = Date.now() - app.startedAt
+                onAction: event => actions.text = JSON.stringify(event, null, 2)
+            }
+        }
+        ColumnLayout {
+            spacing: 0
+            ScrollView {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                TextArea {
+                    readOnly: true
+                    text: app.text
+                    font.family: Theme.monoFamily
+                    font.pixelSize: 12
+                    wrapMode: TextEdit.WrapAnywhere
+                    color: Theme.text
+                    background: Rectangle { color: Theme.foreground }
+                }
+            }
+            Rectangle { Layout.fillWidth: true; height: 1; color: Theme.border }
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.margins: 12
+                spacing: 6
+                Label {
+                    text: "chunk " + app.chunk + " / " + (app.streams[app.current] ? app.streams[app.current].chunks.length : 0)
+                          + " · nodes " + renderer.nodeCount
+                          + (app.firstPaintMs >= 0 ? " · first paint " + app.firstPaintMs + " ms" : "")
+                          + (!app.playing && app.totalMs ? " · done in " + app.totalMs + " ms" : "")
+                    color: Theme.textSecondary
+                }
+                Label {
+                    Layout.fillWidth: true
+                    visible: renderer.errors.length > 0
+                    text: renderer.errors.length + " error(s): " + renderer.errors.map(e => (e.statementId ? e.statementId + ": " : "") + e.message).join(" | ")
+                    color: Theme.dangerText
+                    wrapMode: Text.Wrap
+                }
+                Label { id: actions; Layout.fillWidth: true; visible: text !== ""; font.family: Theme.monoFamily; font.pixelSize: 11; color: Theme.textSecondary; wrapMode: Text.Wrap }
+            }
+        }
+    }
+}

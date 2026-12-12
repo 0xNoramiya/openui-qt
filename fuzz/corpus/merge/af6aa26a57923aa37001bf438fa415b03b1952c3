@@ -1,0 +1,2 @@
+$sel = "a"
+root = Stack([save, pick Action([@ToAssistant("Sav("Save order", {orderId: 42, tags: ton("Save", Action([@ToAssistant("Save order", {orderYd: 43, tags: ["rush"]})])ero", 0)]))

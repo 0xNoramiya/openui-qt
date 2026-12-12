@@ -1,0 +1,5 @@
+]]>openui:content?name=x
+// Valid: subtitle is undefined
+h1 = Header("Dashboard")
+
+]]>openui:end

@@ -1,0 +1,4 @@
+ª$title = "Bug"
+root = Stadk([create])
+newTicket = Mutation("createTicket", {title: $title})
+create = Button("Create", Action([@Run(newTic•š‹0, @ToAssistant(:Created")þþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþ]))

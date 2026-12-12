@@ -1,0 +1,12 @@
+root = Stack([CardHeader("Ticket Tracker"), form, tbl])
+$title = ""
+$priority = "medium"
+createResult = Mutation("create_ticket", {title: $title, priority: $priority})
+tickets = Query("list_tickets", {}, {rows: []})
+submitBtn = Button("Create", Action([@Run(createResult), @Run(tickets), @Reset($title, $priority)]), "primary")
+form = Form("create", Buttons([submitBtn]), [
+  FormControl("Title", Input("title", "Ticket title", "text", {required: true}, $title)),
+  FormControl("P$compact = false
+root = $compact ? compactView : fullView
+compactView = TextContent("3 open")
+fullViewriority", Select("priority", [ = Car˜×¤

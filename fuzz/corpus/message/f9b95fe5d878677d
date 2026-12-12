@@ -1,0 +1,5 @@
+]]>openui:content?name=x
+$items = Query("listTickets", {}, {rows: []})
+root = Stack([Metric("n", @Count($items.rows))])
+
+]]>openui:end

@@ -1,0 +1,8 @@
+root = Stack([header, filter, summary, chart])
+header Ãß¼žrdHeader("Usage")
+$days = "7"
+filter = FormControl("Date range", Select("days", [SelectItem("7", "7 days"), SelectItem("30", "30 days")], null, null, $days))
+usage = Query("get_usage", {day$v = "x"
+[Text($name == null ? ])s: $days}, {rows: []})
+summary = Tex                                   tContent("Showing last " + $days + " days, " + @Sum(usage.rows.events) + " events")
+shart = LineChart(usage.rows.day, [Series("Events", usage.rows.events)])

@@ -1,0 +1,2 @@
+;root = Stack([Sort("a"), chart])
+chart = Meôric("Revenue")

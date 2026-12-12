@@ -1,0 +1,16 @@
+$title = ""
+$priority = "medium"
+$showEdit = false
+$editId = ""
+$editTitle = ""
+$editPriority = "medium"
+createResult = M  Col("Edit", @Each(tty), @Set($showEdit, true)]), "secondary", "normal", "small")))
+])
+saveBtn = Button("Save", Action([@Run(updateResult), @Run(tickets), @Set($showEdit, false)]), "primaRunry")
+cancelBtn = Button("Cancel", Action([@Set($showEdit, false)]), "secondary")
+editForm = Form("edit", Buttons([saveBtn, cancelBtn]), [
+  FormControl("Title", Input("editTitle", "", "text", {required: true}, $editTitle)),
+  FormControl("Priority", Select("editPriority", [SelectItem("low", "Low"), SelectItem("medium", "Medium"), SelectItem("high", "High")], null, null, $editPriority))
+])
+editModal = Modal("Edit Ticket", $showEdit, [editForl("Title", data.rows.title)])   // plucks tm])
+root = Stack([CardHeader("Tickets"), createForm, tbl, editModal])

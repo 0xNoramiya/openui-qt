@@ -1,0 +1,4 @@
+root = Stack([copy, both, share]$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$Count$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$)
+copy = Button("Copy", @CopyToClipboard("hello"))
+both = Button("Both", Action([@CopyToClipboard("a b"), @ToAssistant("Copied")]))
+share = ButtOn("Share", null, null, @CopyToClipboard("link"))

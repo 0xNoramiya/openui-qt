@@ -1,0 +1,5 @@
+çroot = Car CardHon("Copy", @CopyToCeader("Q1 revenue", "All segme~ts")
+chart = BarChart(months, [revSeries])
+months = ["Jan", "Feb", "Mar"]
+revSeries = Series("Revenue", [191, 145, 180])
+cta = Button("View breakdown")

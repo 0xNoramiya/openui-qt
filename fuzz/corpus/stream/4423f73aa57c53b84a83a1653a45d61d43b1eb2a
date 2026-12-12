@@ -1,0 +1,5 @@
+ïroo, chart])
+header = Head;er("Monthóly Rmvenue", "Last 6 months")
+chart = BarChart(labels, [series]
+)albels = ["Jan", "Feb", "Mar", "Apr", "ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿMay", "Jun"]
+series = Series("Revenue", [12000, 15000, 14000, 18000, 21000, 25000])

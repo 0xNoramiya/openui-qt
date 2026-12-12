@@ -1,0 +1,6 @@
+]]>openui:content?name=x
+status = $count > 0
+  ? "Has items"
+  : "Empty"
+
+]]>openui:end

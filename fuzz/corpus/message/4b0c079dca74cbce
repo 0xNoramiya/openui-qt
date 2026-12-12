@@ -1,0 +1,5 @@
+]]>openui:content?name=x
+title = Text("Orders")
+page = Stack([title])
+
+]]>openui:end

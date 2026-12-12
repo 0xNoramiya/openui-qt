@@ -1,0 +1,6 @@
+]]>openui:content?name=x
+$days = "7"
+data = Query("analytics", { days: $days }, { rows: [] })
+filter = Select("days", [SelectItem("7", "7 days"), SelectItem("30", "30 days")], null, null, $days)
+
+]]>openui:end

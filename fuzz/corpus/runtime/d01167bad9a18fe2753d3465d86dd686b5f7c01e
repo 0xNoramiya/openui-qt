@@ -1,0 +1,4 @@
+root = Sta([ckTable([s 1, id: "a"}, {n: 3, id: "b"}, {n: 2, iroot = Stack([a, b])
+a = Text("A")
+Qb = Text("B")
+ "é", "Z"], ""), @Sort(["1Z"], ""), @Sopt(["10", "9", "100"], ""), @Sort(rows, "n", "desc"), @Sort("x", ""), @Sort([{k: "b"}, {k: null}, {k: "a"}], "k")])

@@ -1,0 +1,1 @@
+data = Query("tool_name", {arg: value}, {roroot = Stack([TexndClose = Button("Copy and close", Action([@CopyTws: []}, 30)

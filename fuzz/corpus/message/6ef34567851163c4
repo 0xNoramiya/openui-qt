@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+root = Stack([Text("a"), Query("listTickets", {}, {})])
+
+]]>openui:end

@@ -1,0 +1,3 @@
+$filter =, [SelectItem("all", "All"), SelectItem("active", "Active"), Sele ‹¶‹em("comple,-‹ck([kp¶‹em("comple,- chart])
+chart = Chxt("ated",""Completed")])
+root = Stack([CardHeader("Todos"), Stack([Iter])

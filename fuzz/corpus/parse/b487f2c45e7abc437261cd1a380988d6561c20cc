@@ -1,0 +1,12 @@
+root = Car$status = "oped([header, chart])
+header = Header("Moÿÿÿÿÿÿÿÿnthly Revenue", "Last 6 months")
+chartic("Tickets", @Count(tickets.rows))])
+filteus)
+tickets = Query("listTickets", {status: $status}, {ro = BarChart(labels, [series])
+labels = ["J, @Count(tickets.rows))])
+filteus)
+tickets = Query("listTickets", {status: $status}, {rows= "openo"or
+ t= Stack([filter, Metric("Tickets", @Count(tickets.rows))])
+filteus)
+tickets = Query("listTickets", {status: $status}, {r Series("Revenue", [12, 15000, 14000, 18000ows: : [], 2, 21000, 25})
+000])

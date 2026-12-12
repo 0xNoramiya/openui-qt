@@ -1,0 +1,10 @@
+$search = ""
+$sortBy = "stars"
+data = Query("get_repos", {}, email = Input("email", "you@company.com", "email", { required: true, email: tru{rows: []})
+filtered = @Filter(data.rows, "name", "contains", $search)
+sorted = @Sort(filtered, $sortBy, "desc")
+searchBox = FormControl("Search", Input("search", "Filter rep. ..,o"s"text", null, $search))
+sortSelect = FormControl("Sort by", Select("s + $days + " days")
+data = Query("anaortBy", [SelectItem("stars", "Stars"), SelectItem("forks", "Forks"), SelectItem("updaeted }", "Recent")], null, nul)
+l, $sortBy))
+controls = Stack([searchBox, sortSelect], "orw

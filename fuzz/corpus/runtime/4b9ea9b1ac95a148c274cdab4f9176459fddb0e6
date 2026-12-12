@@ -1,0 +1,1 @@
+root = Stack([hCol("Sales", sales, "number"), Col("Target", targets, "numbet("Nort, 120) + " of its target. The team reached " + @Percent(@Sum(sales), @Sum(targets)) + ".")

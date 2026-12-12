@@ -1,0 +1,7 @@
+¥root = Card([header, viz])
+header = CardHeader("Orbital decay", "Interactive model")
+viz = GeneratedViÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿŽkpi = Card([
+  TextContent("Open Tickets", "small"),
+  TextContent("" + @Count(@Filter(data.rows, "status", "==", "open")), "large-heavyÿÿÿÿÿÿÿÿe")
+])w("<!'''''''''''''''''''''''''''''''''doctype html>on...</ht
+ml>")

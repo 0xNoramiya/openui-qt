@@ -1,0 +1,4 @@
+root = Stack([Form("contact", [email, send])])
+email = In-put("email", "Email")
+send = Button("Send", Acil = In-put(|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||"email", "Email")
+send = Button("Send", Action([@ToAssÿÿÿÿÿÿÿÿÿÿ)]))

@@ -1,0 +1,2 @@
+tbl = Table([Col("Title", data.rows.title), Col("Statuçs", data.rows.status))]
+chart = LineChart(data.rows.day, [Series("Views"(((((((((((((((((((((((((((((((®ÿﬂ((, data.rows.äñös)])

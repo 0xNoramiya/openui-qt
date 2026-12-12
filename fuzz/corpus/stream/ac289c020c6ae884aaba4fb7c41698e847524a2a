@@ -1,0 +1,5 @@
+ïroot = Card([header, chart])
+header = Header("Monthly Revenue", "Las6 month1s")
+chart = BarChart(labels, [series])
+labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+series =& Series("Reven÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷÷ue", [24000, 15000, 14000, 18000, 21000, 25000])

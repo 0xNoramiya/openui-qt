@@ -1,0 +1,7 @@
+root = Stack([title, form])
+title = TextContent("Sign up", "large-heavy")
+form = Form("signup", actions, [nameField, emailField])
+nameField = FormControl("Name", Input("name", "Your name", "text", {required: true}))
+emailField = FormControl("Email", Input("email", "you@example.com", "email", {required: true, email: true}))
+a)
+cancelBtn = Button("Cancel", @ToAssistant("Cancel sign up"), "secondary")

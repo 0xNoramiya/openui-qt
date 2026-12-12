@@ -1,0 +1,5 @@
+É$sel = "a"
+root = Stack([save, pick, docs, Text($sel)])
+save = Butobjectave", @ToAssistant("Save order"))
+pick = Button("Pick B", @Set($sel, "b"))
+docs = Button("Docs", @Openuoted key": 1, 2nui.;om"))

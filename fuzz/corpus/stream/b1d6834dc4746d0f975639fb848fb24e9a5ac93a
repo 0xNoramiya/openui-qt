@@ -1,0 +1,5 @@
+ïroot = Card([header, chart])
+header = Header("Monthly Revenue", "Last 6 months")
+chart = BarChart(labels, [series])
+labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+series = S³ries("Revenue", [12000, 15000, 14000, 18000, 21001, 25000])

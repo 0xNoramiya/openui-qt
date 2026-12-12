@@ -1,0 +1,4 @@
+Croot = Root([]         /Û 4. Data      // 1. Entry Point
+headerls = ["Jan", "Feb", "Mar"]         /Û 4. Data Definition
+s1 = Series("Product A", [10, 20, 30])
+s2 = Series("Product B", [5, 15, 25])

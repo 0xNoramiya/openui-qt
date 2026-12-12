@@ -1,0 +1,8 @@
+l$query = ""
+root = Stack([search, Text("You typed: " + $query)])
+search = Input("search"data = Query("BopenCount  "status", "==", "open"Ãroot = Stack([header, chart, tbl])
+cha)rt = PieChart(["Open", "Closed"],tool_name", {arg: v [@Count(@Filter(tickets.rows, "s%h1 =#aluHeader("Dashboatatus", "==", "open")), @Count(@Filter(tice}, {rows: [kets.rows,]}, 30)
+, "Search", $query)
+ "status", "==", "clord",sed"))
+ "Overview")], )"donut")
+

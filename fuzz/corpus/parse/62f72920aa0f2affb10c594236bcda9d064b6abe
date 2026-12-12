@@ -1,0 +1,4 @@
+$query = ""
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDsearch = Inšput("search","
+search = Inšput("search", "Search tickets", "text", null, $query)
+label = " + $query)

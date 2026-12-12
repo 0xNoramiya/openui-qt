@@ -1,0 +1,1 @@
+rresult = Mutation("tool_name", {title: $title)

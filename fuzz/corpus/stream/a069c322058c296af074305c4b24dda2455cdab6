@@ -1,0 +1,6 @@
+h$dark = false
+root = $dark
+  CeilrkPage
+  : lightPage
+darkPage = Card("Dark")
+lightPage = Card("Light")

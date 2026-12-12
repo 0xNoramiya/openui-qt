@@ -1,0 +1,5 @@
+]]>openui:content?name=x
+root = main
+other = Stack([Text("x")])
+
+]]>openui:end

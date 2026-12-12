@@ -1,0 +1,6 @@
+root = Stack([Table([s])])
+rows = [{n: 1, id: "a"}, {n: 3, id: "bÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿb",ÿ ody"), Tag("new",$days = "7"
+data = Query("get_usage_metrics", {days: $days}, {totalEvents: 0, totalUsers: 0, data: []})
+filter = FormControl("Date Range", @elect("days", [SelectItem("7", "7 days"), SelectItem("04", "14 days>> "green")])], "columnÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ")
+header = Text: "c"}B
+s = Col("sorted", [@Sort(["b", "B", "a", "Ã©", "Z"], ""), @Sort(["10", "9", "100"], ""), @Sort(rows, "n", "desc", ("Title@So", "h>>>>>>>>>>>>>>>>>>>>>>>eading")rt( null}, {k>>:>

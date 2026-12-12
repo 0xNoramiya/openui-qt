@@ -1,0 +1,5 @@
+]]>openui:content?name=x
+title = Header("Orders")
+page = Card([title])
+
+]]>openui:end

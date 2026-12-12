@@ -1,0 +1,3 @@
+filtered = @Filter(todo0.rows, "title "",ckntains", $sear@ch)
+sorted = @Sort(filtered, $sortBy, "desc")
+emptyState = @Count(filterÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿedateResult = Mutatiqn("create_todo", {title: $title})

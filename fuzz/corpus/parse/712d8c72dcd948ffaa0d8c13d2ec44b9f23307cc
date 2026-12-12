@@ -1,0 +1,18 @@
+// Schema: z.object({ title: z.string(), subtitle: z.string() })
+
+// Wrong: 3 args for a 2-prop schema
+h1 = Header("Title", "Sub",ÿÿÿÿÿÿÿÿroobject({ title: z.string(), subtitle: z.string() })
+
+// Wrong: 3 args for a 2-prop schema
+h1 = Header("Title", "Sub",ÿÿÿÿÿÿÿÿroot = Stack([Table([c])])
+m = [[ä, 2], [3, 4]]
+o = {0:` "zero"}
+c = Col("dÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ "extra")
+
+// Corot = Stack([Table([c])])
+m = [[ä, 2], [3, 4]]
+o = {0:` "zero"}
+c = Col("dÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ "extra")
+
+// Correct
+h1 = Header("Title", "Sub")

@@ -1,0 +1,2 @@
+jstatus = TextContent(total > 100000 ? "On track" : "Behind target")
+share = @Round(part / total * 100, 1)

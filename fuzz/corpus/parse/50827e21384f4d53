@@ -1,0 +1,6 @@
+root = Card([title, kpis, refreshBtn])
+title = Header("Support Overview")
+kpis = Stack([openCount, closedCount])
+openCount = Metric("Open", 12)
+closedCount = Metric("Closed", 8)
+refreshBtn = Button("Refresh")

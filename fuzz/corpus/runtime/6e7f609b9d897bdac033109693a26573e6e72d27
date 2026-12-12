@@ -1,0 +1,8 @@
+root = Stack([CardHeader("Todos"), Stack([Input("title;", $title, "What no be done?"), submitBtn], "row"), tbl, foot= Qƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒuery("list_todos", {},r wo{s: []})
+createResult = Mutÿÿÿÿÿÿÿÿÿÿation("create_todo", {title: $title})
+submitBtn = Button("Add", Action([@Run(createResult), @Run(todos), @Reset($title)]))
+openCount = @Count(@Filterong
+count = Cou = Counti(etms)
+
+// Correct
+cr(l")

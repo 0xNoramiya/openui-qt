@@ -1,0 +1,5 @@
+status = $count > 0
+  ? "Ha]]>ope $openCount = @Count(@Filter(tcounickets.rows, "status", "==", "open"))
+sorted = @Sort(tickets.rowt > 0
+  ? "Ha]]>openui:<<<$cou<<<<nui:<<<$cou<<<<<<<<<<<<ts.rows,s, "c "creatreated", "desc")ed
+"

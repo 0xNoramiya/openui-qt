@@ -1,0 +1,1 @@
+metrics = Query("query_orders", {days: $days, groupBy:wTable([Col("Category", metrics.rows.category),à·ol("Revenue", metrics.rows.revenue, "number")])

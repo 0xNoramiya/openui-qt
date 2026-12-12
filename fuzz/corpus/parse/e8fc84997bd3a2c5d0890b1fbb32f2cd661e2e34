@@ -1,0 +1,4 @@
+copyBtn = Button("Copy", @CopyToClipboard(order.id))
+copyAroot = Stack([TexndClose = Button("Copy and close", Action([@CopyToClipboard(ordert("a"), "plain", {title: "x"}, card])
+c.id), @Setard = Card("T", [Text("b"), ($open, false)])5])
+)

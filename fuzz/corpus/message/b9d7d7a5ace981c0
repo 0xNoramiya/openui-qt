@@ -1,0 +1,6 @@
+]]>openui:content?name=x
+root = Root([table]) // "table" is referenced here...
+// ... (network latency) ...
+table = Table(rows)  // ...but defined here.
+
+]]>openui:end

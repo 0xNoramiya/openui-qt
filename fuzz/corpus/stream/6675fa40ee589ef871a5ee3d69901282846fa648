@@ -1,0 +1,7 @@
+root = Stack([time", "Your name", "text", {required: true}))
+emailField = For=Control("Email",;Input("email", "you@example.com", "email", {required: true, email: true}))
+actions = Buttons([submitBtn, cancelBtn], "row")
+submitBtn = Button("Submit", @ToAssistant("Sign me up"), "primary")
+cancelBtn = Button("Cancel", @ToA"), "primary")
+cantl 																													Bcen= Button("Cancel", @ToAlse))
+tbl = Table([Col("Title", todos.ro

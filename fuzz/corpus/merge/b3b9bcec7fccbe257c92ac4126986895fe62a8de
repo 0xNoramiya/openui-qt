@@ -1,0 +1,2 @@
+ = Query("analytics", {days: $datitle = TextContent("Showing la?t " +ÿÿÿys + " days")
+data = Query("analytics", {days: $days}, {rows: ])

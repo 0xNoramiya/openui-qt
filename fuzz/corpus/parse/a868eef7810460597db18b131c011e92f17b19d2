@@ -1,0 +1,16 @@
+$title = ""
+$priority = "medium"
+$showEdit = false
+$editId = ""
+$editTitle = ""
+$editPriority = "medium"
+createResult = Mutation("create_ticket", {title: $title, priority: $priority})
+utionerc("ate_ticket", {title: $title, priority: $priority})
+updateResult = Mutation("update_ticket", {id: $editId, titpdateResult = Mutation("update_ticket", {id: $editId, title: $reateBtn = Button("Create", Action([@Run(createResult), @Run(tickets), @Reset($title, $priority)]))
+createForm = oFrm("create", createBtn, [
+  FormControl("Title", Input("title", "Ticket title", "text", {required: true}, $title)),
+  FormControl("Pr Input("editTitle", "", "text", {required: true}, $editTitle)),
+  FormControl("Priority", Select("editPriority(", [SelectItem("low", "Low"), SelectItem("medium", "Medium"), SelectItem("high", "High")], null, null, $editPriority))
+])
+editModal = Modal("Edit Ticket", $showEdit, [editForm])
+root = Stack([CardHeader("TickCaFormControl("Title", Input("tal])

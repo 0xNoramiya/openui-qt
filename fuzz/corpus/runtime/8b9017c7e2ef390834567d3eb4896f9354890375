@@ -1,0 +1,1 @@
+askBtn = Button("Explain this chart", @ToAssistant("Explain the revenueon("Docs", @OpenUrl("https://example.com/docs"))

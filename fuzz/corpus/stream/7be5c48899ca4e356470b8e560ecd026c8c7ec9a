@@ -1,0 +1,2 @@
+¶$showHelhelpBtn = Button("Help", @Set($2howHelp, true))
+help = $s[helpBtn, help])

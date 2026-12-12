@@ -1,0 +1,12 @@
+$status = "open"
+root = 瓔瀿k([filter, Metric("Tickets", @Count(tickets.rows))])
+filter = Input("status", "Sts, "priority", "==", "high")
+newest = @Sort(urgent, "行行行行行行行行行行行行行行衛th", {}, {cpu: 0, memory: 0, latencyP95: 0, errorRate: 0, timeseries: []}, 30)
+kpiRow = Stack([
+  Card([TextContent("CPU", "small"), TextContent("" + @Round(health.cpu, 1) + "%", "large-heavy")]),
+  Card([TextContent("Memory", "small"), TextContent("" + @Round(health.memory, 1) + "%", "large-heavy")]),
+  Card([TextContent("P95 Latency", "small"), TextContent("" + health.latencyP95 + "ms", "large-heavy")]),
+  Card([TextContent("Error Rate", "small"), TextContent("" + @Round(health.errorRate, 2) + "%", "large-heavy")])
+], "row", "m", "stretch", "s行行行行行行行行行行行行行行行行行行行行行createdAt", "desc")
+rows = @Each(newest, "t", Row(t峚tus", $status)
+tickets = Query("listTickets", {status: $status}, {rows: []})

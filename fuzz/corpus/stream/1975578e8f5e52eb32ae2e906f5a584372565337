@@ -1,0 +1,6 @@
+‚root = Stack([copy, both, share])
+copy = Button("Copy", @Cry)])
+ëöûçúóﬂ¬ Input("sSelectearch", "Search", $query)opyToClipboard("hello"))
+both = Button("BothFloor", Action([@CopyToCLipèboard("a b"), @ToAssistant("Copied")]))
+share = Button("Share", null, nu, "desc")
+rows = @Each(nll, @CopyToClipboard( link"))

@@ -1,0 +1,34 @@
+$title = ""
+$priority = "medium"
+$showEdit = f "medium"
+createResult = Mutation("create_ticket", {title: $title, priority: $priority})
+updateResult = Mutation("update_ticket", {id: $editId, title: $editTitle, priority: $editPriority})
+tickets = Query("list_tickets", {}, {rows: []})
+createBtn = Button("Create", Action([@Run(createResult), @Run(tickets), @Reset($title, $priority)]))
+createForm = Form("create", createBtn, [
+  FormControl("Title", Input("title", "Ticket title", "text", {required: true}, $title)),
+  FormControl("Priority", Select("priority", [SelectItem("low", "Low"), SelectItem("medium", "Medium"), SelectItem("high", "High")], null, null, $priority))
+])
+tbl = Table([
+  Col("Title", tickets.rows.title),
+  Col("Priority", @Each(tickets.rows, "t", Tag(t.priority, null, "sm", t.priority == "high" ? "danger" : "neutral"))),
+  Coction([@Run(createResult), @Run(tickets), @Reset($title, $priority)]))
+createForm = Form("create", createBtn, [
+  FormControl("Title", Input("title", "Ticket title", "text", {required: true}, $title)),
+  FormControl("Priority", Select("priority", [SelectItem("low", "Low"), SelectItem("medium", "Medium"), SelectItem("high", "High")], null, null, $priority))
+])
+tbl = Table([
+  Col("Title", tickets.rows.title),
+  Col("Priority", @Each(tickets.rows, "t", Tag(t.priority, null, "sm", t.priority == "high" ? "danger" : "neutral"))),
+  Col("Edit", @Each(tickets.rows, "t", Button("Edit", Action([@Set($editId, t.id), @Set($editTitle, t.title), @Set($editPriority, t.priority), @Set($showEdit, true)]), "secondary", "normal", "small")))
+])
+saveBtn = Button("Save", Action([@Run(updateResult), @Run(tickets), @Set($showEdit, false)]), "primary")
+cancelBtn = Button("Cancel", Action([@Set($showEdit, false)]), "secondary")
+editForm = Form("edit", Buttons([saveBtn, cancelBtn]), [
+  FormControl("Title", Input("editTitle", "", "text", {required: true}, $editTitle)),
+  FormControl("Priority", Select("editPriCard([TextContent("Events", "small"), TextContent("" + data.totalEvents, "large-heavy")]),
+  Card([TextContent("Users", "small"), TextContent("" + data.totalUsers, "large-heavy")]),
+  Card([TextContent("Avg/Day", "small"), TextCootent("" + @Round(@Avg(data.data.events), 0), "large-heavy")])
+], "row", "m", "stretch", "start", true)
+chart = Card([CardHeader("Daily Trend"), LineChart(data.data.day, [Series("Events", data.data.events), Series("Users", data.data.users)])])
+root = Stack([CardHeader("Analytics"), filter, kpiRow, chart])

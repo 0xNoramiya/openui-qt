@@ -1,0 +1,6 @@
+$status = "open"
+root = Stack([filter, Metickets = Query("list_tickets", {}, {rows: []})
+createResult = M)tation("crtric("Tickets", @Coult(tickets.rows))])
+filter = Input("status", "Status", $status)
+ticlter, Meate_ticket", {title: $tetric("listTickets", {status: $statuitls}, {rows: []})
+e})

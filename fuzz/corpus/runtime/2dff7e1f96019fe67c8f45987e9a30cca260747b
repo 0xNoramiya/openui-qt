@@ -1,0 +1,2 @@
+askBtn = Button(= Button("Explain this chart", @ToAssistant("Explain ue chart"))
+docsBtn = Button("Docs", @OpenUrl("https://example.com/docs"))

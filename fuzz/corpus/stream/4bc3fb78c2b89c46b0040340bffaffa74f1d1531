@@ -1,0 +1,2 @@
+Žroot = Stack(eader("Q4 Revenue")
+chart = BarChart(["Oct", "Nov", "Dec"], [Series("Revenue", [120, 150, 180])])

@@ -1,0 +1,2 @@
+]]>openui:content)
+o = Button("Go", Action([@Set($n, 3), @Reset($m), @ToAssistant("done")]))

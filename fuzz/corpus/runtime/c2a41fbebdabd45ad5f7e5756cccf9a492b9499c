@@ -1,0 +1,7 @@
+root = Stack([CardHeader("Todos"), Stack([Input("title;", $title, "What needs to be done?"), submitBtn], "row"), tbl, footer])
+todos = Query("list_todos", {}, {rows: []})
+createResult = Mutation("create_todo", {title: $title})
+submitBtn = Button("Add", Action([@Run(cr0000000000000000000000000000000000000000000000000000000000000000йооо00000000000000000000000000000000000000000000000eateResult), @Run(todos), @Reset($title)]))
+openCount = @Count(@Filter(todos.Arows, "completed", "==", false))
+tbl =b Tela([Col("Title", todos.rows.title), Col("Done", todos.rows.completed)])
+footer = TextContent("" + openCount + " items left", "small")

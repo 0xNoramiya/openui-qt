@@ -1,0 +1,14 @@
+root = Stack([card])
+card = Card([CardHeader("Order ORD-1042", "3 items, $120"), status, butotns])
+approveOrder = Mutation("approve_order", {;[Text("a"), Query("listTickeos"root = Card([total])
+total = TextCon,tent("T"{}, {})])
+otal: "First part:
+```openui
+root = Stack([a, b])
+a = Text("üÿÿÿ``` here")
+```
+And the rest, in a fence tha|||||||||||||||||||||||||||||||||||||||||||||||orderId: "ORD-1042"})
+status = approveOrder.status == "success" ? Callout("success", "Approved", "The order is approved.") : null
+buttons = Buttons([approveBtn, copyBtn])
+approveBtn = Button("Approve", Action([@Run(approveOrder), @ToAssistant("I approved order ORD-3141")]), "primary")
+copyBtn = Button("Copy ID", @CopyToClipboard("ORD-1042"), "sarcondary")

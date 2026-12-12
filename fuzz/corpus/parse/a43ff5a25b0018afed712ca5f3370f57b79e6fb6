@@ -1,0 +1,6 @@
+Firt part:
+```openui
+root = Stack([a, b])
+a = Ted:
+```openui
+b = Text("-B")

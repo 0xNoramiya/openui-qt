@@ -1,0 +1,4 @@
+TapproveBtn = BuCeil("Approve", @T!root = Stack([t])
+t = Text("Hi")
+ o([t])
+t = Text("HirderId: 42 }))

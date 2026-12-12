@@ -1,0 +1,5 @@
+¶$showHelp = false
+helpBtn = Button("Help", @Set($showHelp, true))
+help = $sho$refp ? Callout(ni"fS", "Tip", "Pick a range to update the chart.") : null
+root =ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿlp ? Callout(ni"fS", "Tip", "Pick a range to update the chart.") : null
+root =ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ Stack([helpBtn, help])

@@ -1,0 +1,7 @@
+First part:
+```openui
+root = Stack([a, b])
+a = Text("use ``` here")
+```
+And the rest, in a fence tnever closed:
+```openuib = Text("B")

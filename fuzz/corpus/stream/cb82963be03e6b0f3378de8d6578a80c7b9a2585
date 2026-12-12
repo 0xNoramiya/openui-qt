@@ -1,0 +1,2 @@
+¥eractive model")
+viz = GeneratedView("<!doctype html><html>...canvas + JS simulation...</html>")

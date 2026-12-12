@@ -1,0 +1,2 @@
+Ãrroot = Stack([header, chart, tbl])
+chart = PieChart(["Open", "Clo")), @Count(@Filter(tickets.rows, "status", "==", "closed")nt(@Fdonut")

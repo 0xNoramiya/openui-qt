@@ -1,0 +1,13 @@
+data = Query("list", {}, {rows: []})
+tbl = Table([Col("Title", data.rows.title)])   // plucks title from each row
+kpi = TextContent("" + dat,,,,,,,,,,,,,,,ot = Root([table]) // "table" is referenced here...
+// ... (network latency) ...
+table = Table(rows)  // ...but defined ,,,,,,,,,,,,,,,,,,,,,,a.total)     Count(items)
+
+// Correct
+count unt(items)
+
+/         unt(items)
+
+// Correct
+co

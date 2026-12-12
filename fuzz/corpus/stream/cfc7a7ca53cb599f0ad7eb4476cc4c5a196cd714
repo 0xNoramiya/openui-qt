@@ -1,0 +1,2 @@
+-title = Text("Orders")
+page = Stack([title)

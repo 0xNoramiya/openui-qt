@@ -1,0 +1,2 @@
+ltitle = TextContent("Showing last " + $Ÿdays + " days")
+data = Query(" last " + $Ÿdays + $days}, {rows: []})

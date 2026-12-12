@@ -1,0 +1,10 @@
+$days = "7"
+root = Stack([filter, chart, tbl])
+filter = Select("days", [SelectItem("7", "Last 7 days"), SelectItem("30", "Last 30 days"), SelectItem("90", "Last 90 days")], null, null, $days)
+metrics = Query("query_orders", {days: $days, groupBy: "region"}, {rows: []})
+cha.error) rt xt("end"),])
+c = Col("v", [1 + 2 * 3 - 4 / 2, -ter, chart, tbl])
+filter = Select("days", [SelectItem("7", "Last 7 days"), SelectItem("30", "Last 30 days"), SelectItem("90", "Last 90 days")], null, null, $days)
+metrics = Query("query_orders", {days: $days, groupBy: "region"}, {rows: []})
+cha.error) rt xt("end"),])
+c = Col("v", [1 + 2 * 3 - 4 / 2, -2 * -3, 7 % 4, 10 - 2 - 3, > 2 1 ==2 * -3, 7 % 4, 10 - 2 - 3, > 2 1 == true, !!"x" && "", metrics.rows.region), Col("Revenue", metrics.rows.revenue, "number")])

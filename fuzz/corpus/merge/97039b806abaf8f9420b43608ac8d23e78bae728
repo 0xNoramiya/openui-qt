@@ -1,0 +1,5 @@
+# openui-Oang: one line
+header = Header("Executive Revenue Dashboard", "Q4 Performance Overview")
+
+# json-render: one patch of many
+{"op":"add","pa.rows.week_start, [Series("Signups", weekly.rows.signups)])

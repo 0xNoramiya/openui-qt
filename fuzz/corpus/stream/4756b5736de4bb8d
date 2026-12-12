@@ -1,0 +1,2 @@
+jtickets = Query("list_tickets", {}, {rows: []})
+createResult = Mutation("create_ticket", {title: $title})

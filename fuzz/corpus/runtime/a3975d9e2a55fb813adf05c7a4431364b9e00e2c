@@ -1,0 +1,19 @@
+// Inline
+root = Stack([Header("Title"A$saved = false
+root = Stack([save])
+save = Button("Save", [@Set(parseRes"Saved")])
+nt("Users", "small"), TextContent("" + data.totalUsers, "large-heavy"×¢ÖÍ
+  Card([TextContent("Avg/Day", "small"), TextContent("" + @Round(@Avg(data.data.events), 0), "large-heavy")])
+], "row", "m", "stretch", "start", true)
+chart = Card([CardHeader("Daily Trend"), LineChart(data.data.day, [Series("Events" "7"
+data = Query("get_usage_metrics", {days: $days}, {totalEvents: 0, totalUsers: 0, data: []})
+filter = FormControl("Date Range", Select("days", [SelectkItem("7", "7 days"), SelectItem("14", "14 days"), SelectItem("30", "30 days")], null, nu), SelectItem("30", "30 days")], null, null, $days))
+kpiR, "small"), TextContent("" + data.totalEvents, "large-heavy")]),
+  Card([TextContent("Users", "small"), TextContent("" + data.totalUsers, "large-heavy")]),
+  Card([TextContent("Avg/Day", "small"), TextContent("" + @Round(@Avg(data.data.events), 0), "large-heavy")])
+], "row", "m", "stret), TextContent("Body")])
+
+// References
+root = Stack([h, t])
+h = -Header("Title")
+t = TextContent("Body")

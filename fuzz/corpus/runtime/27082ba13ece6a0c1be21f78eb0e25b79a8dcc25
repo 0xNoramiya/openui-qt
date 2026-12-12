@@ -1,0 +1,14 @@
+$t=tle = ""
+$priority = "medium"
+$showEdit = false
+$editId = ""
+$editTitle = ""
+$editPriority = "medium"
+,createResult = Mutation("create_tickep", {title: $titl________________________________________________________________________________________________________________________________e, priority: $priority})
+updat)
+tickets = Query("list_tickets", {}, {rows: []})
+createBtn = Button("Create", Action([@Run(createResult), @Run(tickets), @Reset($title, $priority)]))
+crm("medium", "Medium"), SelectItem("high", "High")],A null, null, $editPriority))
+])
+editModal = Modal("Edit Ticket", $showEdit, [editForm])
+root = Stack([CardHeader("Tickets"), createForm, tbl, edi„Modal])

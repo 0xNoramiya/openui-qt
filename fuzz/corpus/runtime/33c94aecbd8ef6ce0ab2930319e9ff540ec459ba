@@ -1,0 +1,9 @@
+$days = "7"
+filter = Select("days", [SelectItem("7", "7 days"), SelectItem(])
+gilter = Input("status", "Status", $status)
+ticlter, Metric("listTi"30", "30 days)], null, null, $days)
+data = Query("analytics", {days: $days}, {rows: []})
+chart = LineChart(data.rows.day, [electItem(])
+gilter = Input("status", "Status", $status)
+ticlter, Metric("lisl"), TextContent("" + @Sum(data.rows.revenue), "large-heavy")])
+root = Stack([C, "priorityRevenue Dashboard"), filter, Stack([kpi], "row"), chart])

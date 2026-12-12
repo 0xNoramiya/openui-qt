@@ -1,0 +1,5 @@
+build*/
+fuzz/findings/
+conformance/node_modules/
+conformance/.fixtures-report.json
+aqtinstall.log

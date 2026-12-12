@@ -1,0 +1,5 @@
+]]>openui:content?name=x
+tickets = Query("list_tickets", {}, {rows: []})
+createResult = Mutation("create_ticket", {title: $title})
+
+]]>openui:end

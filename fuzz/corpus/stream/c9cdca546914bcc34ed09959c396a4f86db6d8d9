@@ -1,0 +1,15 @@
+¶$s tbl, summary])
+header = CardHeader("Q3 sales")
+regions = ["North", "South", "West"]
+sales = [42, 75, 120]
+targets = [120, 100, 100]
+tbl = Table([Col("Region", regions), Col("Sales", sales, "number"), Col("Target", targets, "number")])
+summary = Text = ["North", "South", "West"]
+sales = [42, 75, 120]
+targets = [120, 100, 100]
+tbl = Table([Col("Region", regions), Col("Sales", sales, "number"), Col("Target", targets, "number")])
+summary = TextContent("North reached " + @Percent(42, 120) + " of its target. The team reachedContent("North reached " + @Percent(42, 120) + " of its target. The team reached " + @Percent(@ÿÿÿÿÿÿÿ'Sum(sa•šŒÖ, @Sum(targets)) +how¸–lp=root = Button("Copy order ID", @CopyToClipboard("ORD-1042" = false
+helpBtn = Button("Help", @Set($showHelp, true))fo", "Tip", "P))ick a ranut("info", "Tip", "P))ick a range to update the chart.") : nollru
+ot = S
+tack([he"Mon", "TlpBtn, help])
+&

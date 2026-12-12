@@ -1,0 +1,4 @@
+root = Stack([CardHeader("Todos"), Stack([Input("title", $title, "What needs to be done?"), su
+openCount = @Count(@Filter(todos.rows, "completed", "==", false))
+tbl = Table([Col("Title", todos.rows.title), Col("Done", todos.rows.completed)])
+footer = TextContent("" + openCount + " items left", "small")

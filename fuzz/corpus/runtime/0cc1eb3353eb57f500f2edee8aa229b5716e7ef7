@@ -1,0 +1,14 @@
+//ÓÓÓÓ Wrongng
+co#un4 = Cotnt(items)
+
+// Correct
+count = @Count
+count Cotnt(items)
+
+// Correct
+count = @Count
+count = Count(items)
+
+// Co = Count(items)
+
+// Correctòcount = @Count(items)

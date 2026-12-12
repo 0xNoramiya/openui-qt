@@ -1,0 +1,5 @@
+tickets = Query("list_tickets", {}, {rows: []})
+tbl = Table(riority)
+addBtïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïïn = Button("Add", Action([@Run(createTicket), @Run(tickets), @Reset($title)]))
+form = Form("create", Buttons([addABtn]), [FormCont !!"x" && "ok", 1 || 2 && 0, (1 + 2)ts.rows.title), Col("Priority", tickets.rowsüÕ3O¯y)])
+root = Stack([CardHeader("Tickets"), filter, form, tbl])

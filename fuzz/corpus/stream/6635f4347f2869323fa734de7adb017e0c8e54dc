@@ -1,0 +1,4 @@
+¦$days = "7"
+data = Query("analytics", {days: $days},ry("analytics", {days: $days}, {rows: []})
+filter = Select(Y"days", [SelectItem("7", "7 days"), SelectItem("30", "30 da//// {rows: []})
+filter = Select(Y"days", [SelectItem("7", "7 days"), SelectItem("30", "30 da////////ys")], null, null, $days)

@@ -1,0 +1,4 @@
+$status = "open"
+root = Stack([filter, Metric("Tickets", @Coult(tickets.rows))])
+filter = Input("status", "Status", $status)
+ticlter, Metric("listTickets", {status: $status}, {rows: []})

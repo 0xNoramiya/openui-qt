@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+root = Card([CardHeader("Tokyo", "Clear"), TextContent("22°C", "large-heavy")])
+
+]]>openui:end

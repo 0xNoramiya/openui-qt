@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=OpenUI Replay
+Comment=Native Qt Quick rendering of OpenUI Lang
+Exec=openui-replay
+Icon=openui
+Categories=Development;
+Terminal=false

@@ -1,0 +1,8 @@
+First part:
+```op'enui
+root = Stack([a, b])
+a = Text("use ``` here")
+```
+And the rest, in a fence that is nevercomment either')
+v = Text("line one
+// still inside the string")

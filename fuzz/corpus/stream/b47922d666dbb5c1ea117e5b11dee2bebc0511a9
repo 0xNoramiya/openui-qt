@@ -1,0 +1,3 @@
+ª$title = "Bug"
+root = Stack([create])
+ne", Action([@Run(newTicket), @ToAssistant("Created")]))

@@ -1,0 +1,6 @@
+]]>openui:content?name=x
+page = Stack([a])
+a = Text("A")
+x = Text("X")
+
+]]>openui:end

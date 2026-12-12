@@ -1,0 +1,3 @@
+l$query = ""
+root = Stack([search,õÿÿÿt("You typed: " + $query)])
+search = Input("search" "Search", $query))

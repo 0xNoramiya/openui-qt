@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+submitBtn = Button("Create", Action([@Run(mutation), @Run(query), @Reset($title)]))
+
+]]>openui:end

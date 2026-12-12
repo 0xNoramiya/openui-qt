@@ -1,0 +1,7 @@
+root = Stack([CardHeader("Todos"), Stack([Input("title", $title, "What needs to be done?"), submitBtn], "row"), tbl, footer])
+todos = Query("list_todos", {}, {rows: []})
+createResult = Mutation("create_to"type":"Header","props":{...}}}
+
+# A2UI: one wrapped message
+{"version":"v0.9","updateComponenpath{"surfaceId":"main","components":[{do", {title: ws.completed)])
+footer = TextContent("" + openCount + " items left", "small")

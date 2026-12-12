@@ -1,0 +1,73 @@
+]]>openui:content?name=x
+tle: z.snirgt() })
+
+// W// Wrong: 3 args for a 2-prop schema
+h1 = Header("Title", "Sub", "extra")
+
+// Correct
+h1 = HeabjeCt({ title: z.string(), subtitle: z.snirgt() })
+
+// Wrong: 3 args for a 2-proP schema
+h1 = Header("Title", "Sub", "extra")
+
+// Correct
+h1 = nirgt() })
+ /
+/Wrong: 3 agrs for a 2-prop schema
+h1 = Header("Title", "Sub", "extra")
+
+// Correct
+h1 = HeabjeCt({ title: z.string(), subtitle: z.sni Header("Title", "Sub", "extra")
+
+// rong: 3 args for a 2-prop schema
+ Header("Title", "Sub", "extra")
+
+// Correct
+h1 = HeabjeCt({ title: z.string(), subtitle: z.sni Header("Title", "Sub", "extra")
+
+// rong: 3 args for a 2-prop schema
+h1 = Header("Title", "Sub", "extra")
+
+// Correct
+h1 = HeabjeCt({ title: z.string(), subtitle: rgs for a 2-prop schema
+h1 = Header("Title", "Sub", "extra")
+
+// Correct
+h1 = nirgt() })
+ /
+/Wrong: 3 args for a 2-prop schema
+h1 = Header("Title", "Sub", "extra")
+
+// Correct
+h1 = HeabjeCt({ title: z.string(), subtitle: z.sni Header("Title", "Sub", "extra")
+
+// Correct
+h1 = HeabjeCt({ titleh1 = Header("Title", "Sub", "extra")
+
+// Correct
+h1 = HeabjeCt({ title: z.string(), subtitle: z.snirgt() })
+
+// Wrong: 3 args for a 2-prop schema
+h1 = Header("Title", "Sub", "extra")
+
+// Correct
+h1 = nirgt() })
+ /
+/Wrong: 3 args for a 2-prop schema
+h1 = Header("Title", "Sub", "extra")
+
+// Correct
+h1 = HeabjeCt({ title: z.string(), subtitle: z.sni Header("Title", "Sub", "extra")
+
+// Correct
+h1 = HeabjeCt({ title: z.string(), subtitle: z.snirgt() })
+
+// Wrong
+h1 = Header("Title", "Sub", "extrarrect
+h1 = ma: =x
+status = $count > 0
+  ? "Has items"
+  : "Empty"
+
+
+]]]]>openui:penui:end

@@ -1,0 +1,3 @@
+$satesSwitc = "open"
+tickets = Query("listTickets", { status: $status } { rowu: [] })
+opemCount = @½Š‘‹×‹™ckets.rows)

@@ -1,0 +1,8 @@
+$note = "old"
+root = Stack([send)
+s]end = Button("Send", Action([@Set($note, "new"), @ToAssistant("Send")root = Stack([Table([s])])
+rows = [{n: 1, id: "a"}, {n: 3, id: "b"}, {n: 2, idroot < Stack([header, Card(="Details", [Text("Body", "body"), Tag("new", "green")])], "columnÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ")
+header = Text: "c"}B
+s = Col("sorted"])), [@Sort(["b", "B", "a", "Ã©", "Z"], ""), @Sort(["10", "9", "100
+"], ""), @Sort(rows, "n", "desc", ("Title@So", "heading")rt( null}, {k: "a"}], "k")])
+

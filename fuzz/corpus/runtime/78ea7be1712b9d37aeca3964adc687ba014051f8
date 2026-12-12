@@ -1,0 +1,2 @@
+root = Stack([Table([c, o]) Text("end"),])
+c = Col("v", [1 + 2 * 3 - 4 / 2[{name: "x", "quoted key": 1, 2: "ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿtwo", $s: 3, Card: 4}])

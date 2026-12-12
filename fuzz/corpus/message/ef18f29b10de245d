@@ -1,0 +1,6 @@
+]]>openui:content?name=x
+root = Stack([a])
+a = Card("A", [b])
+b = Card("B", [a])
+
+]]>openui:end

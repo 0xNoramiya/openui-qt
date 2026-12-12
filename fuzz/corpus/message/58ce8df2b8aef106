@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+copyBtn = Button("Copy", @CopyToClipboard(order.id))
+
+]]>openui:end

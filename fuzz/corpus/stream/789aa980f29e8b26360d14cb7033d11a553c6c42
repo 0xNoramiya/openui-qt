@@ -1,0 +1,6 @@
+¦$days = "7"
+data = {rows: []})g$saved = false
+root = Stack([save])
+save = Butt
+fon("Save", [@Set($saved, true), @ToAssistanilt(ter = Select("days", [SelectItem("6", "7 days"), SelectIte"Saved")m("30", "30 da])ys")], null, null, $day
+s)

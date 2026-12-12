@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: MIT
+# Bug-finding checks for the core; style is clang-format's job.
+#
+# Off, with reasons:
+# - bugprone-unchecked-optional-access: cannot follow checks made through the pimpl (`d_->last`).
+# - clang-analyzer-core.uninitialized.UndefReturn: misfires on std::get of a std::variant.
+# - bugprone-suspicious-missing-comma: flags deliberate adjacent-literal concatenation in prompt text.
+# - performance-unnecessary-copy-initialization: copying an openui::Value is a refcount increment, and
+#   the suggested reference would dangle when the source is a temporary.
+# - performance-inefficient-string-concatenation / -inefficient-vector-operation: error messages and
+#   prompt text, not hot paths.
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-branch-clone,
+  -bugprone-narrowing-conversions,
+  -bugprone-switch-missing-default-case,
+  -bugprone-exception-escape,
+  -bugprone-unchecked-optional-access,
+  -bugprone-suspicious-missing-comma,
+  performance-*,
+  -performance-enum-size,
+  -performance-unnecessary-copy-initialization,
+  -performance-inefficient-string-concatenation,
+  -performance-inefficient-vector-operation,
+  clang-analyzer-*,
+  -clang-analyzer-optin.performance.Padding,
+  -clang-analyzer-core.uninitialized.UndefReturn
+WarningsAsErrors: '*'
+HeaderFilterRegex: 'core/(include|src)/.*'

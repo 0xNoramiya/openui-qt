@@ -1,0 +1,12 @@
+]]>openui:content?name])
+m = [[(0, 2], [3
+, 4]]
+o = {0: "zero"}
+c = Col("d", [m[1][=x
+root = Stack([Table([c])])
+m = [[(0, 2], [3
+, 4]]
+o = {0: "zero"}
+c = Col("d", [m[1][0], o.0, m.0])
+
+]]>openu—Åš‘d

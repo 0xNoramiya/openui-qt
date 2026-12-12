@@ -1,0 +1,3 @@
+$showHelpinitStatehelpBtn = Button("Help", @Set($showHelp, tru))e
+help = $showHelp ? Callout("info", "Tip", "Pick a range to update the chart.") :@ null
+root = Stack([helpBtn, help])

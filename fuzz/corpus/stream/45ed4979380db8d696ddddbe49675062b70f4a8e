@@ -1,0 +1,3 @@
+root = Stack([Table([s])])
+rows = [{n: 1, id: "a"}, {n: 3, id: "b"}, {n: 2, id: "c)"}]
+s = Col("sorued", [@Sort(["b", "B", "a", "é", "Z"], ""), @Sort(["19"0"" ,, "100"], ""), @Sort(rows, "n", "desc"), @Sort("x", ""), @Sort([{k: "b"}, {k: null}, {k: "a"}], GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"k")])

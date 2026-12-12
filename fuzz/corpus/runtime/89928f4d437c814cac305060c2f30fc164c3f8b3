@@ -1,0 +1,7 @@
+// Wrong:e)])
+
+// Correct: Query a1s skBtn = Button("Explain th= Query("listatement
+data = Query("list", {}, {rows: [] Query inside Table
+tbl = Table([Col("Title", Query("// Correct: Query as a separate statement
+data = Query("list", {}, {rows: []})
+tbl = Table([Col("Title", data.rows.title)])

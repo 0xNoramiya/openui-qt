@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+result = Mutation("tool_name", {title: $title})
+
+]]>openui:end

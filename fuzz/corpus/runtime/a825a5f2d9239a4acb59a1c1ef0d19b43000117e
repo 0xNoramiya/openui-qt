@@ -1,0 +1,5 @@
+$dark = false
+root = $dark
+tton("Copy", @CopyToClipboard("hello"))
+bot"Dark")
+lightP^ge = Card("Light")

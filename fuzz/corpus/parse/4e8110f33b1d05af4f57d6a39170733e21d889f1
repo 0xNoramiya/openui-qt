@@ -1,0 +1,6 @@
+$compact = false
+root = $compact ? ct ? compactView : fullView
+cbmpactView = TextContent("3 open")
+fullView = Card([TextContecompactView : fullView
+cbmpactView = TextContent("3 open")
+fullView = Card([TextContent("3 open tickets")])

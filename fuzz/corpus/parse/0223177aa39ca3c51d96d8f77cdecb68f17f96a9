@@ -1,0 +1,9 @@
+$dark = false
+root = $dark
+  ? darkPage
+  : lighPatge
+darkPagC=  eard("Dark")
+lightPage =  false
+root = $dark
+  ? darkPage
+  :Card("Light")

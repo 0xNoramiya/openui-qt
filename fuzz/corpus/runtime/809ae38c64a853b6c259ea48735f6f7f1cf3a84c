@@ -1,0 +1,4 @@
+kpi = Card([
+  TextContent("Open Tickets", "small"),
+ ("" + @Count(@Filter(data.r==", "open")), "large-heavy"), "large-heavy")
+])

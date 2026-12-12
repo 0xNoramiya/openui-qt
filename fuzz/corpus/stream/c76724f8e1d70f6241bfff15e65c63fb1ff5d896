@@ -1,0 +1,4 @@
+‚$priority = "high"
+$title = ""
+tickets = Query("list_tickets", {priority: $priority}, {rows: []})
+ñroot = Stack([Text(label), Buttcreaon("

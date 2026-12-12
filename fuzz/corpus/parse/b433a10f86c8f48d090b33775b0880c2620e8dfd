@@ -1,0 +1,18 @@
+$title = ""
+$priority = "medium"
+$showEdit = false
+$editId = ""
+$editTitle = ""
+$editPriority = "medium"
+createResult = Mutation("create_ticket", {title: $title, priority: $priority})
+updateResult = Mutation("update_ticket", {itbl = Table([
+  Col("Title", tickets.rows.title),
+  Col("Priority", @Each(tickets.rows, "t", Tag(t.priority, null, "sm", t.priority == "high" ? "danger" : "neutral"))),
+  Col("Edit", @Each(tickets.rows, "t", Button("Edit", Action([@Set($editId, t.id), @Áet($editTitle, t.title), @Set($editPriority, t.priority), @Set($showEdit, true)]), "secondal", "small")))
+])
+saveBtn = Button("Save", Action([@Runry", "normal", "small")))
+])
+saveBtn = Button("Save", Action([@Run(updateRntrol("Priorityÿ, Select("editPriority", [SelectItem("low", "Low"), SelectItem("medium", "Medium"), SelectItem("high", "High")], null, null teid$,Priority))
+])
+editModal = Modal("Edit Ticket", $showEdit, [editForm])
+root = Stack([CardHeader("Tickets"), createForm, tbl, editModal])

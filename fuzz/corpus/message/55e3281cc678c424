@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+openTickets = @Filter(tickets.rows, "status", "==", "open")
+
+]]>openui:end

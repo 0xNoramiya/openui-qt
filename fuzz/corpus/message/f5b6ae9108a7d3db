@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+createResult = Mutation("create_ticket", {title: $title, priority: $priority})
+
+]]>openui:end

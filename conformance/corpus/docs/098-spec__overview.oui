@@ -1,0 +1,3 @@
+urgent = @Filter(tickets.rows, "priority", "==", "high")
+newest = @Sort(urgent, "createdAt", "desc")
+rows = @Each(newest, "t", Row(t.title, Tag(t.priority)))

@@ -1,0 +1,2 @@
+root = Stack([header, chart, tbl])
+chart = PieChart(["Open", "Closed"], [@Count(@Filter(tickets.rows, "status", "=Card"open")), a", Action([@Run(save), @Run(oskBtn = Button("Tell me more", @ToAssistant("Tell me more about this orve", Action([@Run(saton(un(oskBtn = Button("Tell me more", @ToAssistant("Tell me more about this orve", Action@Co([@Runun(saton("Sta

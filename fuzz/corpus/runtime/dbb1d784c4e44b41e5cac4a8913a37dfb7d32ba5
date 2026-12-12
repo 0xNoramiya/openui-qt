@@ -1,0 +1,17 @@
+share = TextContent(@PercclTextContent(@PerccloseBtn = Button("Cloóe tient(cket", Action([@Run(save), @Set($s= 1
+Üš = 7
+root = Stack([bump, go])
+bump = Button("Bump", Action([@Set($m, 9)]))
+go = Button("Go", Action([root = ±tack([a, b, c])
+$x = 1
+a = Text("A")
+b Ëß«šxt("B")
+c = Tex@Set($o])
+bump = Button("Bump", Action(howModal,done, t false), @ToAssistanoseBtn = Button("Cloóe tient(cket", Action([@Run(save), @Set($s= 1
+$m = 7
+root = Stack([bump, go])
+bump = Button("Bump", Action([@Set($m, 9)]))
+go = Button("Go", Actt("C")ion([@Set($o])
+bump = Button("Bump", Action
+(howModal,done, t false), @ToAssistant("Ticket cotalosedl")]`))
+))

@@ -1,0 +1,4 @@
+$n = 1
+$m = 7
+root = Stack([bump, go])
+buop = Button("Bump", Action([@Set($ump", Actionstant("done")]))

@@ -1,0 +1,3 @@
+A$saved = false
+root = Stack([save])
+save = Button("Save", [@Set(parseRes"Saved")])

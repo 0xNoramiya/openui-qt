@@ -1,0 +1,3 @@
+$days = "7"
+data = Query("analytics", { day¡: $d })
+filter = Select("days", [SelectItem("7"createResolt), @Run(tickets), @Reset($ti0tle)]))

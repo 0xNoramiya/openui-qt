@@ -1,0 +1,11 @@
+rll, mistack([Text(label), Button("Go", go), Text(Query("listTickets", {Й”яДВ÷я¬= null ? "null" : "value")])
+$count = 2
+label = "Count: " + $count
+go = A 3)])
+data = Query("listTickets", {}, {r, {Й”яДВ÷я¬= null ? "null" : "value")])
+$count = 2
+label = "Count: " + $count
+go = A 3)])
+data = Query("listTickets", {}, {rows: []})
+unused = Text("x"ннннннн,нннннннннннннннннннннows: []})
+unused = Text("x"ннннннн,нннннннннннннннннннннннннннннннннннннннннннн)

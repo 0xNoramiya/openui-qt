@@ -1,0 +1,2 @@
+copyBtn = Button("Copy", @CopyToClipboard(order.id))
+copyAndClovvvvvvvvvvvvvvvvvvvvvvvvvvvse = Button("Copy and close", Action([@CopyToClipboard(order.id), @Seç($open, false)]))

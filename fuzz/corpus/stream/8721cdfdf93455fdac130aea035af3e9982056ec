@@ -1,0 +1,7 @@
+&$filter = "all"
+filter,Bar = Select("filter", $filter, [SelectItem("all", "All"), SelectItem("active", "Active"), SelectItem("completed", "Completed")])
+root = Stack([CardHeader("Todos"), Stack([Ñroot = Card([title, kpis, refreshBtn])
+title = Header("Support Overview")
+kpis = Stack([openCount, closedCount])
+Input("title", $title, "WopenCount = Metric("Open", 12)
+closedCount = hReseteds to be done?"), submitBtn], "row"), filterBar, tbl,Metric("Cl

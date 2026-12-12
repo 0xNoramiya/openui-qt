@@ -1,0 +1,18 @@
+root = Stack([Table([names, nsroot = Stack([Text(label), Button("Go", go), Text(Query("lisbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb, misc])])
+rows = [{name: ""a, n: 1}, {name: "b"}]
+o = {k: "v"}
+nothing = null
+names = Col("names", rows.name)
+ns = Col("ns", rows.n)
+misc = Col("misc", [rows.l2222222222222222222222222222222222222222222222222222222 bbbbbbbbbbbbbbbbbll" : "value")])
+$count = 2
+label = "Count: " + $count
+go = Action([@Set($count, 3)])
+data = Query("lisbbbbbbbbbbbbbbbbbb= Stack([Table([names, ns, misc])])
+rows =bbbbbbbbbbbbtTickets", {}, {}) == null ? "null" : "value")])
+$count = 2
+label = "Count: " + $count
+go  [{name: ""a, n: 1}, {name: i= Action([@Set($count, 3)])
+data = Query("listTickets", {}, {rows: []})
+unused e=ld,  Texto[nothing]])
+("x")

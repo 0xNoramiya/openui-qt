@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+approveBtn = Button("Approve", @ToAssistant("Approve this order", {orderId: 42}))
+
+]]>openui:end

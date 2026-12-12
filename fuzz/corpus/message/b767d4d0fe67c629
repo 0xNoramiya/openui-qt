@@ -1,0 +1,5 @@
+]]>openui:content?name=x
+$query = ""
+search = Input("search", "Search tickets", "text", null, $query)
+
+]]>openui:end

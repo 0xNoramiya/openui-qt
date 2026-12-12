@@ -1,0 +1,3 @@
+H$v = "x"
+root = Stack([Text($name == null ? "anon" : $name), Text($ "x"
+rov)])

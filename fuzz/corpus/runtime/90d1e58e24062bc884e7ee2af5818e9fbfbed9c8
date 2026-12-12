@@ -1,0 +1,3 @@
+root = Stack([Table([t("title", "Ticket title", "text", null, $title))])
+¡¡¡¡t¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡ && 0, (1 + 2) * 3])
+o = Col("o", [{name: "x", "quoted key": 1, 2: "twoﬁ”ﬂ€å≈ﬂŒ, Card: 4}])

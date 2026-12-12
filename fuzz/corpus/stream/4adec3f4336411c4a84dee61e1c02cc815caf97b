@@ -1,0 +1,4 @@
+l$query = ""
+root = Stack([search, Text("You typed: " + $query)])
+search = Input("search"data = Query("tool_name", {arg: value}, {rows: []}, 30)
+, "Search", $query)

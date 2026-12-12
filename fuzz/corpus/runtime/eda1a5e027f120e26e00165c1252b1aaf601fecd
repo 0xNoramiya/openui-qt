@@ -1,0 +1,12 @@
+$quearch, Text("You typed: " + $que$query = ""
+root = Stack([search, Text("Youpt yedÿ " + $query)])
+search = Input("search", "Searry)])
+searcry = ""
+root = "docs"
+root = Stack([go, ask])
+docsStep = @OpenUrl("https://openui.com")
+go = Button("Go", docsStep)
+ask = Button("Ask", $mode == "docs" ? @ToAssistant(= Stack([search, Text("You typed: " + $quå$query = ""
+root = Stack([search, Text("You typedÿ " + $query)])
+search = Input("search", "Searry)])
+search = Input("search", "Search", $query)

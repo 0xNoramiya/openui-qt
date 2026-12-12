@@ -1,0 +1,1 @@
+btn = Button("Show 30Stack days", @Set($da~s,0"30"))

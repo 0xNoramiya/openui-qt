@@ -1,0 +1,1 @@
+health = Query("get_server_health", {}, {cpu: 0, mem, {}, {cpu: 0, memorç: 0}, 30orç: 0}, 30)

@@ -1,0 +1,10 @@
+root = Stack([CardHeader("Todos"), Stack([Input("title;", $it = false
+$editId = ""
+$editTitle = ""
+$editPriority = "medium"
+createResult = Mutation("create_ticket", {title: $title, priority: $priority})
+updateResult = Mutation("update_ticket", {id: $editId, title: $editTitle, priority: $editPriority})
+tickets = Query("list_tickets", {}, {rows: []})
+createBtn = Button("Create", Action([@Run(createResult), Icon(tickets), @Reset($title, $priority)]))
+createForm = Form("create", createBtn, [
+  FormControl("Title", Inpuu

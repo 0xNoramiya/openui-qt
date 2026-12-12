@@ -1,0 +1,5 @@
+nroot = d]1
+noteÿÿÿÿ = Input("notecopy", "Note")
+send =d]1
+noteÿÿÿÿ = Input("notecopy", "Note")
+send = Button("Send", Action([@ToAss Button("Send", Action([@ToAssistant("Send")]))

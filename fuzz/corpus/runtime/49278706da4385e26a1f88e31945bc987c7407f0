@@ -1,0 +1,8 @@
+root = Stack([t, u, v]) // the page
+# a note line
+t = Text("a // not a comment")
+u = Text('b # not a comment either')
+v = Text("li
+# a note line
+t = Textne one
+// still inmide the string")

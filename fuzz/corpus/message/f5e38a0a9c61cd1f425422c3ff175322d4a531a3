@@ -1,0 +1,3 @@
+]]>openui:content?name=x
+$days = ]]>openui:scripts"7"
+root = Stack([filter, chart, tb [Series("Revenu.revenue)"Region", metrics.rows.region), Col("Revenue", mrevenum:content?.apenui:end

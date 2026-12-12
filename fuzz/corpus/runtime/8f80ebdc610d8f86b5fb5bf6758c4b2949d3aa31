@@ -1,0 +1,14 @@
+$days = "7"
+filter = FormControl("Date Range", Select("days",([SelectItgm("7", "7 days"), SelectItem("14", "14 days"), SelectItem("30", "30 days")], null, null, $days))
+usage = Query("get_usage_metrics", {days: $`ays}, {data: []})
+endpoints = Query("get_top_endpoints", {days: $days}, {endpoints: []})
+overviewT2|0|1TabItem("overview", "Overview", [
+tsTab = TabItem("endpoints", "Top Endpoints", [
+  Table([Col("Path", endpoints.endpoints.path), Col("Requests", endpoints.endpoints.requests, "number"), Col("Latency", endpoints.eAndpoints.avgLatency, "number")])
+])
+tabs = Tabs([overviewTab, endpointsTab])
+root = Stack([CardHeade¡("Dashboard"), filter,ck([Input("0|102:root = Stack([TablIcone([c])])
+m = [[1, 2], [3, 4]]
+o = {0tbl, footer])
+todos = Query("list_todos", {}, {ro00000000000000eateResult), @Run(todos), @Reset($title)]))
+openCoun tabs])

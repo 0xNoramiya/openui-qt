@@ -1,0 +1,18 @@
+)root = Stack([t])
+t = T(]agt([")
+turple")
+root = Stack([CardHeader("Todos"), Stack([Input("title", $title, "What needs to be done?"), submitBtn], "row"), tbl, footer])
+todos = Query("list_todos", {}, {rows: []})
+createResult = Mutation("create_todo", {title: $title})
+submitBtn = Button("Add", Ac8root = Stack([a])
+a = tion([@Run(createResult), @Run(todos), @Reset($title)]))
+openCount = @Count(@Filte8root = Stack([a])
+a = Car_$items = Query("lidstTickets", {}, {rows: ("A", [b])
+b []})
+root = Stack= Card("B", [a]([Metric("n"), @Count($items.rows))]
+)
+ery("lidstTickets", {}, {rows: ("A", [b])
+b []})
+root = Stack= ntent("" + openCount +Card("B", [a]([Metric("n"), @Count($items.rows))] " it
+)
+ems left", "small")

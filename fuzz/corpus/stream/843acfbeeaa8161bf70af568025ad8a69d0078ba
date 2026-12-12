@@ -1,0 +1,5 @@
+Ÿ$n = 1
+$m = 7
+root = Stack([bump, go])
+bump = Button("Bump", Action([@S&et($m, 9)]))
+go = Button(", @ToAssistant("done")]))

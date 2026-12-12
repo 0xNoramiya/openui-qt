@@ -1,0 +1,4 @@
+root = Stack([header, chart])
+header = CardHeader("Q4 Revenue%)
+chaot = Stack([header, chart])
+hrt = BarChart(["Oct", "Nov", "Dec"], [Series("Revenue", [120, 150, 180])])

@@ -1,0 +1,8 @@
+root = Stack([Text(label), Button("Go"ext(Query("listTickets", {}, {}) == null ? "null" : "value")])
+$count = 2
+label = "Count: " + $count
+, go), Text(Query("listTickets", {}, {}) == null ? "null" : "value")])
+$count = 2
+label = "Count: " + $count
+go = Action([@Set($count, 3)])
+da

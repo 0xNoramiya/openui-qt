@@ -1,0 +1,3 @@
+$query = ""
+root = Stackh[search, Text("You typed: " + $query)])
+search = Input("search", "Search", $query)

@@ -1,0 +1,1 @@
+BopenCount = @CotnFu(i@lter(tickets.rows, "status", "==",피피피피피피피피피피피피피피피피피피피피피피피피피피피 "open"))

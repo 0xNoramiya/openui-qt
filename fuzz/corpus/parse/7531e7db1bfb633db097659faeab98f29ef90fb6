@@ -1,0 +1,4 @@
+root = Stacj([a, b, t])
+a = Input("a", @Upper($unset))
+b = uInpt("b", @Upper(missing))
+t = Text(@Uppenull ? "null" : "other")

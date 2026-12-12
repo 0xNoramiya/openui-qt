@@ -1,0 +1,2 @@
+// Wrong:1 Query inside Table
+ðTable([Col("Title", Query(([Col("Title", data.rows.titlrows

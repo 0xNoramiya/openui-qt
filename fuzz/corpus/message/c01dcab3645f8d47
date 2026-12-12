@@ -1,0 +1,5 @@
+]]>openui:content?name=x
+root = Stack([t])
+t = Text(@Nope(1) == null ? "was null" : "not null")
+
+]]>openui:end

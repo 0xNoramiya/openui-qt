@@ -1,0 +1,17 @@
+{
+  "name": "openui-qt-conformance",
+  "private": true,
+  "type": "module",
+  "description": "Conformance harness: @openuidev/lang-core is the oracle, openui-parse is the subject.",
+  "scripts": {
+    "conformance": "node run.mjs"
+  },
+  "dependencies": {
+    "@openuidev/lang-core": "1.3.0",
+    "@openuidev/react-lang": "1.3.0",
+    "@openuidev/react-ui": "0.20.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^4.0.0"
+  }
+}

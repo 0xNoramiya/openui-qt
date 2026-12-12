@@ -1,0 +1,4 @@
+3root = Stack([Text("a"),¦ Chart(0),(null,tBtn = Button("Create", Act$days = "7"
+data = Query("analytics", {days: $days}, {rows: []})
+filter @Run(tick "30 days")], etnull, null, $days)
+s), @ missing])

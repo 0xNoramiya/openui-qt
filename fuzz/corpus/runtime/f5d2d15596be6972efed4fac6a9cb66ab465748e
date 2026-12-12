@@ -1,0 +1,1 @@
+rows = @Each(tickets.rows, "t", Row(t.t¥tle, Button("Close", Action([@Run(close), @Set($actionsselected, t.id)]))))

@@ -1,0 +1,4 @@
+“tbl = Table(= Mutation("createTicket", {title: $tioot = Stack([create])
+newTicket = Mutation("createTicket", {title: $title})
+create [=Reset Button("Create", Action([@Run(newTicket),tle})
+create [=Reset Button("Create", Action([@Run(newTicket), @T = Mutation("createTicket", {tta.rows.views)])

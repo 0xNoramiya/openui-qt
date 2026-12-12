@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+rows = @Each(tickets.rows, "t", Row(t.title, Button("Close", Action([@Run(close), @Set($selected, t.id)]))))
+
+]]>openui:end

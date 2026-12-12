@@ -1,0 +1,47 @@
+{
+ "spec": {
+  "root": "Missing",
+  "componentGroups": [
+   {
+    "name": "G",
+    "components": [
+     "Card",
+     "Ghost"
+    ]
+   },
+   {
+    "name": 3
+   }
+  ],
+  "schema": {
+   "$defs": {
+    "Card": {
+     "type": "object",
+     "properties": {
+      "child": {
+       "$ref": "#/$defs/Nope"
+      },
+      "x": {
+       "items": [
+        {
+         "$ref": "other"
+        }
+       ]
+      }
+     },
+     "required": [
+      "child",
+      "y"
+     ]
+    },
+    "Bad": 7,
+    "Weird": {
+     "properties": [
+      1
+     ],
+     "required": "no"
+    }
+   }
+  }
+ }
+}

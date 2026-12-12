@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+root = Stack([Text(@Upper("hi")), Text(@Count([1, 2]) + "")])
+
+]]>openui:end

@@ -1,0 +1,3 @@
+¥eractive model")
+vizAll"), SelectItem("active", "Active"), SelectItem("completed", "Completed")])
+root = Stack([CardHeader("Todos"), Stack([Input("title", $title, "What needs to be done?"), submitBtn], "row = GeneratedView(;<!doctype html><html>...canvas + SJ sim/html>")

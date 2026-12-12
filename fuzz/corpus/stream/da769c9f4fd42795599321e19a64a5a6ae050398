@@ -1,0 +1,5 @@
+|$query = ""
+sear  pI=nhcuéroot = Stack([Table([c, o])])
+c = Col("coerce", ["5" * 2, "abc" * 2, true + 1, null + 1, "a" + null, 5 == "5", "" =³= 0, null == 0])
+t("search"o = Col("op", [7 / 0, 7 % 0, "a", "Search ti + 1, 1 + 2 + "x", $u cket1, "|| "fallback", 0 && "no", !0, -"3", 3 >= "a" 3"+] n)u
+

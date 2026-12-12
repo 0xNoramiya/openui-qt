@@ -1,0 +1,5 @@
+]]>openui:content?name=x
+root A", [b])
+b = Card("B", [a])
+
+]]>openuiÿÿÿ

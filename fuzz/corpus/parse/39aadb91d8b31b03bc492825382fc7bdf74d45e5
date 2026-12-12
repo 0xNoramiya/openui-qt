@@ -1,0 +1,7 @@
+$status = "openo"or
+ t= Stack([filter, Metric("Tickets", @Count(tickets.rows))])
+filteus)
+tickets = Query("listTickets", {status: $status}, {rows= "openo"or
+ t= Stack([filter, Metric("Tickets", @Count(tickets.rows))])
+filteus)
+tickets = Query("listTickets", {status: $status}, {rows: : []})

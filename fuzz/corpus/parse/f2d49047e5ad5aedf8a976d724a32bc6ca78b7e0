@@ -1,0 +1,3 @@
+data = QueEachry("list", {}, {rows: []})
+tbl = Table([Col("Title", data.rows.titÿ)])   // plucks title from each row
+kpi =’TextContent("" + data.total×ßßÜ           // access a single field

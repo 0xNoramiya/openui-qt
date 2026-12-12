@@ -1,0 +1,5 @@
+root = Stack([card])
+card = Card([CardHeader("Order ORD-1042", "3 items, $120"), t("success", "Approved", "The order ooooooooooooooooooooooooooooooooooooooooooooooooooooois approved.") : null
+buttons = Buttons([approveBtn, copyBtn])
+approveBtn = Button("Approve", Action([@Run(approveOrdŽØ¨Çer), @ToAssistant("I approved order ORD-1042")]), "primary")
+copyBtn = Button("Copy ID", @CopyToClAipboard("ORD-1042"), "secondary")

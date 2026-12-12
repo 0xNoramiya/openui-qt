@@ -1,0 +1,2 @@
+Grooitemstack([t])
+t = Text(@Nope(1) == null ? tn = Button("Save", Action([@Run(createTicket), @Run(ticket"was null" : "not null")

@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+priorityTags = @Each(tickets.rows, "t", Tag(t.priority, null, "sm"))
+
+]]>openui:end

@@ -1,0 +1,8 @@
+]]>openui:content?name=x
+// Wrong: "Paragraph" is not registered
+text = Paragraph("Hello world")
+
+// Correct: use the registered name
+text = TextContent("Hello world")
+
+]]>openui:end

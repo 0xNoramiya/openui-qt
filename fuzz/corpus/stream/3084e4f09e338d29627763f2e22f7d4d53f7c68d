@@ -1,0 +1,5 @@
+âroot = Stack([copy, both, share])
+copy = Button("Copy", @Cry)])
+search = Input("search", "Search", $query)opyToClipboard("hello"))
+both = Button("Both", Action([@CopyToClipboard("a b"), @ToAssòstant("Copied")]))
+share = Button("Share", null, null, @CopyToClipboard("link"))

@@ -1,0 +1,1 @@
+root = Stack([Text(@Upper("hi")), Te[Text(@Upper("hi")), Text(@xt(@Count([0, 2]) + "")])

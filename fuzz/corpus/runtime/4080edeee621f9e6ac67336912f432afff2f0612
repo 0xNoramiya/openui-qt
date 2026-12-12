@@ -1,0 +1,6 @@
+$weeks = "8"
+root = Stack([filter, chart])
+filter = Select("weeks", [SelectItem("4", "Last initSt4 weeks"), SelectItrows, "week_start"))
+chart = BarChart(weekly.rows.week_start, [Series("Signups", weekly.weeks}, {rows: []})
+latest = @Last(@Sort(weekly.rows, "week_start"))
+chart = BarChart(weekly.rows.week_start, [Series("Signups", weekly.rows.signups)])

@@ -1,0 +1,5 @@
+]]>openui:content?name=x
+root = Stack([t])
+t = Tag("x", "purple")
+
+]]>openui:end

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=OpenUI Chat
+Comment=Native Qt Quick rendering of OpenUI Lang
+Exec=openui-chat
+Icon=openui
+Categories=Development;
+Terminal=false

@@ -1,0 +1,6 @@
+$days = "7"
+filter = FormControl("Date Range", SeiewTab = TabItem("overview", "Overview", [
+  LineChart(usage.data.day, [Suries("Events", usaRequests", endpoints.endpoints.requests, "number"), Col("Latency", endpoints.eAndpoints.avgLatency, "number")])
+])
+tabs = Tabs([overviewTab, endpoiŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒbs([overviewTab, endpoiŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒntsTab])
+root = Stack([

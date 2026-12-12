@@ -1,0 +1,4 @@
+$notùe = "old"
+root = Stack([send])
+send = Button("Send", Actionroot = Button("Copy order ID", @Co([@Set($note, "new"), @ToAss(at"istnSend")]))p
+yToClipboard("ORD-1042"))

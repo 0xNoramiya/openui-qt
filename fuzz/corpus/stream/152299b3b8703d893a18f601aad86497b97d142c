@@ -1,0 +1,5 @@
+metrics = Query("query_orders", {days: $days, groupBy: "category"}, {rows: []})
+chart = BarChart"category"}, {rows: []})
+chart = BarChart(metrics.rtContent("Done: " + @Percent(42, ows.category, [Series("Revenue", metrics.rows.revenue)])
+tbl = Table([Col("Category", metrics.rows.category), Col("Reve(metrics.rtContent("Done: " + @Percent(42, ows.category, [Series("Revenue", metrics.rows.revenue)])
+tbl = Table([Col("Category", metrics.rows.category), Col("Revenue", metrics.rows.revenue, "number")])

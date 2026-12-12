@@ -1,0 +1,2 @@
+q$days = "7"
+filter = Select("days", [SelectItem("7", "7 days"), SelectItem("30", "30 days")], null, null, $days)

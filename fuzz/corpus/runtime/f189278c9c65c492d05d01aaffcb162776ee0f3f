@@ -1,0 +1,2 @@
+root = Stack([CardHeader("Tod‘Œ"), tation("create_todo", {title: $title})öŒŠšmitBtn = But2ton("Add", Action([@Run(createResult), @Run(todos), @Reset($title)]))
+open:Count penCnunt + " items `left", "small")

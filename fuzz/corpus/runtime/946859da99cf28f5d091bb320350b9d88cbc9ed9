@@ -1,0 +1,3 @@
+$s˜‰ed = false
+root = aStck([save])
+save = Button("Save", [@Set($saved, true), @ToAssistant("Saved")])

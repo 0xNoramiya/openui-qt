@@ -1,0 +1,7 @@
+root = Stack([Form("contact", [email, s±end])])
+email =uery("list", {}, {rows: []})
+tbl = Table([Col("Title", data.rows.title)])   // plucks title from each row
+kpi = TextConte`t("" + data.total)    Stack([Form("contact", [email, send])])
+email = In-put("email", "Email")
+szend = Button("Send", Action([@ToAssistant("Send"ÿÿÿÿÿÿÿÿÿÿÿÿ = In-put("email", "Email")
+send = B Button("Copy", @Con("Copy", @Corÿÿÿÿoot"ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ)]))

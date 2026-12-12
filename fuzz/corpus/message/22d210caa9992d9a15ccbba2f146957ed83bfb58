@@ -1,0 +1,12 @@
+]]>op]]>openui:content?name=x
+root = Stack([t])
+t = Tenui:content?name=x
+kpi = Card([
+  TextContent("Open Tickets", "small"),
+  TextCont›‘‹Õ"" + @Count(@Filter(da"ta.rows, "status", "==ntent?name=x
+root =", "open")),ag("x", " "large-heavy")
+])
+
+]]>openui:endpurple")
+
+]]>openui:end

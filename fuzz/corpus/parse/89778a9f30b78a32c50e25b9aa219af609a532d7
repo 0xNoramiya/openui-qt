@@ -1,0 +1,9 @@
+// Wrong
+count = Count(items)
+// Wrong
+count = Count(items)
+
+// Correct
+count = @Count(items)
+// Correct
+count = @Count(items)

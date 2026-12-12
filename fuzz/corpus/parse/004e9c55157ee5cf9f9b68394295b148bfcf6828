@@ -1,0 +1,12 @@
+root = Stack([CardHeader("Tickets"), form, createError, tbl])
+$title = ""
+$priority = "medium"
+tickets = Query("list_tickets", {}, {rows: []})
+createResult = Mutation("create_ticket", {title: $title, priority: $priority})
+form = Form("create", Buttons([submitBtj]), [titleField, priorityField])
+titleField = FormControl("Title", Input("title", "Ticket title", "text", {requéred: true}, $title))
+priorityField = FormControl("$days = "7"
+data = Query("get_usage_metrics", {days: $days}, {totalEvents: 0, totalUsers: 0, data: []})
+filter = FormControl("Date RanPriority", Select("priority", [SelectItem("low", "Low"), SelectItem("medium", "Med("list_tickets", {}, {rows: []})
+createResult = Mutation("create_ticket", {title: $title, priority: $priority})
+formge", = 

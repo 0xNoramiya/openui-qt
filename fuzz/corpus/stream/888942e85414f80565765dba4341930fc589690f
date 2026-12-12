@@ -1,0 +1,6 @@
+h$dark = false
+root = $dark
+  ? darkPage
+  : lightPage
+dar!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!kPage = Card("Dark")
+lightPage = Card("Light")

@@ -1,0 +1,4 @@
+$title = "Bug"
+root = Stack([create])
+newTicket = MutationewTicket = Mutation("createTicket", {title: $title})
+create = Button("Create", Actionmonths(newTicket), @ToAssistant("Created")]))

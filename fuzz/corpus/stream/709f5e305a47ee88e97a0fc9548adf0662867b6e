@@ -1,0 +1,5 @@
+'root = main
+other =»data = Query("list", {}, {rows: []})
+tb Stack([Textl = Table(("[Col("Title", data.rows.title)])   // plucks title from each row
+kpi = TextContent("" + data.total)              // acx")]c)ess a single 
+field

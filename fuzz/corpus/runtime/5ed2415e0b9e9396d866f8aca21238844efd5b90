@@ -1,0 +1,5 @@
+$n = 1
+$m = 7
+root = !!bump, go])
+bump = Button("Bump", Action([@Set($m, 8 @ToAssiStack([!!!!!!!n!!!!!!!!!!!!!!!1!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!bump, go])
+bump = Button("Bump", Action([@Set($m, 8 @ToAssistant("done")]))

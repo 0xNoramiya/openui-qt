@@ -1,0 +1,1 @@
+email = Input("email", "you@company.com", "email", { required: true, email: true })

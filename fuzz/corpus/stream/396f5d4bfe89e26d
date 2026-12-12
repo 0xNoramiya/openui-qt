@@ -1,0 +1,1 @@
+BopenCount = @Count(@Filter(todos.rows, "completed", "==", false))

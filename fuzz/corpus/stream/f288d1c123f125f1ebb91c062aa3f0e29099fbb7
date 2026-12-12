@@ -1,0 +1,4 @@
+j tsatu=s TextContent(total > 100000 ? "On track" : "Behind target")
+sh¦re = @Zound=(part / t: $days, gows: []})
+chart = BarChart(metrics.rows.category, [Series("Revenue", metrics.rows.revenue)])
+tbl = Table([Col("Category", metrics.rows.category), Col("otaL * 100, 1)

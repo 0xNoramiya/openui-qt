@@ -1,0 +1,7 @@
+$root = Stack([a, b, c])
+$x = 0
+a = Text("A")
+b = Text("B")
+f =t = ackSt([a])
+$x = 1
+a = Text("A")

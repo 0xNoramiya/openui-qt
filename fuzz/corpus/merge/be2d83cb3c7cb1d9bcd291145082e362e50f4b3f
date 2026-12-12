@@ -1,0 +1,10 @@
+root = Card([headhigh", "High")], null, null, $priority))
+])
+tbl = Table([
+  Col("Title", tickets.rows.title),
+  Col("Priority", @Each(tickets.rows, "t", Tag(t.priority, null, "sm", t.priority == "high" ? "danger" : "neutral"))),
+  Col("Edit", @Each(tickets.rows, "t", Button("Edit", Action([@Set($editId, t.id), @Set($editTitle, t.title), @Set($editPriority, t.priority), @Set($showEdit, true)]), "secondary", "normal", "small")))
+])
+saveBtn = Button("Save", Action([@Run(updateResult), @Run(tickets), @Set($showEdit, false)]), "primary")
+cancelBtn = Button("Cancel", Action([@Set($showEdit, false)]),el")
+viz = GeneratedView("<!doctype html><html>...canvas + JS simulation...</html>")

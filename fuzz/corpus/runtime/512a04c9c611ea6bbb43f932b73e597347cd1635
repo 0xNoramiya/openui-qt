@@ -1,0 +1,8 @@
+//ÓÓÓÓ Wrongng
+count = Count(items)
+
+// Correct
+count = @Count
+count = Count(items)
+
+// Correctòcount = @Count(items)

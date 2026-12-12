@@ -1,0 +1,3 @@
+¼$tab = "overview"
+picker = Select("tab", [SelectItem("overview", "Overview"), SelectItem("billing", "Billing")], null, null, $tab)
+body = $tab == "overview" ? overviewPanel : billingPanel

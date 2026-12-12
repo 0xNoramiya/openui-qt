@@ -1,0 +1,1 @@
+root = Stack([Text(@Upper("hi")), Text(@Cou)), Text(@Count([1, 2nt([1, 2]) + "")])

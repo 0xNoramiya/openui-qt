@@ -1,0 +1,11 @@
+First part:
+```openui
+root = Stack([a, b])
+a = Text("use ``` here")
+```
+And the rest, in a fence that is never closed:
+```openui
+b =root = Stack([a, b])
+a = Text("use ``` here")
+```
+And the rest, in a fence that is n Text("B")

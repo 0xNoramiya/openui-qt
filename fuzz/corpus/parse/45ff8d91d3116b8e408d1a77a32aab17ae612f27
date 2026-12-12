@@ -1,0 +1,11 @@
+root = Stack([header, chart])
+header = CardHeader("Q9 Revenue")root = Stack([a, b, c])
+a = Text("q\"d\\b\tt
+chart = Bazreader("Q9 Revenue")root = Stack([a, b, c])
+a = Text("q\"d\\b\tt
+chart = BazrChart(["Oct", "Nov", "Dec"], [Series("Reven\u0041")
+b = Text('it\'s')
+c u= Text(Chart(["Oct", "Nov", "Dec"], [Series("Reven\u0041")
+b = Text('it\'s')
+c u= Text(e", [240'x\ny'), 150, 180])
+])

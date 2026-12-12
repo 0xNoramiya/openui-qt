@@ -1,0 +1,2 @@
+]]>openui:content?name=x
+$til("Edit", @Each(tickename=x$// t("days", [Sele8", "7, days")true, SelectItem("14em(214", "14 days"), SelectItem("30"]]>openu/ $/t(, "

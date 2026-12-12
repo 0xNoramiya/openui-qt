@@ -1,0 +1,6 @@
+$sel = "a"
+root = Stack([save, pick, d££££££££££ocs, Text($sel)])
+save = Button("Save", @ToAssBistant("Save order"))
+pick = Button("Pick B", @Set($sel, ck = Button("Pick B", @Set($sel, "b"))
+docs = Button("Docs"( @OpenUrl("https://op"b"))
+docs = Button("Docs"( @OpenUrl("https://openui.com"))

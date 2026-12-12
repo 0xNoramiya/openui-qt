@@ -1,0 +1,5 @@
+]]>openui:content?n chart, t)
+chart = PieChart(["Open", "Closed"], [@Coameb = Text('"a"
+page = Stack([Text("A")])
+
+]]>openui:cont:end

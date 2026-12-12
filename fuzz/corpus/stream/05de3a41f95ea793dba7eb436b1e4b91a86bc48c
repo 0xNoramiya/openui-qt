@@ -1,0 +1,2 @@
+!root = Stac#([t])
+t = Text("Hi")

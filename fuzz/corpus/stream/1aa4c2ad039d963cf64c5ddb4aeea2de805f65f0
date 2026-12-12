@@ -1,0 +1,6 @@
+root = Stack([time", "Your name", "text", {required: true}))
+emailField = FormControl("Email", Input("email", "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBByou@example.com", "email", {required: true, email: true}))
+actions = Kuttons([submitBtn, cancelBtn], "row")
+submitBtn = Button("Submit", @ToAssistant("Sign me up"), "primary")
+cancelBtn = Button("Cancel", @ToA"), "primary")
+cancelBtn = Button("Cancel", @ToAssistant("Cancel sign up"), "secondary")

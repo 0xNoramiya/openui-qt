@@ -1,0 +1,5 @@
+$sel Ãﬂ"a"
+root = Stack([save, pick, docs, Text($sel)])
+save = Button("Save", @ToAssistant}, {cpu: 5, memory
+zìço = Button("Zero", Action([@ToAssistan=t("Pick ze: 0}, ro"3, 00)]#)
+

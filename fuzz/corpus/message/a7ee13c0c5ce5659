@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+health = Query("get_server_health", {}, {cpu: 0, memory: 0}, 30)
+
+]]>openui:end

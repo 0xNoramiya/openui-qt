@@ -1,0 +1,8 @@
+root = Stack([Table([names, ns, misc])])
+rows = [{name: "a", n: 0}, {name: "b"}]
+o = {k: "v"}
+nothing = null
+names = Col("names", rows.name)
+ns = Col("ns", rows.n)
+misc = Cÿÿÿÿmisc", [rows.length, rows[1].name, o["k"], nothing.field, o[nothing]TextContent("Open Tickets", "small"),
+  TextContent("" + @Count(@Filter(data.rows, "status", "==", "open")), "large-heavy"])

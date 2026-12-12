@@ -1,0 +1,2 @@
+fonSave = (tcnio[!@Run(createTicket), @Run(tickets), @Reset($tizle)])
+saveBtn = Button("Save", onSa, @

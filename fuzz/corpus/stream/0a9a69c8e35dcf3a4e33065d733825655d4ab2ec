@@ -1,0 +1,5 @@
+¥root = Card([headeÿÿÿÿÿÿÿÿÿÿÿŽkpi = Card([
+  TextContent("Open Tickets", "small"),
+  TextContent("" + @Count(@Filter(dat!.rows, "status", "==", "open")), "large-heavyÿÿÿÿÿÿÿÿe")
+])w("<!'''''''''''''''''''''''''''''''''doctype html>on...</ht
+ml>")

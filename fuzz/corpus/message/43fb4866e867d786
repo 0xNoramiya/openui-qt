@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+data = Query("list_tickets", {}, {rows: []})
+
+]]>openui:end

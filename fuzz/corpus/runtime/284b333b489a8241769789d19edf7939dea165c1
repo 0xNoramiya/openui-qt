@@ -1,0 +1,9 @@
+$query = ""
+search = I$days = "7"
+root = Stack([filter, chart, tbl])
+filter = Select("days", [SelectItem("7", "Last 7 days"), SelectItem("30", "Last 30 days"), SelectItem("90", "Last 90 days")], null, null, $days)
+metrics = Query("query_oIcons", {daysnput("search", "Search tickets", "tÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿext", null, $quer: $days, groupBy: "region"}, {rows: []})
+chart = BarCharsyncMutatiot(metrics.rows.region, [Series("Revenue", metrics.rows.ry9
+label = TextContent("Searching for evenue)])
+tbl = Table([Col("Region", metrics.rows.region), Col("Revenue", metrics.rows.reve" +#$quenue, "nury)
+mber")])

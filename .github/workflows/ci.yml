@@ -1,0 +1,125 @@
+# SPDX-License-Identifier: MIT
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  QT_VERSION: "6.8.3"
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux GCC, os: ubuntu-24.04, cc: gcc, cxx: g++, type: Release, extra: "" }
+          - { name: Linux Clang, os: ubuntu-24.04, cc: clang, cxx: clang++, type: Release, extra: "" }
+          - { name: Linux ASan+UBSan (Qt included), os: ubuntu-24.04, cc: clang, cxx: clang++, type: RelWithDebInfo, extra: "-DOPENUI_SANITIZE=ON -DOPENUI_BUILD_EXAMPLES=OFF" }
+          - { name: macOS, os: macos-14, cc: clang, cxx: clang++, type: Release, extra: "" }
+          - { name: Windows MSVC, os: windows-2022, cc: cl, cxx: cl, type: Release, extra: "" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libgl-dev libegl-dev libxkbcommon-dev ninja-build
+      - name: macOS packages
+        if: runner.os == 'macOS'
+        run: brew install ninja
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          cache: true
+      - name: Configure
+        shell: bash
+        run: >
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=${{ matrix.type }}
+          -DCMAKE_C_COMPILER=${{ matrix.cc }} -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
+          -DOPENUI_BUILD_BENCH=ON ${{ matrix.extra }}
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Test
+        shell: bash
+        env:
+          QT_QPA_PLATFORM: offscreen
+          ASAN_OPTIONS: detect_leaks=0  # Qt's own one-time allocations at exit are not ours
+        run: ctest --test-dir build --output-on-failure
+      - name: Benchmark
+        shell: bash
+        run: build/bench/openui-bench --repeat 1
+      - name: Install
+        run: cmake --install build --prefix ${{ runner.temp }}/openui-install
+
+  conformance:
+    name: Conformance vs @openuidev/lang-core
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: conformance/package-lock.json
+      - name: Build the core and CLIs
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DOPENUI_BUILD_QT=OFF
+          cmake --build build --parallel
+      - name: Run the harness
+        working-directory: conformance
+        run: |
+          npm ci
+          node --experimental-require-module run.mjs --out ../CONFORMANCE.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CONFORMANCE.md
+          path: CONFORMANCE.md
+
+  fuzz:
+    name: Fuzz (ASan + UBSan)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build fuzzers
+        run: |
+          CC=clang CXX=clang++ cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DOPENUI_BUILD_QT=OFF -DOPENUI_BUILD_TESTS=OFF -DOPENUI_BUILD_CLI=OFF -DOPENUI_FUZZ=ON -DOPENUI_SANITIZE=ON
+          cmake --build build --parallel
+      - name: Fuzz each target for a minute
+        run: |
+          mkdir -p findings
+          for t in parse stream message merge json runtime; do
+            mkdir -p new/$t
+            build/fuzz/fuzz_$t new/$t fuzz/corpus/$t -max_total_time=60 -timeout=10 \
+              -rss_limit_mb=2048 -malloc_limit_mb=2048 -artifact_prefix=findings/$t-
+          done
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: fuzz-findings
+          path: findings
+
+  format:
+    name: clang-format
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git ls-files '*.cpp' '*.hpp' '*.h' | grep -v '^fuzz/corpus/' \
+            | xargs clang-format --dry-run --Werror
+
+  clang-tidy:
+    name: clang-tidy (core)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DOPENUI_BUILD_QT=OFF -DCMAKE_CXX_COMPILER=clang++
+          cmake --build build --parallel --target openui_core
+          run-clang-tidy -p build -quiet 'core/src/.*\.cpp$'

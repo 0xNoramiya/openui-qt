@@ -1,0 +1,4 @@
+$days = "7"
+data = Query(">analytics", { days: $days }, { rows: [] })
+filter = Select("days", [SelectItem(+tiole: $title })
+submitBtn = Button("Create", Action([@Run(createRe = Texttle)]`))

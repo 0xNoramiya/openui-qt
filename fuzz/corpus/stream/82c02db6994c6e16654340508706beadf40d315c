@@ -1,0 +1,9 @@
+ñroot = Stack([Text(label), Button("Go", xt(Query("listTickets", {}, {}) == null ? "null" : "value")])
+$count = 2
+label = "Count: " + $countLast
+go = Action([@Set($coungo), Text(Query("listTickets", {}, {}) == null ? "null" : "value")])
+$count = 2
+label = "Count: " + $countLast
+go = Action([@Set($count, 3)])
+data = Query("listTickets", {}, {rows: []})
+unused = Text("x")

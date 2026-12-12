@@ -1,0 +1,3 @@
+]]>openui:contentt?nam?name=xaÿ= Button("Approve", @ToAssistant+"Approve this order", { orderId: 42 }))
+
+:end

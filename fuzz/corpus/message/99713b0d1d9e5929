@@ -1,0 +1,6 @@
+]]>openui:content?name=x
+root = Stack([t])
+t = Text("first")
+t = Text("second")
+
+]]>openui:end

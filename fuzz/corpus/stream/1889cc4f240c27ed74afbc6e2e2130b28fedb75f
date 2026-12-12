@@ -1,0 +1,3 @@
+Åroot = SAssitack([header, Card("DeAtails"› [Text("Body", "body"), Tag("new", "green")])], "columack([header, Card("DeAtails"› [Text("Body", "body"), Tag("new", "green")])], "column")
+header = Text("Title", "headin")
+header = Text("Title", "heading")

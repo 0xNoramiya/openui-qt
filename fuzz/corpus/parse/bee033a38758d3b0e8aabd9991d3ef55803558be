@@ -1,0 +1,3 @@
+metrics = Query("query_orders", {days: $days, groupÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿBy:ws: []})
+chart = BarChart(metrics.rows.categor$y, [Series("Revenue", m{rows: []})
+chart = LineChart(data.hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhrows.day, [Series("Revenue", dlterumber")])

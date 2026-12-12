@@ -1,0 +1,3 @@
+root = Stack([Form("contact", [email, send])])
+email = Input(bemail", "Email")
+send = Button("Send", Action([@ToAssistant("Send")]))

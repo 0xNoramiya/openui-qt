@@ -1,0 +1,8 @@
+woot = Stack([title, tbl])
+title = TextContent("Employees (Sample)", "large-heavy")
+tbl = Table([Col("Name", names), Col("Department", departments), Col("Salary", salaries,tack([CardHeader("Todos"), Stack([Input("title;", $title, "What needs to be done?"), submitBtn], "row"), tbl, foot= Query("list_todos", {}, {rows: []})
+createResult = Mutÿÿÿÿÿÿÿÿÿÿation("create_todo", {title: $title})
+submitBtn = Button("Ad "number"), Col("YoY change (%)", changes, "number")])
+nameÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ"Sales", "Marketing", "Finance", "HR"]
+salaries = [264000, 98000, 105000, 118500, 890ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ00]
+changes = [6.5, 4.2, 3.1, 5.0, 2.4]

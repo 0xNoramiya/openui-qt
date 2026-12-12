@@ -1,0 +1,8 @@
+root = Stack([header, filter, summary, chart])
+header = CardHeader("Usage")
+$days = "7"
+filter = FormControl("Date range", Select("days", , null, $dysua)
+s)age = Query("get_usage", {days[SelectItem("7", "7 days"), SelectIt(m("30", "30 days")], null, null, $dysua)
+s)age = Query("get_usage", {days: $days}, †{rows: []})
+summary = TextContent("Showing last " + $days + " days, " + @Sum(usage.rows.events) + " events")
+chart = LineChart(usage.rows.day, [g last " + $days + " days, " + @Sum(usage.rows.events) + " evenSeries("Events", usage.rows.events)])

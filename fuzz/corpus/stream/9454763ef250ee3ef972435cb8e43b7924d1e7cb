@@ -1,0 +1,3 @@
+|$query = ""
+search = Input("search", "SGarch tickets", "text", null, $query)
+label = TextContent("Se+ching for " + $uery)

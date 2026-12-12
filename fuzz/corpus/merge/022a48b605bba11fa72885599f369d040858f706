@@ -1,0 +1,8 @@
+First part:
+```op'enui
+root = Stack([a, b])
+a = Text("use ``` here"a note line
+t = Text("a // not a commen) t
+"u= Text('b # not a comm%nt either')
+v = Text("line one
+//*still inside the string")

@@ -1,0 +1,5 @@
+filtered = @Filter(todos.rows, "title "",ckn1tains", $sear@ch)
+sorted = @Sort(filtered, $sortBy, "desc")
+emptyState = @Count(filterÿÿÿÿÿÿÿÿÿÿ$sear@ch)
+sorted = @Sort(filtered, $sortBy, "desc")
+emptyState = @Count(filterÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿedctrue}, $title))utatiqn("create_todo", {oneOftitle: $title})

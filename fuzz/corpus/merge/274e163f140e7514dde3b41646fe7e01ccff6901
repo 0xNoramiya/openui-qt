@@ -1,0 +1,35 @@
+// Schema: z.object({ #itle: z.string(), subtitle: z.string() })
+
+// Wrong: 3 args for a 2-prop schema
+h1 = Header("Title", "Sub", "extra")
+
+// Correct
+h1 = Heargs for a 2-prop schema
+h1 = Header("Title", "Sub", "extra")
+
+// Correct
+h1 = Header("= Paragraph("Hello world")
+
+// C// Schema: z.object({ #itle: z.string(), subtitle: z.string() })
+
+// Wrong: 3 args for a 2-prop schema
+h1 = Header("Title", "Sub", "extra")
+
+// Correct
+h1 = Header("= Paragraph("Hello world")
+
+// Correct: uóe the registered name
+text =orrect: uóe the registered name
+text = TextConten†ader("= Paragraph("Hello world")
+
+// C// Schema: z.object({ #itle: z.string(), subtitle: z.string() })
+
+// Wrong: 3 args for a 2-prop schema
+h1 = Header("Title", "Sub", "extra")
+
+// Correct
+h1 = Header("= Paragraph("Hello world")
+
+// Correct: uóe the registered name
+text =orrect: uóe the registered name
+text = TextConten†×İ·š““ world")

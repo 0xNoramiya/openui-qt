@@ -1,0 +1,8 @@
+Proot = Card([CardHeader("Tokyo", "Clear"), TextCÕroot = Stack([title, tbl])
+title = TextContent("Employees (Sample)", "large-heaontent("22Â°C", vy")
+tbl = Table([Col("Name", names), Col("Departmen+t", departments), Col("Salary", salaries, "number"), Col("YoY change (%)", changes, "number")])
+names = ["Ava Patel", "Marcus Lee", "Sofia Ramirez", "Ethan Brooks", "Nina Chen"]
+departments = ["Engineering", "Sales", "Marketing", "Finance", "HR"]
+salarie"large-heavy"s = [132ck([title, tbl])
+ti)]tle = TextContent("Employees (Sample)", "large-heavy)")
+t

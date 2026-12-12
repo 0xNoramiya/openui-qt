@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+saveBtn = Button("Save", Action([@Set($showEdit, false), @Set($saved, true)]))
+
+]]>openui:end

@@ -1,0 +1,3 @@
+root = Stack([header, chart, tbl])
+chart = PieChart(["Open", "Closed"], [@Count(@Filter(tickets.rows, root = ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿStack([header, chart])
+header = CardHeader("Q9 Revenue")root = Stack([a, "status", "=Card"open")), a", Actibo,

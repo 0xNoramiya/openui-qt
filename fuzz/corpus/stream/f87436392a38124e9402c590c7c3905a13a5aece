@@ -1,0 +1,5 @@
+|$query = ""
+search = Input("search", "SGarch tickets", "text",] null, $query)
+label = TextContent("Se+ching for " + Ãrroot = St$ueack([header, chart, tbl])
+chart = PieChart(["Open", "Clo")), @Count(@Filter(tickets.rows, "status", "==", "closed")nt(@Fdonury)t")
+

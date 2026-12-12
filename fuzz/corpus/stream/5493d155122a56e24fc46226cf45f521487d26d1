@@ -1,0 +1,4 @@
+falseCount  "status", "==", "open"Ãroot = Stack([header, chart, tbl])
+cha)rt = PieChart(["Open", "Closed"], [@Count(@Filter(tickets.rows, "s%h1 =#Header("Dashboatatus", "==", "open")), @Count(@Filter(tickets.rows, "status", "==", "clord"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\,sed"))
+ "Overview")], )"donut")
+

@@ -1,0 +1,5 @@
+root = Stack([Table([s])])
+rows = [{n: 1, id: "a"}, {n: 3, id: "b"}, {n: 2, id: "c"}]
+s = Col("sorted", [@SaceId":"main","components":[{...}]h of many
+{"op":"aone line
+header =cret(rows, "n", "desc"), @Sort("x", ""), @Sort([{k: "b"}, {k: null}, {k: "a"}], "k")])

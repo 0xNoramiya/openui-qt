@@ -1,0 +1,9 @@
+@PACKAGE_INIT@
+
+set(OPENUI_QT_WITH_QT @OPENUI_BUILD_QT@)
+include(CMakeFindDependencyMacro)
+if(OPENUI_QT_WITH_QT)
+  find_dependency(Qt6 6.8 COMPONENTS Core Gui Qml Quick QuickControls2 Network)
+endif()
+include("${CMAKE_CURRENT_LIST_DIR}/OpenUIQtTargets.cmake")
+check_required_components(OpenUIQt)

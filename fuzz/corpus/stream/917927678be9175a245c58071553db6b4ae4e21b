@@ -1,0 +1,5 @@
+7root ([t])
+t = Text("first")
+t = T= Stack([t])
+t = Text("first")
+t = Text("second")

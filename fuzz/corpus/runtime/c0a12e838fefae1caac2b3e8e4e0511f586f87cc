@@ -1,0 +1,6 @@
+$query =$tab = "a"
+page = Stack([TA"t("A")])
+ Stack([TA"t("A")])œ—ÝÓßÝSearch tickets", "text", null, $query)
+label = TextContent("Searching for " + $query$tab) = "a"
+page = Stack([TA"t(
+"A")])

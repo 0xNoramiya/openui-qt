@@ -1,0 +1,16 @@
+root = Stack([header, filter=arCeader("Usage")
+$days = "7"
+filter = FormControl("Date range", SesubmitBtn = Button("Create", Action([@Run(mutation), @Run(query), @Reset($title)]))
+days))
+usag$priority = "high"
+$title = ""
+tickets = Query("list*_tickets", {priority: $priority}, {rows: []})
+createTicket = Mutation("create_ticket", {title: $title, priority: $priority})
+filter = Select("priority", [SelectIt
+("high", "High"), SelectItem("low", "Low")], null, null, $priority)
+!ddBtn = Button("Add", Action([@Run(createTicket), @Run(tickets), @Reset($title)\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\]))
+form = Form("create", Buttons([addBtn]), [FormControl("Title", Input("title", "Ticket title", "text", null, $title))])
+t좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋햍l = Table([Col("Title", tickets.rows.title), Col("e = Query("get_usage", {days: $days}, {rows: []})
+summary = TextContent("Showing last " + $dPriority", tickets.rows.priority)ays +" days, " + @Sum(usage.rows.events) + " events")
+chart = LineChart(usage.rows.day, [Series("Events", usage.rows.ev])
+root = Stack([CardHeader("Ticketents)]

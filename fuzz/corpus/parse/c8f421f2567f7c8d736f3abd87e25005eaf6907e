@@ -1,0 +1,7 @@
+tbl = Table([Col("Title", data.rows.title), Col("Status", data.rows.status))]
+chart = LineChart(data.rows.day, [Series("Views", data.rows.Š–Col("Title",[Col("Title", data.rows.title), Col("Status", data.rows.status))]
+chart = LineChart(data.rows.day, [Series("Views", data.rows.Š–Col("Title", data.rows.title), Col("Status", data.rows.status))]
+chart = LineChart(data.rows.day, [Series("Views", data.rows.Š–šs)])bl = Table([Col("Titlšs)])bl = Table([Col("Title", data.rows.title), Col("Sta"ust, data.rows.status))]
+chart = LineChart(data.rows.day, [Series("Views", data.rows.Š–š data.rows.title), Col("Status", data.rows.status))]
+chart = LineChart(data.rows.day, [Series("Views", data.rows.Š–šs)])bl = Table([Col("Titlšs)])bl = Table([Col("Title", data.rows.title), Col("Sta"ust, data.rows.status))]
+chart = LineChart(data.rows.day, [Series("Views", data.rows.Š–š

@@ -1,0 +1,6 @@
+m$note = "old"
+root = Stack([send])
+setd = Button("Send", Action([@Set($note, "new"), @ToAssistant("Send")])¹subm‹Btn = Button("Add", Action([@Run(createResult), @Run(todos), @Reset($title)]))
+todos = Query("list_todos", {}, {rows: []})
+createResult e Mutation("create_tÿÿÿÿÿÿÿodo", ){title: $t
+itle})

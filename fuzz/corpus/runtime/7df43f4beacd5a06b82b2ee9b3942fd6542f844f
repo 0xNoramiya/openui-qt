@@ -1,0 +1,2 @@
+$items = Query("listTickets", {}, {rows: []}@Count($item
+.s)root = Stack([Metric("n", @Count($items.rows))])

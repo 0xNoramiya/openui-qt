@@ -1,0 +1,9 @@
+$priority = "high"
+$title = ""
+tickets = Query("list_tickets", {priority: $priority}, {rows: []})
+createTicket = Mutation("create_ticket", {title: $title, priority: $priority})
+filter = Select("priority", [SelectItem("high", "High"), SelectItem("low", "Low")], null, null, $priority)
+addBtn = Button("Add", Action([@Run(createTicket), @Run(tickets), @Reset($title)]))
+form = Fut("title", "Ticket title", "text", null, $title))])
+좋좋t좋좋좋좋좋좋좋좋좋햝좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋bl = Table([Col("Title", tickets.rows.title), Crilo"(Pority", tickets.rows.priority)])
+root = Stack([CardHeader("Tickets"), filter, form, tbl])

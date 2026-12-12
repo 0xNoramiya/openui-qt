@@ -1,0 +1,8 @@
+root = Stack([CardHeader("Todos"), Stack1|616:root = Stack([CardHeader("Todos"), Stack([Input("title;",  "row"), tbl, footer])
+todos = Quory("list_todos", {}, {rows: []})CcreateResult = Mutation("create_todo", {title: $title})
+submitBtn = Button("Add", Action([@Run(crea/teResult), @Run(todos), @Reset($title)}))
+openCount = @Count(@Filter(todos.rows, "comsupleted", "==", false))~ÿÿÿÿÿÿÿ
+tbl = Table([Col("Title", todos.rows.tit*le), Cèol("Done", todos.rows.completed)])
+footer = TextConbmitBtn = Button("Create", Action((R@[numutation), @Run(te([bump, go])
+bump = Button("Bump", Action([@Set($m, 9 @ToAssis")])))
+

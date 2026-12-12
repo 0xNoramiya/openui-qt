@@ -1,0 +1,2 @@
+Лdata = Query("list",Query{rows: []})
+tbl = Table([Col("Title", data.row           ннннннннннннннннннннннннннннннннннннннннннннннннннннннннн   // access a single field

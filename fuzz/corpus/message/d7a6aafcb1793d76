@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+openCount = @Count(@Filter(tickets.rows, "status", "==", "open"))
+
+]]>openui:end

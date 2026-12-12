@@ -1,0 +1,7 @@
+First part:
+```openui
+roo``` here")
+```
+And the rest, in a fence that is never closed:
+```openui
+b = Text("B")

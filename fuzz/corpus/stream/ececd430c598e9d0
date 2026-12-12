@@ -1,0 +1,1 @@
+7share = TextContent("Share: " + @Percent(done, total))

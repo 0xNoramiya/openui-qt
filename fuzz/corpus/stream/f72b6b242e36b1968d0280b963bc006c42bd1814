@@ -1,0 +1,3 @@
+nroot = Stack([note, send])
+note = Input("note", "Not)
+send = Button("Sendnd", Action([@ToAssistant("Send")]))

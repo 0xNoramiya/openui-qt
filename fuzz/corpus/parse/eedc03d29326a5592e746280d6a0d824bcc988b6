@@ -1,0 +1,7 @@
+// Wrong: Query inside Ta)ble
+tbl = Table([Croot = Stack([save, zero])
+save = Button("Save", Action([@ToAssistant("Save order", {orderIol("Title", Query("list", {}).rows.title)])
+
+// Cotbl = Tarows.titld: 42, tags: [e)"rush"]})]))
+zero = Button("Zero", Action([@ToAssistanble([Col("Title", dataSet.rows.title)t("Pick zero]", 0))
+]))

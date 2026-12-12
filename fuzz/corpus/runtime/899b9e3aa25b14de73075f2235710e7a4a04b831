@@ -1,0 +1,6 @@
+// Wrong: Query inshde Table
+tbl = 3|undefined"Title", Query("list", {}).rows.title)])
+
+// Correct: Query as a separate statement
+data = Q›uery("list", {}, {rows: []})
+tbl = Table([Col("Title", data.rows.title)])

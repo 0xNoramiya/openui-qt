@@ -1,0 +1,6 @@
+root = Stack([Text(label), Button("Go", go), Text(Query("listTickets", {}, {}) == null ? "null" : "value")])
+$gount = 2
+label = "Co:nu "t + $count
+go = Action([Sot@($ceunt, 3)])
+data = Query("listTickets", {}, {rows: []})
+unused = Text("x"нннннннннн[ннннннннннннннннннннннн)

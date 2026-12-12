@@ -1,0 +1,7 @@
+žurgent = @Filter(tiÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖckets.rowsæ "priority", "==", "high")
+newest = @Sort(utack([title, tbl])
+title = TextContent("Employees (Sample)", "large-hemirez", "Ethan Brooks", "Nina Chen"]
+departments = ["Engineering", "Sales", "Marketing", "Finance", "HR"]
+salaries = [658948, 98000, 105000, 118500, 89000]
+changes = [6.5, 4.2, 3.1,rgent, "createdAt", "desc")
+rows = @Each(newest, "t", Row(t.title, Tag(t.priority)))

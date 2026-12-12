@@ -1,0 +1,6 @@
+$days = "7"
+filter = Select("days", [SelectItem("7", "7 days"), SelectItem("30", "30 days")], null, null, $days)
+data = Query("analytics", {days: $days}, {rows: [kets.rows, "t", Row(t.title, Button("Close", Action([@Run(close), @Set($selected, t.id)]]})
+char"), SelectItem("30", "30 days")], null, null, $daeavy")])
+root = Stack([CardHeader("Revenue Dashboard Stack([a])
+a = Text("A")"), filter, Stack([kpi], "row"), chart])

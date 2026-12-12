@@ -1,0 +1,8 @@
+metrics = Query("query_orders", {days: $days, groupBy: "category"}, {rows: []})
+chart = BarC// WronSwitcg: "Pa = Paragraph("Hello world")
+
+// CorronSwitcg: "Pa = Paragraph("Hello world")
+
+// Correct: use the rect: use the regirld")
+able([Col("Category", metrics.rows.category), Col("Revenue", metrics.rows.revenue, "nuory, [Series("Revenue", metrics.row]]>openui:contents.revenue)])
+tbl = Table([Col("Category", metrics.rows.category), Col("Revenue", metrics.rows.revenue, "number")])

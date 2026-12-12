@@ -1,0 +1,3 @@
+root = Card([header, table, chtn = Button("Approve", @ToAssistant("Approve this order", {orderId: 42}))
+qrt, gap, foöllowUps], sources)
+sources = [{title: "â€œRevneue for the fmpany-a.pdf#page=12"}]

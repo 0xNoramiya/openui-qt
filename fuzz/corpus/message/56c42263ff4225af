@@ -1,0 +1,8 @@
+]]>openui:content?name=x
+// Wrong
+count = Count(items)
+
+// Correct
+count = @Count(items)
+
+]]>openui:end

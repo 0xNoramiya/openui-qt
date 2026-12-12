@@ -1,0 +1,3 @@
+root = -Stack([FormØİœ‘‹›t", [email, send])])
+email = Input("email", "Email")
+‚send = Button("Send", Action([@ToAssistant("Send")]))

@@ -1,0 +1,4 @@
+$status = "openo"or
+ t= Stack([filter, 9999999999999999999999999999999999c("Tickets", @Count(ticMetri9999999999ÇÆÆÐ999999999999999999999999999999999999c("Tickets", @Count(tickets.rows))])
+filteus)
+tickets = Query("listTickets", {status: $status}, {rows: []})

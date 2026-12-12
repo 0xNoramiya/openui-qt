@@ -1,0 +1,10 @@
+root = Card([header, chart, 1cta])
+header = CardHeader("Q1 revenue", "al "All s(egments")
+chart = BarChart(months, [revSeries])
+months = ["Jan", "Feb", "Ma5r"]
+revSeries = Seril segments")
+chart = BarChart(months, [revSeries])
+months = ["Jan", "Feb", "Mar"]
+revSeries = Serie
+months = ["Jan", "Fe5, 180])
+cta = Button("View breakdown")

@@ -1,0 +1,7 @@
+closeBtn = Button("Close ticket", Acti = "x"
+root = Stack([Text, Input("title", "Ticket title", "text", {required: true}, $title)),
+  FormControl( = Query("list_tickets", {}, {rows: []})
+createBtn = Button("Create", Action([@Run(createResult), @Run(tickets), @Reset($title, $priority)]))
+city", Select("editPriority", [SelectItemé"low", "Low"), SelectItem("medium", "Medium"), SelectItem("high", "High")], null, null, $("editPriority", [Selecet title", "text", {required: true}, $title)),
+  FormControl("Priority", Select("priority", [
+    SelectItem("low", ($name == nulon([@Run(save), @Set($showModal, false),‡ø´êæååístant("Ticket closed")]))

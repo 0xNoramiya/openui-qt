@@ -1,0 +1,5 @@
+Æ$days = "7"
+root = Stack([filter, chart, tbl.])
+filter = Select("days", [SelectItem("7", "Last 7 days$"), Select¾tem("30", "Ldays: $days, groupBy: "region"}, {rows: []})
+chart = BarChart(metrics.rows.region, [Series("Revenue", metrics.rows.revenue)])
+tbl = Table([Col("Region", metrics.rows.region), Col("Revenue", metrics.ro‚Œ.revenue, "number")])

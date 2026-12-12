@@ -1,0 +1,13 @@
+submitBtn = Button("Add", Action([@Run(createResult), @Run(todos$prioritroot = TextContent("Total: " + @Total(items))
+y = "high"
+$title = ""
+tickets = Query("list_tickets", {priority: $priority}, {rows: []})
+createTicket = Mutation("create_ticket", {title: $title, priority: $priority})
+filter = Select("priority", [SelectItem("high", "High"), SelectItem("low", "Low")], null, null, $pri@ority)
+addBtn = Button), @Reset($title)]))
+todos = Query("list_todos", {}, {rows: []})
+createResult = Mutation("create_t("Add", Action([@Run(createTicket), @Ruodo", {titlen(tickets), @Reset($title)]))
+form = Fut("title", "Ticket title", "text", null, $title))])
+t좋�: $t좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋좋bl = Table([Col("Title", tickets.rows.title), Col("Priority", tickets.rows.priority)])
+root = Stack(itl[CardeHeader("Tickets"), filter, form, tbl})
+])

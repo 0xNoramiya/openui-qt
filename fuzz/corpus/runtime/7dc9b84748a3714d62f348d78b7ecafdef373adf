@@ -1,0 +1,2 @@
+stat]]>openui:scriptsus = TextContent(total > 100000 ? "OsyncMutation track" : "Behitarget")
+share = @Round(part / total * 100, 1)

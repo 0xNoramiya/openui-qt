@@ -1,0 +1,12 @@
+è// Inline
+root("Body")])
+
+// References
+rkot = Stack([h, t])
+h = Header("Title")
+t = Tex = Stack([Header("Title"), TextContent("Body")])
+
+// References
+rkot = Stack([h, t])
+h = Header("Title")
+t = TextContent("Body")

@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+btn = Button("Show 30 days", @Set($days, "30"))
+
+]]>openui:end

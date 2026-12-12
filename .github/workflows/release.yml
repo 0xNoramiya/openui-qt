@@ -1,0 +1,113 @@
+# SPDX-License-Identifier: MIT
+# Prebuilt openui-replay and openui-chat, so nobody needs Qt to try them:
+# Linux AppImage, macOS .app (zip), Windows folder (zip). Runs on a version tag, or by hand.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  QT_VERSION: "6.8.3"
+
+jobs:
+  package:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux, os: ubuntu-22.04 }
+          - { name: macOS, os: macos-14 }
+          - { name: Windows, os: windows-2022 }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libgl-dev libegl-dev libxkbcommon-dev libxkbcommon-x11-0 \
+            libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-render-util0 libxcb-xkb1 libxcb-image0 libxcb-shape0 libfuse2
+      - name: macOS packages
+        if: runner.os == 'macOS'
+        run: brew install ninja
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          cache: true
+      - name: Build
+        shell: bash
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENUI_BUILD_TESTS=OFF -DOPENUI_BUILD_CLI=OFF
+          cmake --build build --parallel --target openui-replay openui-chat
+
+      - name: AppImages (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          curl -sSLO https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
+          curl -sSLO https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
+          chmod +x linuxdeploy*.AppImage
+          mkdir -p dist
+          for app in replay chat; do
+            rm -rf AppDir
+            QMAKE=$(which qmake) QML_SOURCES_PATHS="$PWD/qt/qml:$PWD/examples/$app" \
+            EXTRA_PLATFORM_PLUGINS="libqoffscreen.so;libqwayland-egl.so;libqwayland-generic.so" \
+              ./linuxdeploy-x86_64.AppImage --appimage-extract-and-run --appdir AppDir \
+                -e build/examples/$app/openui-$app -d packaging/openui-$app.desktop -i packaging/openui.png \
+                --plugin qt --output appimage
+            mv OpenUI_*-x86_64.AppImage dist/openui-$app-linux-x86_64.AppImage
+          done
+
+      - name: Apps (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p dist
+          for app in replay chat; do
+            macdeployqt build/examples/$app/openui-$app.app -qmldir=qt/qml -qmldir=examples/$app
+            ditto -c -k --keepParent build/examples/$app/openui-$app.app dist/openui-$app-macos.zip
+          done
+
+      - name: Folders (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          mkdir -p dist
+          for app in replay chat; do
+            mkdir -p pkg/openui-$app
+            cp build/examples/$app/openui-$app.exe pkg/openui-$app/
+            windeployqt --release --qmldir qt/qml --qmldir examples/$app pkg/openui-$app/openui-$app.exe
+            (cd pkg && 7z a -tzip ../dist/openui-$app-windows-x64.zip openui-$app > /dev/null)
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openui-${{ runner.os }}
+          path: dist/*
+
+  publish:
+    needs: package
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          body: |
+            Prebuilt examples: no Qt install needed.
+            - **openui-replay**: watch bundled OpenUI Lang responses stream into native Qt Quick UI.
+            - **openui-chat**: chat with a model; set `OPENUI_API_KEY` (and optionally `OPENUI_BASE_URL`, `OPENUI_MODEL`).
+
+            Linux: `chmod +x openui-replay-linux-x86_64.AppImage && ./openui-replay-linux-x86_64.AppImage`.
+            macOS: the apps are not notarized; the first time, right-click → Open.
+            Windows: unzip and run `openui-replay.exe`.

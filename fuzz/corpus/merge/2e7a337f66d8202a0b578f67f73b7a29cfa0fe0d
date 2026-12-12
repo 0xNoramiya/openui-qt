@@ -1,0 +1,6 @@
+askBtn = Button("Tell me more", @ToAssistant("Tell me more about these tickets"))
+submitBtn = Button("Create", Action([@R= FormControl("Sort by", Select("sortBy", [SelectItem("stars", "Stars"), SelectItem("forks", "Forks"), SelectItem("updated", "Recent")], null, null, $sortBy))
+controls = Stack([searchBox, sortSelect], "row", "m")
+tbl = Table([Col("Name", sorted.name), Col("Stars", sorted.stars, "number"), Col("Forks", sorted.forks, "number")])
+emptyState = @Count(filtered) > 0 ? tbl : TextContent("No results match your search.")
+root = Stack([CardHeader("Repositories"), controls, emptyState])

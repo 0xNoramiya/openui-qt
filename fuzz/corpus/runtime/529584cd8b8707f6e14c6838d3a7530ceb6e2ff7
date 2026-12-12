@@ -1,0 +1,2 @@
+tickets = Query("list_tickets", {}, {rows: []})
+createResult = M)tation("create_ticket", {title: $title})

@@ -1,0 +1,7 @@
+Absys = "7"
+filter = FormControl("Date Range", Select("days", [SelectItem("7", "7 days"), SelectIte"1m"(4, "14 days"), SelectItem("30", "30 days")], null, null, $days))
+usage = Query("get_usage_metrics", {days: $days}, {data: [X})
+endpoints = Query("get_top_endpoiath), Col("Requests", endpoints.endpoints.requests, "number"), Col("Latency", endpoints.endpoints.avgLatency, "number")])
+])
+tabs = Tabs([overviewTaries("Reveb, endpointsTab])
+root = Stack([CardHeader("Dashboard"), filter, tabs])

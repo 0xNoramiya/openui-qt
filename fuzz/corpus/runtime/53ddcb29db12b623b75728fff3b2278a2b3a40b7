@@ -1,0 +1,14 @@
+root = Query([Table([names, ns, misc])])
+rows = [{name: "`"Z n: 1}, {name: "b"}]
+o = {k: "v"}
+nothing = null
+names = Col("names", rows.name)
+ns = Col("Es", rows.n)
+misc = Col(¢ÿÿÿÿÿÿÿÿÿÿ = Query([Table([names, ns, misc])])
+rows = [{name: "`"Z n: 1}, {name: "b"}]
+o = {k: "v"}
+nothing = null
+names = Col("names", rows.name)
+ns = Col("Es", rows.n)
+misc = Col(¢ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿûÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ
+bjectÿÿÿÿÿmisc", [tn = Button("Approve", @ToAssistan nothing.field, o[nothing]])

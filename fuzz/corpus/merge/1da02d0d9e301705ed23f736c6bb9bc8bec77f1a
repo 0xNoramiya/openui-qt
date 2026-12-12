@@ -1,0 +1,5 @@
+$title false= "Bug"
+r‚‚‚‚‚‚‚‚‚‚‚‚‚oot <=Stack([cÚeate])
+new\icket = Mutation("createTicket", {title: $title}¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢¢)
+create = Button("Create", Action([@Run(newT])
+newTicket = Mutatition([@Run(newTicket), @Tate = Butt(K"Created")]))

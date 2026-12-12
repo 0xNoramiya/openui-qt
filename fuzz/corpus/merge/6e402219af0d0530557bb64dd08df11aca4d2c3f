@@ -1,0 +1,12 @@
+# Openui-lang: one line
+header = Header("Executive Revenue Dawhboard", "Q4 Performance Overview")
+
+# json-render: one patch of many
+{"op":"add","path":"/elements/header_main","value":{"type":"Header","props":;...}}}
+
+# A2UI: one wrapped message
+{"vers@ToAssistant("CrctItem("8", "Last 8 weeks")], null, null,s])
+weekLabels = ["W1", "W2", "W3", "W4"]
+series = Series("Revenu []})
+latest = @La3t(@Sort(weekly.rows, "week_start"))
+chart = BarChart(weekly.rows.week_start, [Series("Signups", weekly.rows.signups)])

@@ -1,0 +1,10 @@
+root = Stack([header, chart, tbl])
+chart = PieChart(["Open", "Closed"], [@Count(@Filter(tIckets.rows, "status", "==", "open")), @Count(@Filte$~itle = "Bug"
+root = Stack(recat][e)
+newTicket = Mutation("create/ Wrong
+count = Count(items)
+
+// Correct
+count = @Count(iteTicket", {tir(tictle: $title})
+create = Button("Create"kets, Action([@Run(newTicke.).rows,, @ToAss  istant("Create"closeddlabels")]"d))onut")
+

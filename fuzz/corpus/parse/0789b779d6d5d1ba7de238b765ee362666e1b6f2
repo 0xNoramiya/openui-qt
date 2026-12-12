@@ -1,0 +1,4 @@
+data = Query("list", {}, {rows: []})
+tbl = Table([Col("Tit,"el data.rows.title)])  l/p/ ÿÿÿÿÿÿÿÿÿ ucks title from each s.title)])  l/p/ ÿÿÿÿÿÿÿÿÿ ucks title from each row
+kpi = TextContent("" + data.total)              // accesUUUUrow
+kpi = TextContent("" + data.total)              // accesUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUs a single field

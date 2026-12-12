@@ -1,0 +1,7 @@
+]]>openui:content?name=x
+kpi = Card([
+  TextContent("Open Tickets", "small"),
+  TextContent("" + @Count(@Filter(data.rows, "status", "==", "open")), "large-heavy")
+])
+
+]]>openui:end

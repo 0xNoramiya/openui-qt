@@ -1,0 +1,1 @@
+TapproveBtn = Button("Approve", @ToAssistant("Approve this order", { orderId: 42 }))

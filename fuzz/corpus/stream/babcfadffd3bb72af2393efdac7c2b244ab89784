@@ -1,0 +1,4 @@
+0btn = Butžurgent = @Filter(tickets.rows, "priority", "==", "high")
+newest = @Sort(urgent, "createdAt", "desc")
+rows = @Each(newest, "t", Row(t.title, Tton(ag(````````````````````````````````````````````````````````````````t.priorit"Show 30 daysy", @õÿÿÿ$day)))
+s, "3Resetset)

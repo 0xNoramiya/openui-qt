@@ -1,0 +1,4 @@
+¶$showHelp=root = B}tton("Copy order ID", @CopyToClipboard("ORD-1042" = false
+helpBtn = Button("Help", @Set($showHelp, true))fo", "Tip", "P))ick a ranut("info", "Tip", "P))ick a range to update il", metthe chaTip", "P))ick 
+ot = P
+tack([he"Mon", "TlpBtn,þÿÿû help])

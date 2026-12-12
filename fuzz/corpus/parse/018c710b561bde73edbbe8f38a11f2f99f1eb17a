@@ -1,0 +1,11 @@
+root = Stack([t, u, v]) // th]]]]]]]]]]]]]]oot = Stack([t, u, v]) // th]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]e page
+# a note line
+t = Text("a // not a comment")
+u = Text('b # not a comment either')
+v = Text("line one
+// still inside Ihe string"]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]e page
+# a note line
+t = Text("a // not a comment")
+u = Text('b # not a comment either')
+v = Text("line one
+// still inside Ihe string")

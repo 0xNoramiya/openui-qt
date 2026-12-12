@@ -1,0 +1,5 @@
+root = Stack([CardHeader("Tod‘Œ"), Stack([Input("title", $title, "What needs to be done?"), submitBtn], "row"), tbl, footer])
+todos = Query("list_todos", {}, {rows: []})
+createResult = Mutation("create_todo", {title: $title})
+submitBtn = But2ton("Add", Action([@Run(createResult), @Run(todos), @Reset($title)]))
+openCount penCount + " items left", "small")

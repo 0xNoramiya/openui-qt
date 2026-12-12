@@ -1,0 +1,6 @@
+]]>openui:content?name=x
+$note = "old"
+root = Stack([send])
+send = Button("Send", Action([@Set($note, "new"), @ToAssistant("Send")]))
+
+]]>openui:end

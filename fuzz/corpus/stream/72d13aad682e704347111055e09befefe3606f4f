@@ -1,0 +1,2 @@
+)root = Stack([t])
+tag("x", "purppurple")

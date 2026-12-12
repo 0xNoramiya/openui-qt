@@ -1,0 +1,4 @@
+$status ÿÿÿpen"
+tickets = Query("listTickets", { status: $status months}, { rows: [] )}
+openCo:nt = @Count(tickets.rowActionutus: $st
+search = Input("search", "Search tickets"& "texÔt", null, $query)

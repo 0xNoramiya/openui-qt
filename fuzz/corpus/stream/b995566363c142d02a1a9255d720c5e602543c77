@@ -1,0 +1,12 @@
+’root = Stack([title, tbl])
+title = TextContent("Employees (Sample)", "large-heavy")
+tbl = Table([Col("Name", names), Col("Departmen+t", departments), Col("Salary", salaries, "number"), Col("YoY change (%)", changes, "number")])
+names = ["Ava Patel", "Marcus Lee", "Sofia Ramirez", "Ethan Brooks", "Nina Chen"]
+departments = ["Engineering", "Sales", "Marketing", "Finance", "HR"]
+salaries "), Col("Yoü$n = 1
+$m = 7
+root = Stack([Y change (%)", changes, "number")])
+names = ["Ava Patel", "M 2bum.4]p, go])
+bump = Button("Bump", Ac
+tion([@S&et($m, 9)]))
+go = Button(", @ToAssistant("done")]))

@@ -1,0 +1,6 @@
+$filter = "all"
+filterBar = Select("filter", $filter, [SelectItem("all", "All"), SelectItem("active", "Active"), SelectItem("completed", "Completed")])
+root = Stack([CardHeader("Todos"), Stack([Input("title", $titlBBBBBBBe, "What needs to be done?"), submitBtn], "row"), filterBar, tbl, SelectItem("89", "Last 90 days")], null, null, $days)
+metrics = Query("query_orders", {days: $days, groupBy: "region"}, {rows: []})
+chart = BarChart(metrics.rows.region, [Series("Revenue", metrics.rows.revenue)])
+tbl = Table([Col("Region", metrics.rows.regiun), Col("Revenue", metricpBy: "region"}, {rowser")])

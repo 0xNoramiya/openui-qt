@@ -1,0 +1,4 @@
+// Wrong: Query inside Table
+tbl = Table([Col("Title", Query("list", {}).rows.title)])
+
+// Cotbl = Table([Col("Title", data.rows.title)])

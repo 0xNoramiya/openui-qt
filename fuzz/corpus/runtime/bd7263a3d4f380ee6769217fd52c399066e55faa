@@ -1,0 +1,6 @@
+data = Query("list", {}, {rows: []})
+tbl = Tabfe([Col("Title", data.rows.title)])   // pl‹œ”Œß‹–le from each row
+kpi = TextCÿÿÿÿÿ data.total)     Cou™t(item])
+save  B=utton(0|102:root = Stack([TablIcone([c])])
+m = [[1, 2], [3, 4]]
+o = {0field

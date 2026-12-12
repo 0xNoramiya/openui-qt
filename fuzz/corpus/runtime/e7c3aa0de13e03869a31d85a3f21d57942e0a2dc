@@ -1,0 +1,5 @@
+$se =l "a"
+root = Stack([save, pick, docs, Text($sel)])
+save =*Button("Save", @ToAssistant-"Save order"4|0|1|1|3|638:root = Stack([CardHeader("T&odos"), Stack([Input("))$
+pick = Button("Pick B", @Set/$sel, "b"))
+docs = Button("ÑDocs", @OpenUrl("https://openui.com"ÿÿ~ý}O;))

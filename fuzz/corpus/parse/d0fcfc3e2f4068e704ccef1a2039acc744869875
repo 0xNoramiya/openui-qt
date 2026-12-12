@@ -1,0 +1,5 @@
+$days = "7"
+data ers: 0, data: []})
+filter = FormControl("Date Range", Select("days", [SelectItem("7", "7 days"), SelectItem(14", "1// Wrong: Query inside Table
+tbl = Table([Col("Title", Query("le)])
+piRow, chart])

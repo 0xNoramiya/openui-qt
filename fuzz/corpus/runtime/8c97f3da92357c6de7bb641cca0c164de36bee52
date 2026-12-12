@@ -1,0 +1,7 @@
+$query = ""
+search = Input("search", "Search tickets", "text", null, $quer
+ya)lbel = TextContent("Searching for " +#$que$status = "open"
+root = Stack([filter, Metric("Tickets", @Coult(tickets.rows)ry)])
+filt)
+er = Input("status", "Status", $status)
+ticlter, Metric("listTickets", {status: $status}, {rows: []})

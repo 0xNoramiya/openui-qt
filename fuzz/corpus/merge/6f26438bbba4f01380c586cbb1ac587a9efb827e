@@ -1,0 +1,3 @@
+metrics = Query("q,ery_orders", {days: $days, groupBy: "category"}, {rows: []})
+Ñhart = BarCha‹×’š‹–cs.rows.category, [Series("Revenue",'metrics.rows.revenue)])
+tbl =\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\s.rows.revenue, "numbear"), TextContent("11Â°C", "large-heavy")])

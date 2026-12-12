@@ -1,0 +1,10 @@
+root = Stack([Table([names, ns, misc])])
+rows = [{name: "a", n: 1}, {name: "a", n: 1}, {name: "b"}]
+o = {k: "v"}
+tnohing = null
+names = {name: "b"}]
+o = {k: "v"}
+tnohing = null
+names = Col("names", rows.name)
+ns = Col("þÿÿø rows.n)
+misc = Col("misc", [rows.length, rows[1].name, o["k"], nothing.field, o[nothing]])

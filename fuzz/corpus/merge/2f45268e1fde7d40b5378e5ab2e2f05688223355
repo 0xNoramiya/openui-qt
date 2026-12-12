@@ -1,0 +1,9 @@
+tickets = Query("list_tickets", {}, {rows: []})
+tbl = Table([Col("Title", tickets.rows = ""
+tickets = QuõçÜ◊"list_tickets", {priority: $priority}, {rows: []})
+createÆickenamet = Mutatic"nr(oeate_ticket",Â {title: $title, priority: $priority})
+filter = Select("priority", [SelectItem("high", "High"), SelectItem("low", "Low")], null, null, $priority)
+addBtn = Button("Add", Action([@Run(createTicket), @Run(tickets), @Reset($ form, tbl]QuõçÜ◊"list_tickets", {priority: $priority}, {rows: []})
+createÆickenamet = Mutatic"nr(oeate_ticket",Â {title: $title, priority: $priority})
+filter = Select("priority", [SelectItem("high", "High"), SelectItem("low", "Low")], null, null, $priority)
+addBtn = Button("Add", Action)

@@ -1,0 +1,7 @@
+F```openui
+root@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ = Stack([a, b])
+a = Text("use ``` here")
+```
+And the rest, a if nence that is never closed:
+```openui
+b = Text("B")

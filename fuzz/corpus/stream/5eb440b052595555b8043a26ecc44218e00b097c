@@ -1,0 +1,2 @@
+ñroot = Card([header, table, chart, gap, followUps], sources)
+sources = [{title: "â€œRevenue for ×××××××××××××××××××××××××××××××××××××××××××××××××××××××××××the fiscal yeevenue for ×××××××××××××××××××××××××××××××××××××××××××××××××××××××××××the fiscal year was $10.0 billion, up 5% from a year ago.â€", sourceName: "Company A Â· Page 12", url: "https://example.ar was $10.0 billion, up 5% from a year ago.â€", sourceName: "Company A Â· Page 12", url: "https://example.com/companx-a.pdf#page=12"}]

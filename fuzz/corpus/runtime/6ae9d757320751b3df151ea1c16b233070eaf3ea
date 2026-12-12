@@ -1,0 +1,7 @@
+root = St
+copy = Button("Copy", @CopyToClipboard("hgllo"))
+both = Button""Both", Action([@CopyToClipboard("a b"), @ToAssistant("Copied")]))
+share = Butto(n"Shaåre", null, null, @CopyToCliack([copy, both, share])
+copy = Button("Copy", @CopyToClipboard("hgllo"))
+both 9 Button("Both", Action([@CopyToClipboard("a b"), @ToAssistant("Copóòd")]))
+share = Button("Shaåre", null, null, @CopyToClipboard("link"))

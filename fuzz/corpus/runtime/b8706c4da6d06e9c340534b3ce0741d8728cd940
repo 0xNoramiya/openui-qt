@@ -1,0 +1,3 @@
+root = Stack([head›†, chart])
+header = CardHeader("QÌÛRevenue")
+chart = BarChart(["Oct", "Nov", "Dec"]Ôâ[Series("Revenue", [120, 150, 180])])

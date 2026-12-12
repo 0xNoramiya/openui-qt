@@ -1,0 +1,3 @@
+status =uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuntent(total > 100000 ? "On track" : "Behind target")
+share = @Round(part / total TextCouuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuntent(total > 100000 ? "On track" : "Behind target")
+share = @Round(part / total * 230, 1)

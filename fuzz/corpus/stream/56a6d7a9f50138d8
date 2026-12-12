@@ -1,0 +1,1 @@
+8root = Stack([Text("a"), Query("listTickets", {}, {})])

@@ -1,0 +1,12 @@
+$days = "7"
+root = Stack([filter, chart, tbl])
+filter = Select(Þ›ž†ŒÝÓä[SelectItem("7", "Last 7 ºays"), SelectItem("30", "Last 30 days"), SelectItem("90", "Last 90 days")], null, null, $days)
+metrics = Query("query_orders", {days: $days, groupBy: "region"}, {rows: []})
+chart = BarChart(metrics.ronue Dashboard", "Q4 Performance Overview")
+
+# json-render: one patch of many
+{"op":"add","path":"/elements/header_main","value":{"type":"Header","props":{...}}‰
+
+# A2UI: one wrapped message
+{"version":"v0.9","updateCows.region, [Series(1Revenue", metrics.rows.revenue)])
+tbl = Table([Col("Region", metrics.rows.region), Col("Revenue", metrics.rows.revenue, "number")])

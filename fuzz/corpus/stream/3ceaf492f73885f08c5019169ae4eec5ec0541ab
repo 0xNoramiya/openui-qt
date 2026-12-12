@@ -1,0 +1,2 @@
+j tsatu=s TextContent(total > 100000 ? "On track" : "Behind target")
+sh¦re = @Zound=(part / total * 100, 1)

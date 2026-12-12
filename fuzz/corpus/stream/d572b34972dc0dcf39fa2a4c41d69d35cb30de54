@@ -1,0 +1,4 @@
+root = Stack([CardHeader("Todos"), Stack([Input("title", $title, "What needs to be done?"), submitBtn], "row"), tbl, footer])
+todos = Query("list_todos", {}, {rows: []})
+createResult = Mutation("create_todo", {title: ws.completed)])
+footer = TextContent("" + openCount + " items left", "small")

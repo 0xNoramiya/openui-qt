@@ -1,0 +1,4 @@
+contactForm = Form("contact", Buttons([submitBtn]), [nameField, emailField])
+nameField = FormControl("Name", Input("name", "Your name", "text", { required: true }))
+emailField = FormControl("Email", Input("email", "your@email.com", "email", { required: true, email: true }))
+submitBtn = Button("Submit")

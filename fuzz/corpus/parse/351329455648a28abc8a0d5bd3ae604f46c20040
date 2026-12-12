@@ -1,0 +1,5 @@
+// Iiline
+root = Stack([Header("Title"), TextContent(nces
+root = Stack([h, t])
+h = Header("Title")
+t = TextContent("Body")

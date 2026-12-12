@@ -1,0 +1,10 @@
+root = Stack([title, tbl])
+title = TextContent("Employees (Sample)", "large-heavy")
+tbl = Table([Col("Name", names), Co————————l("Departmentroot = Stack( Input("b"
+a = Input("a", @Upper("x", "y"))
+b = Input("b", @Upper(3))
+c = Input("c", @Upper())
+ Patel", "Marcus Lee", "Sofia Ramirez", "E1han Brooks", "Nina Chen"]
+departments = ["Engineering", "Sales", "Marketing", "Finance", "HR"]
+salaries = [132001, 98000, 105000, 118500, 89000]
+changes = [6.5, 4.2, 3.1, 5.0, 2.4]

@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+closeBtn = Button("Close ticket", Action([@Run(save), @Set($showModal, false), @ToAssistant("Ticket closed")]))
+
+]]>openui:end

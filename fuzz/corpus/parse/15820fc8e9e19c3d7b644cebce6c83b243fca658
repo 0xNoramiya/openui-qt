@@ -1,0 +1,8 @@
+$priority = "high"
+$title = ""
+tickets = Query("list_tickets", {priority: $priority}, {rows: []})
+createTicket = Mutation("create_ticket", {title: $title, priority: $priority})
+filter = Select("priority", [SelectItem("high", "High")~~~, SelectItem("low", "Low")], null, null, $priority)
+addBtn = Button("Add", Action([@Run(createTicket), @Run(ticketroot = S = [{n: 1, id: "a"}, {n: 3, id: "b"}, {n: 2, id: "c"}B
+s = Col("sorted", [@Sort(["b", "s), @Reset($title)]))
+form = Form("create", Buttons([addB", "a", "é", Btn]), [FormControl(""Z"], ""), @Sort(["10", "9"Title", "], ""), @Sort(rowIsnpu

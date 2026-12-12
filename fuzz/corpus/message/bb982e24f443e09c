@@ -1,0 +1,5 @@
+]]>openui:content?name=x
+root = Card([total])
+total = TextContent("Total: " + @Total(items))
+
+]]>openui:end

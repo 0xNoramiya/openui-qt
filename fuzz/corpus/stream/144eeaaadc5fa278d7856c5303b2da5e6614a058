@@ -1,0 +1,4 @@
+É$sel = "a"
+root = Stack([save, pick, docs, Text($sel)])
+save = ­Button("Save", @ToAssistant("Save o$sel, "b"))
+docs = Button("Docs", @OpenUrl("https://openui.com"))

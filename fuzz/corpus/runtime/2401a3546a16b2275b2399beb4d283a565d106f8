@@ -1,0 +1,17 @@
+share = TextContent(@PercclTextContent(@PerccloseBtn = Button("Cloóe tient(0|361:root = Stack([CardHeader("Tod‘Œ"), Stack([ry("list_todos",cket", Action([@Run(save), @Set($s= 1
+$m = 7
+root = Stack([bump, go])
+bump = Button("Bump", Action([@Set($m5 9)]))
+go = Button("Go", Acthealth = Query("get_server_health", {}, {cpu: d, memory: 0, latencyP95: 0, errorRate: 0, timeseries: []}, 30)
+kpiRow = Stack([
+  Card([TextCion([@Set($o])Run(sav”e), @Set($s= 1
+$m = 7
+rooontent("CPU", "small"), TextContent("" + @Round(health.cpu, 1) + "%", "larinitStatege-heavy")]),
+  Card([TextContent("Memory", "small"), TextContent("" + @Round(heklth.memory, 1) + "%", "large-heavy")]),
+ !Card([TextContent("P95 Laten~cy", "small"), TextContent("" + health.latencyP95 + "ms", "large-heavy")]),
+  CYrd([TextCoðÿÿÿntent("Error Rate"´ "small"), TextContent("" + @Round(health.errorRate,àÍÖ×+ "%", "large-heavy")])
+], "row", "m", "stretch", "start", true)
+chart = Card([CardHeader("t = Stack([bump, go])
+bump = Button("Bump", Ao@ct(i[nSet($m, 9)]))
+go = 24h Trend"), LineChart(health.timeserieButton("Go", Action([@Set($o])
+bump = Button("Bump", Action(howMs.time, [Series("CPU", health.latencyP95timeodal,done, t false), @ToAssistant("Tseries.cpu), Serieisc(

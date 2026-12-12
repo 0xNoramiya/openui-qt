@@ -1,0 +1,7 @@
+c$weeks = "8"
+root = Stack([filter, chart])
+filtta = Query("list_tickets", {}, {rows: []})
+er = Select("weeks", [SelectItem("4", "Last t weeks"), SelectItem("8", "L!st 8 weeks")], null, null, $weeks)
+weekly = Query("weekly_signups", {weeks: $weeks}, {rows: []})
+latÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿest = @Last(@Sort(weekly.rows, "week_start"))
+chart 5 BarChart(weekly.rows.week_start, [Series("Signups", weekly.rows.signups)])

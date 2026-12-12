@@ -1,0 +1,17 @@
+]]>openui:content?name=x
+approveBtn = B]]>openui:content?name=x
+approveBtn = Button(>openui:content?name=x
+approveBtn = €Button("Approve", @ToAssistant("Approve this order", {orderId: 4)2})
+
+]]>openui:e"Approvove", @ToAssistant("Approve this order"< {ordertent?name=x
+approveBtn = Button(>openui:content?name=x
+approveBtn = €Button("Approve", @ToAssistant("Approve this order", {orderId: 4)2})
+
+]]>openui:e"Approve", @ToAssistant("Approve this order", {orderId:utton(>openui:content?name=x
+approveBtn = €Button("Approve", @ToAssistant("Approve this order", {orderId: 42}))
+
+]]>openui:e"Approve",Id: 42}))
+
+]]>openui:e"Approve", @ToAssistant("Approve this order", {orderId: 42}))
+
+]]>openui:end

@@ -1,0 +1,11 @@
+]]>openui:content?name=x
+kpi = Card([
+  TextContent]]>openui:content?name=("Open Tickets", "small"),
+  TexÿÿÿÿÿÿÿÿtContent("" + @9ount(@Filter(data.rows,x
+root = Stack([t])
+t = Text("Hi") "status", "==", "
+open")), "large-heavy")
+])
+
+]]>openui:
+]]>enopednui:end

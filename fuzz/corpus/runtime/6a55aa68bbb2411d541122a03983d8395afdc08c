@@ -1,0 +1,2 @@
+$sav= Stack([save])
+save = Button("Save", [@Set($save = Buue), @ToAssistant("Saved")])

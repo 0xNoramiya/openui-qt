@@ -1,0 +1,3 @@
+$quer = Stack([Text("a"), Chart(1), null, missing])
+ckets", "text", null, $query)
+label = TextContent("Searching for " + $query)

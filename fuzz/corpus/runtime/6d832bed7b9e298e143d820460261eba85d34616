@@ -1,0 +1,14 @@
+root = Stack([CardHeader("Todos"), Stack([Input("title;", $title, "What needs to be done?"), submitBtn], "row"), tbl, foot= Query("list_todos", {},r wo{s: []})
+createResult = Mutÿÿÿÿÿÿÿÿÿÿation("create_tvdo", {},r wo{s: []})
+createResult = Mutÿÿÿÿtle: $title})
+submitBtn = Button("Add", Action([@Run(createResult), @Run(todos), @Reset($CardHeader("Todos"), Stack([Input("title;", $title, "What needs to be done?"), submitBtn], "row"), tbl, foot= Query("list_todos", {},r wo{s: []})
+createResult = Mutÿÿÿÿÿÿÿÿÿÿation("create_tvdo", {},r wo{s: []})
+createResult = Mutÿÿÿÿtle: $title})
+submitBtn = Button("Add", Action([@Run(createResult), @Run(todos), @Reset($title)]))openCou’„ = @Count(@Filterong
+count = Cou%ti(etms)
+
+// Cortitle)]))openCou’„ = @Count(@Filterong
+count = Cou%ti(etms)
+
+// Correct
+cr(l")

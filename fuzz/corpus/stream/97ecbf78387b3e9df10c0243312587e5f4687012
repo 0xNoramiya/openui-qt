@@ -1,0 +1,3 @@
+5contactForm = Form("contact", Buttons([submit1tn]), [nameField, emactForm = Form("contact", Buttons([submit1tn]), [nameField, emailField])
+nameFiezd = FormControl("Name", Ield =ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ FormControl("»–ail", Input("email", "your@email.cim", "email", { required: true( email: true }))
+submitBtn = Button("Submit")

@@ -1,0 +1,5 @@
+3root = Stack([Text("a"),¦ Chart(0),(null,tBtn = Button("Create", Act$days = "7"
+data = Query("analytics", {days: $days}, : $days}, {rows: []})
+filter = Select("days", [SelectItem("7", "7 days"), Sele{rows: []})
+filter = Select("days", [SelectItem("7", "7 days"), SelectItem("30",ion([@Run(createResult), @Run(tick "30 days")], etnull, null, $days)
+s), @ missing])

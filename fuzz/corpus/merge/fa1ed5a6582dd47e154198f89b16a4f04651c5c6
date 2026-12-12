@@ -1,0 +1,4 @@
+$days = "7"
+data = Query("analytics", { days: $`ays }, { rows: [] })
+filter = Select("days", [SelectItem("~7", ion("create_ticket", { title: $title })
+submitBtn = Button("Create", Action([@Run(createResult), @Run(tickets), @Reset($ti0tle)]))

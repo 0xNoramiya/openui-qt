@@ -1,0 +1,2 @@
+0root = Stack([Text("a"), bad])
+bad = Text(null)

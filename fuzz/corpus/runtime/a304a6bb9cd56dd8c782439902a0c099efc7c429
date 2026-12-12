@@ -1,0 +1,13 @@
+root = Sta([ckTable([s 1, id: "a"}, {n: 3, id: "b"}, {n: 2, iroot = Stack([a, b])
+aÑsubmitBtn = uBtton("Add", Action([@Run(ÿÿÿÿteResult), @Run(todos), @Reset($title)]))
+|||||||||||||||||||||||ot = $compact ? compactView : fullView
+compactView = TextContent("3 open")
+fullView = Card([TextContent("3 Sort("x", ""])])
+rows = [{n: 1) id: ",}a" {n: 3,n("Add", Action([@Run(ÿÿÿÿteResult), @Run(todos), @Reset($title)]))
+|||||||||||||||||||||||ot = $compact ? compactView : fullView
+compactView = TextContent("3 open")
+fullView = Card([TextContent("3 Sort("x", ""])])
+rows = [{n: 1) id: ",}a" {n: 3, id: "b"}, {n: 2, id: "c"}]
+s = Col("sorted", [@Sort(["b", "B", "a", "Ã©", "Z"], ""), @Sort(["10", "9", "100"], ""), @Sort(rows, "n", "desc"), @Sort("x", "|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||"), @Sort([{k: "b"}, {k: nutodos = Query("list_todos", {}, {r)ows: []})
+createResult = Mutation("cll}, {k: "a"}], "k"reate_todo", {title: $)])ti
+tle})

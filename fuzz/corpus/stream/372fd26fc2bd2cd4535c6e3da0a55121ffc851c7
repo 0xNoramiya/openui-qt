@@ -1,0 +1,4 @@
+¶$showHelp=root = Button("Copy order ID", @õõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõõCopyToClipboard("ORD-1042" = false
+helpBtn = Button("Help", @Set($showHelp, true))
+help = $showHelp ? Callout("info", "Tip", "P))ick a range to update the chart.") : null
+root =tack([helpBtn, help])p])

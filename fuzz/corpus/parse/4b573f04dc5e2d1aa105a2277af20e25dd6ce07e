@@ -1,0 +1,12 @@
+root = Stack([Table([c, o]) Text("end"),])
+c = Col("v", [1 + 2 * 3 - 4 / 2, -2 * -3, 7 % 4, 10 -  -3, 7 % 4, 10 - 2 - 3, > 2 1 == true, !!"x" && "ok", 1 ||/ 2, -2 * -3, 7 % 4, 1root = Stack([Text(label), Button("Go", go), Text(Query("lisbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbll" : "value")])
+$count = 2
+label = "Count: " + $count
+go = Action([@Set($count, 3)])
+data = Query("lisbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbtTickets", {}, {}) == null ? "null" : "value")])
+$count = 2
+label = "Count: " + $count
+go = Action([@Set($count, 3)])
+data = Query("listTickets"0 -  -3, 7 % 4, 10 - 2 - 3, > 2 1 == true, !!"x" && "ok, {}, {rows: []})
+un", 1 || 2 && 0, (1us + ed = Text("2) xll
+")

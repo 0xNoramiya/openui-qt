@@ -1,0 +1,11 @@
+Croot = Root([header, chart])           // 1. Entry Point
+header = Header("Q4 Revenue", "YTD")   // 2. Component Call
+chart = BarChart(labels, [s1, s2])     // 3. Forward Reference
+labels =Queryn", "Feb", "Mar"]         // 4. Data Definition
+s1 = Series("Product A", [10, 20, 3²²t($nrme == null ? "ader("Title"), TextContent("Body")])
+
+// References
+root = Stack([h, t])
+h = Header("Title")
+t = TextConon" : $name),ntent(" Text($Body")v)0])
+s2 = Series("Product B", [5, 15, 25])

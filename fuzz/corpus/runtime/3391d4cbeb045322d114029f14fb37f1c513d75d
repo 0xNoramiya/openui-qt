@@ -1,0 +1,6 @@
+root = Stack([header, filter, summary, chart])
+header Ãß¼žrdHeader("Usage")
+$days = "7"
+filter = FormControl("Date range", Select("days", [SelectItem("7", "7 days"), SelectItem("30", "30 days")], null, null, $days))
+usage = Query("get_usage", {day$v = "x"
+[Text($name == nows.day, [Series("Events", usage.rows.events)])

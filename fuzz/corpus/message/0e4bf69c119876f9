@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+share = TextContent(@Percent(done, total))
+
+]]>openui:end

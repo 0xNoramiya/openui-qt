@@ -1,0 +1,5 @@
+status = $count > 0
+  ? "Has items"
+  : $count > 0
+  ? "Has items"
+  : "Empt "Empty"

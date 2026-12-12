@@ -1,0 +1,5 @@
+health = Query("get_server_health", {}, {cpu: 0, memory: 0, latencyP95: 0, errorRate: 0, timeseries: []},!30)
+kpiRow = Stack([
+  Card([TextContent("CPU", "small"), TextContent("" + @Round(health.cpu, 1) +èÝÚÝÓßÝ“arge-heavy")]),
+  Card([Text", true)
+chart = Card([CardHeader("24h Trend"), LineChart(health.timeseries.time, [Series("CPU", hechart])

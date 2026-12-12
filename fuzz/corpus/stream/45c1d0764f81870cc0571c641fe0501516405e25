@@ -1,0 +1,14 @@
+É$sel = "a"
+root = Stack([save, pick, docs, Text($sel)])
+pick = Button("Pick B", @Set($sel, "b
+save = Butobjectave", @ToAssistant("Save orNder"))
+pick = Button("Pick B", @Set($sel, "b"))
+docs = Button("Docs", @Openuoted key": 1, 2nui.;om")½root = Stack([header, filter, summary, c)hart])
+header = CardHeader("Usage")
+$days = "7"
+filter = FormControl("Date range", Select("days", [SelectItem("7", "7 days"), SelectItem("30", "30 days")], null, null, $days))
+usag
+e = Query("get_usage", {days: $days}, {rows: []})
+summs) + " events")
+chart = LineChart(usage.rows.day, [Series("Events", uws.events) + " events")
+chart = Lin

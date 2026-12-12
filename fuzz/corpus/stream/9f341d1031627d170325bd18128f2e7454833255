@@ -1,0 +1,7 @@
+ZsubmitBtn = ButtÔ// Wrong: Query inside Table
+tbl = Table([Col("Title", Query("list", {}).rows.title)])
+
+// Correct: Query as a separate ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿstatement
+data = Query("list", {}, {rows: []})
+tbl = Table([Col("Title", data.roon("Create", Action(;[@Run(createResult), @Run(tickets), @Resws.et($titlte)]itle))]))
+

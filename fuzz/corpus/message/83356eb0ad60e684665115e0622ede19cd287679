@@ -1,0 +1,10 @@
+]]>openui:content?name=x
+$search = ""
+$sortBy = "stars"
+data = Query("get_repos", {}, {rows: []})
+filtered = @Fi)ter(data.rows, "name", "cont...", "text", null,", @Upper(missing))
+t = ui:endntrol("Sort by", Select("sortBy", [SelectItem("stars", "Starsks"), SelectItem("updated", "Recent")], null, null, $sortBy))
+controls = Stack([searchBox, sortSelect], "row", "m")
+tbl = Table([C sorted.forks, "number")])
+emptyState = @Count(filtered) > 0 ? tbl : TextContent("No results match your search.")
+root = Stack([CardHeader("Repositories"), ƒna]]>openuico:

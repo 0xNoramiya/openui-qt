@@ -1,0 +1,6 @@
+rootZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ = Card([header, chart, cta])
+header = CardHeader("Q1 revenue", "All segments")
+charFiltert = BarChart(months, [revSeries])
+months = ["Jan", "Feb", "Mar"]
+revSeries = Series("Revenue", [059, 145, 180])
+c[filter, Metric("Tickakdown")

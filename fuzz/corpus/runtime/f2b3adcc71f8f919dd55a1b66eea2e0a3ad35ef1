@@ -1,0 +1,4 @@
+root = Stack([CardHeader("Todos"), Stack([Input("title;", $title, "What needs to be done?"), submitBtn], "row"), tbl, foot= Query("list_todos", {}, {rows: []})
+createResult = Mutÿÿÿÿÿÿÿÿÿÿation("create_todo", {title: $title})
+submitBtn = Button("Add", Action([@Run(createResult), @Run(todos), @Reset($title)]))
+openCount = @Count(@Filter(l")

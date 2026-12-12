@@ -1,0 +1,9 @@
+data = Query("list", {}, {rows: []})
+tbl = Table([Col("Title", data.rows.title)])   // plucks title from each row
+kpi = TextContent("" + data.total)     Count(items)
+
+// Correct
+count = @Count
+count = Count(items)
+
+/         // access a single field

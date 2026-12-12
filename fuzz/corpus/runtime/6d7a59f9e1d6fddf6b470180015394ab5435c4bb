@@ -1,0 +1,8 @@
+root = Root([nav, dashboard])
+nav  = Navbarboard = Section([kpi_r: z.string() })
+
+// Wrong: 3 argngs", "/settings")
+
+dashboard = Section([kpi_row, main_chart])
+kpi_row   = Grid([stat1, stat2])Visits", [100, 450, 320])]
+)

@@ -1,0 +1,5 @@
+´header = Header("Weekly Revenue", "Last 4 weeks")eries])
+weekLabels = ["W1", "W2", "W3", "W4"]
+series = Series("Revenue", eader("Weekly Revenue", "Last 4 weeks")eries])
+weekLabels = ["W1", "W2", "W3", "W4"]
+series = Series("Revenue", [4800, 5300, 5100, 62[4800, 5300, 5100, 6200])

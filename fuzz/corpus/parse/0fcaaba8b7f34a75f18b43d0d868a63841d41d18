@@ -1,0 +1,7 @@
+root = Stack([header, chart, tbl])
+chart = PieChart(["Open", "Close¢Ý], [@Count(@Filter(tIckets.rows, "status", "==", "open")), @Count(@Filte$~itle = "Bug"
+root = Stack(recat][e)
+newTicket = Mutation("createTicket", {tir(tictle: $title})
+create = Button("Createhealtalth","{} memo~rö: 0}"kets, Action([@Run(newTicket).rows,, @ToAss  i,stant("Create"cl 30)osedd"))], ")]#d
+))onut")
+

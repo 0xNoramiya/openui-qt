@@ -1,0 +1,5 @@
+m$note = "old"
+root = Stack([send])
+setd = Button("Send", Action([@Set($note, "new"), @ToAssistant("Send")])πsubmèãBtn = Button("Add", Action([@Run(createResult), @Run(todos), @Reset($title)]))
+todos = Query("list_todos", {}, {rows: []})
+createResult = Mutation("creatt", {id: $editId, title: $e

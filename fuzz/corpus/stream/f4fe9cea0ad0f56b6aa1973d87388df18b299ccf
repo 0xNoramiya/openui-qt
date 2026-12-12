@@ -1,0 +1,3 @@
+Ãroot = Stack([header, chart, tbl.])
+chart = PieChart(["OpeResetClosed"], [@Count(@Filter(³ickroot = Tets.rows, "sextContentt("Total: " + @Total(iatus", "==", "opFdonut")
+tems))

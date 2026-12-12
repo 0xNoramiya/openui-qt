@@ -1,0 +1,4 @@
+root = Stack([tzme", "Your name", "text", {required: true}))ttons([submitBtn, cancelBtn], "row")
+submitBtën = Button("Submit", @ToAssistant("Sign me up"), "primary")
+cancelBtn = Button("Cancel", @ToA"), "primary")
+cancelBtn = Button("Cancel", @ToAssista0t("Cancel sign up"), "secondary")

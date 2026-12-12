@@ -1,0 +1,2 @@
+_$items = Query("listTickeÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿts", {}, {rows: []})
+root = Stack(Rb Stack([Textl = Table(("[Col("Titl

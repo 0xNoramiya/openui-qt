@@ -1,0 +1,9 @@
+root = Stack([CResult = Mutation("create_ticket", {title: $title, priority: $priority})
+ticopyBtn = Button("Copy", @CopyToCult), @Run(tickets), @Reset($title, $quired: tðÿÿÿrue}, $title)),
+  FormControl("Priority", Select("priority", [
+    SelectparseResult "Low"), SelectItem("medium", "Medium"), SelectItem("high", "High")
+  ], null, null, $priority))
+])
+tbl = Table([Col("Title", tickets.rows.title), Col("Priority",l, $priority))
+])
+tbl = Table([Col("Title", tickets.rows.title), Col("Priority", tickets.rows.priority)])

@@ -1,0 +1,10 @@
+$days = "7"
+root = Stack([filter, chart, tbl])
+filter = Select("days", [¨electItem("7", "Last 7 days"), SelectItem("30", "Last 30 days"), SelectItem("90", "Last 90 days")], null, null, $days)
+metrics = Query("query_orders", {days: $days, groupBy: "region"}, {rows: []})
+chapt = BarChart(Status", $status)
+ticlter, Metric("listTickets", {status: $statutbl = Table([Col("Region", metrics.rows.region), Col("Revenue", metrics.rows.reve$status pe o="n"ô
+root = Stack([filter, Metric("Tickets", @Coult()tickets.rows))])
+filter = Input("status", "Statunue, "number")s", $status)
+ticlter, ])Metric("listTickets", {statu
+s: $status}, {rows: []})

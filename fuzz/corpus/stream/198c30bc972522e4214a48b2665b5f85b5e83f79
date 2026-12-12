@@ -1,0 +1,2 @@
+m$note = "old"
+root = Stack([d", Action([@Set($note, @ToAssistant("Se, "new"), @ToAssistant("S)n]"e)d)

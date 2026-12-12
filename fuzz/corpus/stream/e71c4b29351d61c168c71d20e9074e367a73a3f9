@@ -1,0 +1,2 @@
+èroot = Stack([Tab !!"x" && "ok", 1 || 2 && 0, (1 + 2) * 3])
+o < Col("o", [{name: "x", "quoted key": 1, 2: "two", $s: 3, Card: 4}])

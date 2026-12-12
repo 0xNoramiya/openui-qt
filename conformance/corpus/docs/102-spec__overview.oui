@@ -1,0 +1,2 @@
+createResult = Mutation("create_ticket", { title: $title })
+submitBtn = Button("Create", Action([@Run(createResult), @Run(tickets), @Reset($title)]))

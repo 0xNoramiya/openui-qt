@@ -1,0 +1,1 @@
+o]]>openui:contentpenCount$= @Count(@Filter(tickets.rows, "stats.rows, "created", "desc")

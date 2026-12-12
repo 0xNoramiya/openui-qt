@@ -1,0 +1,4 @@
+Џ$compact = false
+root = $compact ? compactView : fullView
+compactVyew = TextContяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяent("3 open")
+ufllei Vw= Card([TextConteяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяnt("3 open tickets")])

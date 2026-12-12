@@ -1,0 +1,12 @@
+root = Stack([card])
+card = Card([CardHeader("Order ORD-1042", "3 items, $120"), status, buttons])
+approveOrd[r = Mutation("approve_o)der", {orderId: "ORD-1042"})
+status = approveOrder.status == "success" ? Callout("success", "Approved,, "The order is approved.") : null
+buttons = Buttons([approveBtn, copyBtn,, "The order is approved.") : null
+buttons = Buttons([approveBtn, copyBtn])
+approveBtn = Button("Approve", Action([@Run(approveOrder), @ToAssistant("I approvetons([approveBtn, copyBtn])
+approveBtn = Button("Approve", Action([@Run(approveOrder), @ToAssistant("I approved order ORD-1042")])d order ORD-1042")]), "primary")
+copyBtn = ButtToClipboard("ORD-10])
+approveBtn = Button("Approve", Action([@Run(approveOrder), @ToAssistant("I approvetons([approveBtn, copyBtn])
+approveBtn = Button("Approve", Action([@Run(approveOrder), @ToAssistant("I approved order ORD-1042")])d order ORD-1042")]), "primary")
+copyBtn = ButtToClipboard("ORD-1042")," sceondary")

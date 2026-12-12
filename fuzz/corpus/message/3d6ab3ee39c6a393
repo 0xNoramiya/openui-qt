@@ -1,0 +1,5 @@
+]]>openui:content?name=x
+title = TextContent("Showing last " + $days + " days")
+data = Query("analytics", {days: $days}, {rows: []})
+
+]]>openui:end

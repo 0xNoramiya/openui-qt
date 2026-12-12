@@ -1,0 +1,4 @@
+¶$showHelp=root = Button("Copy order ID", @CopyToClipboard("ORD-1042" = false
+helpBtn = Button("Help", @Set($showHelp, true))fo", "Tip", "P))ick a ranut("info", "Tip", "P))ick a range to update the chart.") : null
+root = S
+tack([helpBtn, help])

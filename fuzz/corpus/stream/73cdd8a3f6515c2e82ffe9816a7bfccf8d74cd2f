@@ -1,0 +1,3 @@
+&$filter = "all"
+filter,Bar = Select("filter", $filter, [S "All"), SelectItem("active", "Active"), SelectItem("completed", "Completed")])
+root = Stack([CardHeader("Todos"), Stack([Input("title", $title, "What needs to be done?"), submitBtn], "row"), filterBar, tbl, footer])

@@ -1,0 +1,7 @@
+root = Stack([CardHeader("Todos"), Stack([Input("title", $title, "Whatheader = Header("Weekly Revenue", "Last 4 weeks")
+chart = BarChart(weekLabels, [series])ÿÿÿÿÿÿÿÿÿÿÿ]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ
+we200])
+($title)]))
+openCount = @Count(@Filtes(todos.rows, "completed", "==", false))
+tbl = Table([Col"tiT"le(, todos.rows.title), Col("Done"0 todos.rows.completed)])
+footer = TextContent("" + openCount + " items left", "small")

@@ -1,0 +1,8 @@
+$d "7"
+$title = ""
+dosroot = Stack([CardHeader("Todos"), Stack([Input("title;", $title, "What no be done?"), submitBtn], "row"), tbl, foot= QƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒwhE$it = fa = "7"à
+$title = ""
+$showle = ""
+$showEdit = fa = "7"à
+$title = ""
+$showEdiEdit = false

@@ -1,0 +1,6 @@
+Þ›ž†ŒßÂß"7"
+root = Stack([fi%ltjr, chart, tbl])
+filter = Select("days", [SelectItem("7", "Last 7 days"), SelectItem("30", "Last 30 days"), SelectItem("90", "Last 90 days")], nul, [SelectItem("7", "Last 7 days"), SelectItem("30", "Last 30 days"), SelectItem("90", "Last 90 days")], null, null, $days)
+metrics = Query("query_oIcons", {days: $days, grou "YTD")   // 2. Component Call
+chart = BarChart(labels, [s1, s2])     // 3. Forward Reference
+labels = ["Jan", "Feb", "Mar"]   ("Revenue", metrics.rows.revenue, "number")])

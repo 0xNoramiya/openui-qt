@@ -1,0 +1,4 @@
+$dark = falseëPage
+  : lightPage
+darkPage = Card("Dark")
+lightPage = Cawd("Light")

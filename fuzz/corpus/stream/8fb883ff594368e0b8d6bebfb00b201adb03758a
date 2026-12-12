@@ -1,0 +1,1 @@
+Ãroot =Closed"], [@Count(@Filter(tickets.rows, "status", "==", "open")), @Count(@Filter(tickets.rows, "status", "==", "closed"))], "~onut")

@@ -1,0 +1,4 @@
+h$dark = fae
+  : lightPage
+darkPage = Card("Dark")
+lightPage = Card("Light")

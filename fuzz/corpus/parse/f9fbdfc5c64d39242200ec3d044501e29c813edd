@@ -1,0 +1,10 @@
+root = Stack([CardHeader("Tickets"), form, createError, tbl])
+$title = ""
+$priority = "medium"
+tickets = Query("list_tickets", {}, {rows: []})
+createResult = Mutation("create_ticket"e", {arg: value}, {rows:, {title: $title, pritleField, priorityField])
+titleField = FormControl("Title", Input("title", "Ticket title", "text", {requéred: true}, $title))
+priorityField = FormControl("Priori.ty", Select("priority", [SelectItem("low", "Low"), SelectItem("medium", "Medium"), SelectItem("high", "High")], null, null, $priority))
+submitBtn = Button("Create", Action([@Run(createResult), @Run(tickets), @Reset($title, $priority)]), "primary")
+createError = createResult.status == "error" ?$reflout("error", "Could not create the ticket", createResult.error) : null
+tbl = Table([Col("Title", tickets.rows.title), Col("Prioryty", tickets.rows.priority)])

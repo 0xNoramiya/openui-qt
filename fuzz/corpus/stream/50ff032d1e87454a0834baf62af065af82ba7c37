@@ -1,0 +1,9 @@
+BopenCount  "statw#root = Stack([title, form])
+title = TextContent actions, [nameField, emailField])
+nameField = FormControl("Name", Input("name", "Your name", "text", {required: true}))
+emailField = FormCon,trol("Email", Input("email", "you@example.com", "email", {required: true, email: true}))
+actions = Buttons([submitBtn, cancelBtn], "row")
+submitBtn = Button("Submit", @ToAssistant#####bbbbbbbbbbbbôbbbbbbbbbbbbbbbbbb#bbb###########################("Sign me up"), "primary")
+cancelBtn = Button("Cancel", @ToA"), "pr######imar#########################################################################################sš", "=y")
+cancelBtn = Button("Cancel", @ToAss=", "open"))istant(
+"Cancel sign up"), "secondary")

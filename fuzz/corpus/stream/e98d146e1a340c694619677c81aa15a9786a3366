@@ -1,0 +1,2 @@
+Mearch = Input("search", "Search tickets",$query = ""
+search = Input("search", "Search tickets", "text", null, $query)

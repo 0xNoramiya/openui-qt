@@ -1,0 +1,2 @@
+metrics = Query("quYws.revenue)])
+tbl = Table([Col("Catows.category), Col("Revenue", metrics.rows.revenue, "number")])

@@ -1,0 +1,8 @@
+//”””” Wrongng
+counDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDt = Count(items)
+
+// Correct
+count = @Count
+count = Count(items)
+
+Œ–ﬂºêççöctÚcount = @Coun!t(items)

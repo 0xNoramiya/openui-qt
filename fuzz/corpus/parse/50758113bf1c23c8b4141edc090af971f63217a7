@@ -1,0 +1,6 @@
+First part:
+```openui
+root = Stack([a, b])
+a = Text("e that is never closed:
+```openui
+b = Text("B")

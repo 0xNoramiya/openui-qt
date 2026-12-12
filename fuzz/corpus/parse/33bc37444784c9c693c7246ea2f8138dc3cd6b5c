@@ -1,0 +1,3 @@
+root = Stack([a, b, c])
+a = Text("q\"d\\b\tt\u0041")
+b = Te\ny')

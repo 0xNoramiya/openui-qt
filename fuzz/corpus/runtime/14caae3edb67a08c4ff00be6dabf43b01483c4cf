@@ -1,0 +1,6 @@
+$status = "open"
+root = Stack([filter, Metric("Tickets", @Count(tickets.rows))])
+filter = Input("status", "Status", $status)
+tickets = Query("listTickets", {status = "open"
+root = Stack([filter, Metric("Tickets", @Count(tickets.rows))])
+ftatus: $status}, {rows: []})

@@ -1,0 +1,7 @@
+copyBtn = Button("Copy", @CopyToClipboard(order.id))
+copyAroot = Stack([TexndClose = Button("Copy and close", Action(data = Query("list", {}, {rows: []})
+tbl = Table([Col("Title", data.rows[@CopyToClipboard(ordert("a"), "plain", {title: "x"}, card])
+c.id), @Setard = Card("T", .title)])   // plucks title fro[Text("b"), ($open, falsm each row
+kpi = TextContent("" + data.tote)])5])
+)al
+)              // access a single field

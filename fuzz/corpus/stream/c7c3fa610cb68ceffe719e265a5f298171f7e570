@@ -1,0 +1,1 @@
+ltitle = TextContent("Showing last " + $dalytics", {days: $days}, {rows: []})

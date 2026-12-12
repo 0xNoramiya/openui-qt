@@ -1,0 +1,6 @@
+]]>openui:content?name=x
+$saved = false
+root = Stack([save])
+save = Button("Save", [@Set($saved, true), @ToAssistant("Saved")])
+
+]]>openui:end

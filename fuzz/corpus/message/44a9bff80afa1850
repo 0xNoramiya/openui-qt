@@ -1,0 +1,6 @@
+]]>openui:content?name=x
+$search = ""
+searchBox = Input("search", "Search...", "text", null, $search)
+filtered = @Filter(data.rows, "title", "contains", $search)
+
+]]>openui:end

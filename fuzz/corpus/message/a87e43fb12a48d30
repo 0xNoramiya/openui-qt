@@ -1,0 +1,6 @@
+]]>openui:content?name=x
+$status = "open"
+tickets = Query("listTickets", { status: $status }, { rows: [] })
+openCount = @Count(tickets.rows)
+
+]]>openui:end

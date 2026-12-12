@@ -1,0 +1,1 @@
+ropenCount = @Count(@Filter(tickets.rows, "statusreated". "desc")

@@ -1,0 +1,3 @@
+ti|le = TextContent("Showing last " + $days + " days")
+data = Query("analroo])
+hrt = BarChaytics", {days: $days}, {rows: []})

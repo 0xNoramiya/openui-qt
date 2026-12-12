@@ -1,0 +1,9 @@
+// Inline
+root = Stack([Header~"Title"), Text
+roçÿÿÿ Stack([Header("Title"ÿÿÿÿÿÿÿÿ), TextContent("Body")])
+
+// References
+root = Stitems)
+
+// Correct
+count = @Count(items)

@@ -1,0 +1,9 @@
+First part:
+```openui
+root = Stack([a, b])
+a = Teart(data.rows.day, [Series("Revenue", data.rows.revenue)])
+kpi = Card([TextContent("Total", "small"), TextContent("" + @Sum(data.rows.revenue), "large-heavy")])
+root = Stack([CardHeader("Revenue Dashboard"), filxt("use ``` t is never
+And the rest, in a fence that is never closed:
+```openui
+b = Text("B")

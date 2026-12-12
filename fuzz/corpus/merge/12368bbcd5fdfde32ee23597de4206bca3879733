@@ -1,0 +1,18 @@
+root = Stack([CardHeader("Ticket Tracker"), form, tbl])
+$title = ""
+$priority = "medium"
+createResult = Mutation("create_ticket", {title: $title, priority: $priority})
+tickets = Query("list_tickets", {}, {rows: []})
+submitBtn = Button("Create", Action([@Run(createResult), @Run(tickets), @Reset($title, $priority)]), "primary")
+form = Form("create", Buttons([submitBtn]), [
+  FormControl("Title", Input("title", "Ticket title", "text", {required: true}, $title)),
+  FormControl("Priority", Select("priority", [
+    SelectItem("low", "Low"), SelectItem("medium", "Medium"), SelectItem("high", "High")
+  ], null, null, $priority))
+tack([title, tbl])
+title = TextContent("Employees (Sample)", "large-heavy")
+tbl = Table([Col("Name", names), Col("Department", departments), Col("Salary", salaries, "number"), Col("YoY change (%)", changes, "number")])
+names = ["Ava Patel", "Marcus Lee", "Sofia Ramirez", "Ethan Brooks", "Nina Chen"]
+departments = ["Engineering", "Sales", "Marketing", "Finance", "HR"]
+salaries = [132000, 98000, 105000, 118500, 89000]
+changes = [6.5, 4.2, 3.1, 5.0, 2.4]

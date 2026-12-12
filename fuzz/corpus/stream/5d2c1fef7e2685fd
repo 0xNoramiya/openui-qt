@@ -1,0 +1,3 @@
+W$title = ""
+$priority = "medium"
+resetBtn = Button("Clear", @Reset($title, $priority))

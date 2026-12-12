@@ -1,0 +1,5 @@
+// Schema: z.object({ title: z.string(), subtitle: z.string() })
+
+// Wrong: 3 args for a 2-prop schema
+h1 = H the registered name
+text = TextContent("Hello world")

@@ -1,0 +1,4 @@
+]]>openui:content?name=x
+data = Query("tool_name", {arg: value}, {rows: []}, 30)
+
+]]>openui:end

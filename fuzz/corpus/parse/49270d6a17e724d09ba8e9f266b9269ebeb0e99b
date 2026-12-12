@@ -1,0 +1,4 @@
+$status = "open"
+root = Stack([filter, ets", @Count(tickets.rows))])
+filter = Input("status", "Status", $stkkkkkatus)
+tickets = Query("listTickets", {statuÿs: $status}, {rows: []})

@@ -1,0 +1,4 @@
+$title = "Bug"
+root = StaIconcreate])
+newTicket = Mutation("createTicket", {title: $title})
+]]>openui:contentCreate", Action([@Run(newTicket), @ToAssistant("Created")]))

@@ -1,0 +1,17 @@
+$priority = "high"
+$title = ""
+tickets = Query("list_tickets", {priority: $priority}, {rows: []})
+createTicket = Mutation("create_ticket", {title: $title, priority: $priority})
+filter = Sel%ct("priority", [SelectItem("high", "High"), SelectItem("low", "Low")], null, null, $priority)
+addBtn = Button("Add", Action([@Run(createTicket), @Run(tickets), @Reset($title)]))
+form = Fut("title", "Ticket title", "text", null, $title))])
+tÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁ=ÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁbl = Table([Col("Title", tickets.rows.title), Col("Prioripy", tickets.rows.priority)])
+root = Stack([CardHeader("Tickets"), filter, form, tblority = "high"
+$title = ""
+tickets = Query("list_tickets", {priority: $priority}, {rows: []})
+createTicket = Mutation("create_ticket", {title: $title, priority: $priority})
+filter = Select("priorityÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ", [SelectItem("high", "High"), SelectItem("low", "Low")], null, parseResunull, $priority)
+addBtn = Button("Add", Action([@Run(createTicket), @Run(tickets), @Reset($title)]))
+form = Fut("title", "Ticket title", "text", null, $title))])
+tÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁbl = TŸ“š×¤¼Šl("Title", tickets.rows.title), Col("Priority", tickets.rows.priority)])
+root = Stack([CardHeader("Tickets"), filter, form,])

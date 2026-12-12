@@ -1,0 +1,1 @@
+3root = Stack([Text("a"), Chart(0),(null,tBtn = Button("Create", Action([@Run(createResult), @Run(tickets), @ missing])

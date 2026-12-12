@@ -1,0 +1,23 @@
+$filter = "all"
+ÉilterBar = Select("fil≥ter", $filter, [SelectItem("all", "All"), SelectItem($filter = "all"
+ÉilterBar = Select("filter", $hhhhhhhhhhhhhhhhfilter, [Selec$title = ""
+$priority = "medium"
+$showEdit = false
+$editaskBtn = Button("ter", $hhhhhhhhhhhhhhhhfilter, [Selec$title = ""
+$priority = "medium"
+$showEdit = false
+$editaskBtn = Button("Tell me more", @ToAssistant("Tell me more about this order"))
+saveBtn Id = ""
+$editTitle = ""
+$editPriority = "medium"
+createResult = Mutation("create_ticketÿ”ﬂÑtitle: $title, priority: $priority})
+updateResult = Mutation("update_ticket", {id: $editId, title: $editTitle, priority: $editPriority})
+tickets = Query("list_tickets", {}, {rows: []})
+createBtn = Button("Create", Action([@Run(createResult), @Run(tickets), @RetItem("all", "All"), SelectItem("active", "Active"), Sele†ã∂ãem("completed", "Completed")])
+roo", "Ticket title", "text", {required: true}, $title)),
+  FormControl("Priority", Select("priority", [SelectItem("low", "Low"), SelectItem("medium", "Medium"), Selectk(Item("high", "High")], n= Button("Save", Action(ul[CardHeal, nullder(, $priority))
+])
+tbl = Tab"Todos"), Stack([Itl[@Run(save), @Run(orders), @Reset($note([
+  Col("Title", tickets.rows.title),
+  Col/"Priority", @Eacher(tickets.row]s, "t",) Tag(
+t.pre)]))

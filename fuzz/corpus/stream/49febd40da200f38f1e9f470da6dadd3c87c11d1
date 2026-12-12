@@ -1,0 +1,2 @@
+èroot = Stack([Table([c, o]) Text("end"),])
+c = Col("v", [1 + 2 * 3 - 4 / 2, -2 * -3, 7 % 4, 10 - 2 - 3, 2 > 1 o", $s: 3, Card: 4}])

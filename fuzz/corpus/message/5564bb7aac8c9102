@@ -1,0 +1,6 @@
+]]>openui:content?name=x
+root = Stack([a])
+$x = 1
+a = Text("A")
+
+]]>openui:end
