@@ -21,8 +21,29 @@ Press R in either window to play again.
 | `speed` | playback speed, like `openui-replay --speed` |
 | `autoplay` | play as soon as the stream loads |
 | `clean` | hide the header and footer, for screen recording |
+| `capture` | frame-exact capture (implies `clean`): nothing plays by itself; `window.__capture.seek(frame)` shows each frame |
+| `fps` | with `capture`, frames per second (default 60) |
 
 A page opened from `file://` cannot fetch the recording; pick it with the file input instead.
+
+## Frame-exact capture
+
+`capture.mjs` drives the page in headless Chromium (Playwright) one frame at a time, on the same
+virtual clock as `openui-replay --capture`: frame n is at n × 1000 / fps ms, a chunk shows on the
+first frame at or after it is due, and CSS animations and transitions are paused and set to that
+clock. Each frame is screenshotted once React has committed it.
+
+```sh
+cd demo/side-by-side
+npm ci && npx playwright install chromium-headless-shell
+node capture.mjs --out /tmp/web --fps 60 --width 600 --height 1000 --scale 2 \
+  [--expect /tmp/qt/capture.json]
+```
+
+It serves the repository itself, writes `frame-NNNNN.png` and `capture.json`, and fails if the page
+logs an error. `--expect` names an `openui-replay --capture` result and fails unless every chunk
+lands on the same frame; CI checks this. Chromium draws text with grayscale antialiasing here, so
+two runs give the same pixels.
 
 Record a stream with `openui-chat --record DIR` (see [docs/VIDEO.md](../../docs/VIDEO.md)). The
 first line of a recording is metadata (`library`, `model`, `prompt`, `recorded`); every other line

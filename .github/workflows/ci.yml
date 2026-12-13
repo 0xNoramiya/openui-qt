@@ -103,6 +103,22 @@ jobs:
           test "$status" -eq 0
           last=$(ls smoke-frames/frame-*.png | sort | tail -n 1)
           cp "$last" smoke/smoke.png
+      - name: Side by side, frame-exact (the browser and Qt captures agree)
+        if: matrix.id == 'linux-gcc'
+        shell: bash
+        env:
+          QT_QPA_PLATFORM: offscreen
+        # The same recording captured on the same virtual clock by openui-replay --capture and by
+        # demo/side-by-side/capture.mjs (OpenUI's React renderer in headless Chromium): --expect
+        # fails unless every chunk lands on the same frame in both.
+        run: |
+          build/examples/replay/openui-replay examples/streams/recorded.jsonl --ui-only --theme light \
+            --width 600 --height 900 --capture capture-qt --fps 20
+          cd demo/side-by-side
+          npm ci
+          npx playwright install --with-deps chromium-headless-shell
+          node capture.mjs --out ../../capture-web --fps 20 --width 600 --height 900 \
+            --expect ../../capture-qt/capture.json
       - name: Smoke on the framebuffer (linuxfb, eglfs)
         if: matrix.smoke && runner.os == 'Linux'
         shell: bash

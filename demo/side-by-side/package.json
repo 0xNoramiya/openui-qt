@@ -1,0 +1,12 @@
+{
+  "name": "openui-qt-side-by-side",
+  "private": true,
+  "type": "module",
+  "description": "Frame-exact capture of the browser half of the side-by-side demo (capture.mjs).",
+  "scripts": {
+    "capture": "node capture.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.66.0"
+  }
+}

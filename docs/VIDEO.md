@@ -73,7 +73,7 @@ first token.
 | --- | --- | --- |
 | 0:00–0:08 | Title card, white text on black, centered: **Same model output.** Below it: **Left: OpenUI in a browser. Right: native Qt, no browser.** | Made in the editor (a text layer). |
 | 0:08–0:25 | Split screen. Left half: the page playing `recorded.jsonl` in a browser. Right half: `openui-replay` playing the same file. Both start together and fill in chunk by chunk. | See [Shot 2](#shot-2-side-by-side). |
-| 0:25–0:38 | `openui-replay` alone, full screen, at half speed. The cursor clicks into the form's name field and types while the hotel table and checklist stream in below; the text, cursor and focus stay put. | `build/examples/replay/openui-replay examples/streams/recorded.jsonl --ui-only --theme light --speed 0.5 --width 1920 --height 1080` |
+| 0:25–0:38 | `openui-replay` with the source pane, at quarter speed. Mid-stream, a click puts focus in the form's name field; the hotel table and checklist stream in while focus, the cursor and every item stay put. Fields are locked while a reply streams, as in react-ui, so the name is typed once the stream ends. | See [Shot 3](#shot-3-typing). |
 | 0:38–0:48 | [CONFORMANCE.md](../CONFORMANCE.md) on GitHub, scrolled to the headline and the language table: **71/71 official spec fixture checks and 167,815 streaming intermediate results, identical to `@openuidev/lang-core` 1.3.0.** | Open `https://github.com/0xNoramiya/openui-qt/blob/main/CONFORMANCE.md`, browser zoom 150%. |
 | 0:48–0:58 | The arm64 build: the Linux arm64 CI job (green), then the framebuffer it drew into. Caption: **Built and run on Linux arm64 in CI, straight to the framebuffer. Raspberry Pi steps: docs/EMBEDDED.md.** | See [Shot 5](#shot-5-arm64). |
 | 0:58–1:00 | End card: **github.com/0xNoramiya/openui-qt** and, below it in monospace, `FetchContent_Declare(openui_qt GIT_REPOSITORY https://github.com/0xNoramiya/openui-qt.git GIT_TAG v0.1.1)` | Made in the editor (a text layer). |
@@ -94,6 +94,37 @@ Move the Qt window to x = 960 if the window manager doesn't. Start recording, th
 browser window and R in the Qt window. Both skip the model's time to the first token, so each
 starts the moment its R is pressed. In the edit, line up the two halves on the first frame where
 content appears. [demo/side-by-side/README.md](../demo/side-by-side/README.md) describes the page.
+
+Screen recordings drift and stutter. For frame-exact footage, capture both halves on the same
+virtual clock instead: every chunk lands on the same frame in both, whatever the machine's speed.
+
+```sh
+QT_QPA_PLATFORM=offscreen QT_SCALE_FACTOR=2 build/examples/replay/openui-replay \
+  examples/streams/recorded.jsonl --ui-only --theme light --width 600 --height 1000 \
+  --capture capture-qt --fps 60
+cd demo/side-by-side && npm ci && npx playwright install chromium-headless-shell
+node capture.mjs --out ../../capture-web --fps 60 --width 600 --height 1000 --scale 2 \
+  --expect ../../capture-qt/capture.json
+```
+
+Each directory then holds `frame-NNNNN.png` and a `capture.json` (fps, frames, chunks and the frame
+each arrived on; the Qt one adds the component and error counts). Encode a directory with
+`ffmpeg -framerate 60 -i capture-qt/frame-%05d.png -c:v libx264 -crf 12 -pix_fmt yuv444p qt.mp4`.
+
+### Shot 3: typing
+
+```sh
+QT_QPA_PLATFORM=offscreen QT_SCALE_FACTOR=2 build/examples/replay/openui-replay \
+  examples/streams/recorded.jsonl --theme light --speed 0.25 --width 1280 --height 720 \
+  --capture capture-typing --fps 60 \
+  --type "Ada Lovelace" --type-into traveler-name --focus-at 5 --type-at 18.2
+```
+
+At quarter speed the name field arrives 4.3 s in and the stream ends at 17.8 s. The click comes at
+5 s, the keys from 18.2 s, as key events at 12 characters a second. `capture.json` records each
+event and checks the claims: `focusLostFrames` and `cursorMovedFrames` are 0, and
+`itemsDestroyedSinceClick` is 0 of the `itemsAtClick` items on screen. Keys sent while the stream
+plays are refused, as in react-ui, and `fieldText` would show it.
 
 ### Shot 5: arm64
 

@@ -14,6 +14,8 @@ ApplicationWindow {
     property bool quitAtEnd: false
     property bool uiOnly: false
     property bool check: false
+    /// --capture: the C++ side drives the stream from a virtual clock through seek(); no timers.
+    property bool captureMode: false
     property int current: 0
     property int chunk: 0
     property string text: ""
@@ -27,16 +29,43 @@ ApplicationWindow {
     color: Theme.background
     Component.onCompleted: { Theme.mode = theme; play(0) }
 
+    function now() { return captureMode ? clockMs : Date.now() }
+    property real clockMs: 0
+
     function play(i) {
         current = i
         chunk = 0
         text = ""
         firstPaintMs = -1
         renderer.reset()
-        startedAt = Date.now()
+        startedAt = now()
         playing = streams.length > 0
+        if (captureMode) return
         next.interval = 0
         next.restart()
+    }
+
+    /// When chunk i is due, in ms after the start: the first at once, then each after its own delay
+    /// divided by the speed. The Timer below keeps the same schedule.
+    function dueMs(i) {
+        const chunks = streams[current] ? streams[current].chunks : []
+        let t = 0
+        for (let k = 1; k <= i && k < chunks.length; ++k) t += chunks[k].delay / speed
+        return t
+    }
+    /// --capture: show the stream as it is `ms` after the start, then render it now.
+    function seek(ms) {
+        clockMs = ms
+        const s = streams[current]
+        if (!s || !playing) return
+        let added = ""
+        while (chunk < s.chunks.length && dueMs(chunk) <= ms) added += s.chunks[chunk++].text
+        if (added !== "") text += added
+        if (chunk >= s.chunks.length) {
+            playing = false
+            totalMs = dueMs(chunk - 1)
+        }
+        renderer.flush()
     }
     Timer {
         id: next
@@ -44,7 +73,7 @@ ApplicationWindow {
             const s = app.streams[app.current]
             if (!s || app.chunk >= s.chunks.length) {
                 app.playing = false
-                app.totalMs = Date.now() - app.startedAt
+                app.totalMs = app.now() - app.startedAt
                 // Hold the last frame, and let the final render (errors come once the stream
                 // ends) settle before quitting.
                 app.holdFrames = app.framesDir !== ""
@@ -105,12 +134,13 @@ ApplicationWindow {
             contentWidth: availableWidth
             Renderer {
                 id: renderer
+                objectName: "renderer"
                 x: 24; y: 24
                 width: parent.width - 48
                 library: app.streams[app.current] && app.streams[app.current].library === "chat" ? ChatLibrary : DefaultLibrary
                 response: app.text
                 isStreaming: app.playing
-                onRendered: if (app.firstPaintMs < 0 && rootNode) app.firstPaintMs = Date.now() - app.startedAt
+                onRendered: if (app.firstPaintMs < 0 && rootNode) app.firstPaintMs = app.now() - app.startedAt
                 onAction: event => actions.text = JSON.stringify(event, null, 2)
             }
         }
@@ -123,6 +153,9 @@ ApplicationWindow {
                 TextArea {
                     readOnly: true
                     text: app.text
+                    // The cursor stays at the end, and the view keeps it in sight: the pane follows
+                    // the stream as it grows.
+                    onTextChanged: cursorPosition = length
                     font.family: Theme.monoFamily
                     font.pixelSize: 12
                     wrapMode: TextEdit.WrapAnywhere

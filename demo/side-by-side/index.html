@@ -44,10 +44,15 @@
 //   speed     playback speed, as openui-replay --speed (default 1)
 //   autoplay  start as soon as the stream loads (any value)
 //   clean     hide the header and footer, for recording the screen
+//   capture   frame-exact capture (implies clean): nothing plays by itself; a driver such as
+//             capture.mjs calls window.__capture.seek(frame) for each frame, then screenshots
+//   fps       with capture: frames per second (default 60)
 const params = new URLSearchParams(location.search);
 const streamUrl = params.get("stream") ?? "../../examples/streams/recorded.jsonl";
 const speed = Number(params.get("speed") ?? "1") || 1;
-if (params.has("clean")) document.body.classList.add("clean");
+const capture = params.has("capture");
+const fps = Number(params.get("fps") ?? "60") || 60;
+if (params.has("clean") || capture) document.body.classList.add("clean");
 
 const $ = (id) => document.getElementById(id);
 const { React, createRoot, Renderer, openuiChatLibrary } = window.__OpenUI;
@@ -81,14 +86,29 @@ function parseRecording(text) {
 let stream = null;
 let timer = 0;
 
+let renders = 0;
+let commits = 0;
+let onCommit = null;
+/** Calls back once React has committed the render it is part of. */
+function Committed({ id }) {
+  React.useLayoutEffect(() => {
+    commits = id;
+    if (onCommit) onCommit(id);
+  }, [id]);
+  return null;
+}
 function show(text, streaming) {
-  root.render(React.createElement(Renderer, { response: text, library: openuiChatLibrary, isStreaming: streaming }));
+  const id = ++renders;
+  root.render(React.createElement(React.Fragment, null,
+    React.createElement(Renderer, { response: text, library: openuiChatLibrary, isStreaming: streaming }),
+    React.createElement(Committed, { id })));
+  return id;
 }
 
 // The same schedule as openui-replay's Timer: the first chunk at once, then each chunk after its
 // own delay (divided by the speed).
 function play() {
-  if (!stream) return;
+  if (!stream || capture) return;
   clearTimeout(timer);
   let text = "";
   let i = 0;
@@ -117,8 +137,63 @@ function load(text, name) {
     ? `This recording names the "${stream.library}" library; the browser bundle has only openuiChatLibrary.`
     : "";
   $("status").textContent = `${stream.chunks.length} chunks`;
-  if (params.has("autoplay")) play();
+  if (capture) startCapture();
+  else if (params.has("autoplay")) play();
 }
+
+/**
+ * ?capture: the same virtual clock as openui-replay --capture (examples/replay/capture.cpp). Frame
+ * n is at n * 1000 / fps ms; chunk i is due at the sum of the delays after the first, divided by
+ * the speed (Main.qml's dueMs), and shows on the first frame at or after that. CSS animations and
+ * transitions are paused and set to the same clock, so a frame doesn't depend on how fast the
+ * machine took it.
+ */
+let resolveReady;
+const ready = new Promise((resolve) => (resolveReady = resolve));
+function startCapture() {
+  let shown = 0;
+  let text = "";
+  let playing = true;
+  const animationStart = new WeakMap();
+  const dueMs = (i) => {
+    let t = 0;
+    for (let k = 1; k <= i && k < stream.chunks.length; ++k) t += stream.chunks[k].delay / speed;
+    return t;
+  };
+  const committed = (id) => new Promise((resolve) => {
+    if (commits >= id) return resolve();
+    onCommit = (done) => { if (done >= id) { onCommit = null; resolve(); } };
+  });
+  const syncAnimations = (ms) => {
+    for (const a of document.getAnimations()) {
+      if (!animationStart.has(a)) {
+        animationStart.set(a, ms);
+        a.pause();
+      }
+      a.currentTime = ms - animationStart.get(a);
+    }
+  };
+  window.__capture = {
+    fps,
+    speed,
+    chunks: stream.chunks.length,
+    /** Shows frame `frame` and resolves once it is committed: {chunk, playing}. */
+    async seek(frame) {
+      const ms = frame * 1000 / fps;
+      let added = "";
+      while (playing && shown < stream.chunks.length && dueMs(shown) <= ms) added += stream.chunks[shown++].text;
+      if (added !== "" || (playing && shown >= stream.chunks.length)) {
+        text += added;
+        if (shown >= stream.chunks.length) playing = false;
+        await committed(show(text, playing));
+      }
+      syncAnimations(ms);
+      return { chunk: shown, playing };
+    },
+  };
+  committed(show("", true)).then(() => resolveReady(window.__capture));
+}
+window.__captureReady = () => ready;
 
 $("play").addEventListener("click", play);
 // R replays, as in openui-replay.

@@ -3,6 +3,7 @@
 //
 //   openui-replay [FILE...] [--speed 1.0] [--theme light|dark] [--library default|chat]
 //                 [--ui-only] [--frames DIR] [--quit-at-end [--check]]
+//                 [--capture DIR [--fps 60] [--type TEXT --type-into FIELD [--type-at S] [--focus-at S]]]
 //
 // A stream is either a program (.oui: played at ~60 tokens/s) or a recording (.jsonl: one
 // {"t": ms, "text": "chunk"} per line, played with its own timing; a line without "text" is
@@ -12,6 +13,17 @@
 //   --library    the library for streams that don't name one
 //   --ui-only    only the rendered UI, for screen recordings (R replays)
 //   --frames     one PNG per frame, for GIFs
+//   --capture    frame-exact capture of the first stream, for video: a virtual clock advances exactly
+//                1/fps a frame, the stream and every QML animation move to that time, the frame
+//                renders, and DIR/frame-NNNNN.png is saved; the run's speed doesn't matter. Then
+//                DIR/capture.json: fps, frames, chunks and the frame each arrived on, components,
+//                errors. QT_SCALE_FACTOR=2 captures at twice the size. Exits when done.
+//   --type       with --capture: click into the Input or TextArea named by --type-into at
+//                --focus-at seconds (default --type-at), once it exists, then type TEXT from
+//                --type-at seconds, 12 characters a second, as key events. Fields are locked while
+//                the stream plays, as in react-ui, so keys sent then are refused. capture.json
+//                records each event, the field's final text, and whether focus, the cursor and
+//                every item survived the rest of the stream.
 //   --quit-at-end  exit after the first stream
 //   --check      a smoke test, with --quit-at-end: the exit status is 0 when the stream rendered a
 //                tree with no errors and QML logged no warnings; 3 for render errors, 4 for an
@@ -27,9 +39,11 @@
 #include <QQmlApplicationEngine>
 #include <QQmlError>
 #include <QQuickWindow>
+#include <QStyleHints>
 
 #include "../common/screenshot.h"
 #include "../common/warnings.h"
+#include "capture.h"
 
 Q_IMPORT_QML_PLUGIN(OpenUIPlugin)
 
@@ -70,6 +84,9 @@ QVariantMap loadStream(const QString& path) {
 
 int main(int argc, char* argv[]) {
     openuiCountWarnings();
+    // A capture renders on demand, on this thread: the threaded render loop paces itself.
+    for (int i = 1; i < argc; ++i)
+        if (qstrcmp(argv[i], "--capture") == 0) qputenv("QSG_RENDER_LOOP", "basic");
     QGuiApplication app(argc, argv);
     QCommandLineParser p;
     p.addHelpOption();
@@ -83,7 +100,43 @@ int main(int argc, char* argv[]) {
     p.addOption({"quit-at-end", "Exit when the first stream ends."});
     p.addOption({"ui-only", "Show only the rendered UI, without the source and status pane."});
     p.addOption({"check", "With --quit-at-end: exit non-zero on render errors, an empty tree or QML warnings."});
+    p.addOption({"capture", "Capture every frame of the first stream to this directory, from a virtual clock.", "dir"});
+    p.addOption({"fps", "With --capture: frames per second.", "n", "60"});
+    p.addOption({"type", "With --capture: text to type into the --type-into field.", "text"});
+    p.addOption({"type-into", "With --capture: the name of the Input or TextArea to type into.", "name"});
+    p.addOption({"type-at", "With --capture: when typing starts, in seconds.", "s", "0"});
+    p.addOption({"focus-at", "With --capture: when to click into the field, in seconds (default --type-at).", "s"});
     p.process(app);
+
+    const bool capture = p.isSet("capture");
+    CaptureOptions captureOptions;
+    if (capture) {
+        bool ok = true;
+        captureOptions.dir = p.value("capture");
+        captureOptions.fps = p.value("fps").toInt(&ok);
+        if (!ok || captureOptions.fps < 1 || captureOptions.fps > 240) {
+            qWarning("openui-replay: --fps must be 1 to 240");
+            return 2;
+        }
+        captureOptions.type = p.value("type");
+        captureOptions.typeInto = p.value("type-into");
+        if (captureOptions.type.isEmpty() != captureOptions.typeInto.isEmpty()) {
+            qWarning("openui-replay: --type and --type-into go together");
+            return 2;
+        }
+        captureOptions.typeAtMs = p.value("type-at").toDouble(&ok) * 1000;
+        const double focusAt = p.isSet("focus-at") ? p.value("focus-at").toDouble(&ok) * 1000 : captureOptions.typeAtMs;
+        if (!ok || captureOptions.typeAtMs < 0 || focusAt < 0) {
+            qWarning("openui-replay: --type-at and --focus-at are seconds");
+            return 2;
+        }
+        captureOptions.focusAtMs = focusAt;
+        // The text cursor blinks on the wall clock; in a capture it stays on.
+        QGuiApplication::styleHints()->setCursorFlashTime(0);
+    } else if (p.isSet("type") || p.isSet("type-into")) {
+        qWarning("openui-replay: --type needs --capture");
+        return 2;
+    }
 
     if (const QString lib = p.value("library"); lib != QLatin1String("default") && lib != QLatin1String("chat")) {
         qWarning("openui-replay: --library must be default or chat, not %s", qPrintable(lib));
@@ -112,6 +165,7 @@ int main(int argc, char* argv[]) {
                                  {"quitAtEnd", p.isSet("quit-at-end")},
                                  {"uiOnly", p.isSet("ui-only")},
                                  {"check", p.isSet("check")},
+                                 {"captureMode", capture},
                                  {"width", p.value("width").toInt()},
                                  {"height", p.value("height").toInt()}});
     QObject::connect(
@@ -119,6 +173,10 @@ int main(int argc, char* argv[]) {
         Qt::QueuedConnection);
     engine.loadFromModule("Replay", "Main");
     if (engine.rootObjects().isEmpty()) return 1;
+    if (capture) {
+        if (streams.isEmpty()) return 1;
+        return runCapture(qobject_cast<QQuickWindow*>(engine.rootObjects().first()), captureOptions);
+    }
 
     // Frame capture: grab after every rendered frame while playing.
     if (p.isSet("frames")) {
