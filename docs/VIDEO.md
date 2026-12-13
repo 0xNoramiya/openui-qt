@@ -45,15 +45,27 @@ Send this as the first message of a new conversation, so the reply stands alone:
 > Plan a 3-day trip to Lisbon for two. Start with a booking form (name, email, travel dates), then
 > a table of three hotels with nightly prices, then a short packing checklist.
 
-The form comes first so that shot 3 can type into it while the rest streams in. When the reply is
-done, `openui-chat` prints the file it wrote. Check it plays in both renderers (below), then commit
-it as the stream every shot uses:
+The form comes first so that shot 3 can type into it while the rest streams in. `openui-chat` can
+also send it for you and exit once the reply has rendered (status 0; 3 if the reply has render
+errors, 1 if the request failed):
+
+```sh
+OPENUI_API_KEY=... build/examples/chat/openui-chat --record /tmp/openui-rec --quit-after-reply \
+  --send "Plan a 3-day trip to Lisbon for two. Start with a booking form (name, email, travel dates), then a table of three hotels with nightly prices, then a short packing checklist."
+```
+
+When the reply is done, `openui-chat` prints the file it wrote. Check it plays in both renderers
+(below), then commit it as the stream every shot uses:
 
 ```sh
 cp /tmp/openui-rec/chat-*.jsonl examples/streams/recorded.jsonl
 ```
 
 The first line of the file names the model and the prompt. The key is never written.
+
+The committed `examples/streams/recorded.jsonl` was recorded this way on 2026-12-13, from
+`google/gemini-3.6-flash-free` on OpenUI Cloud: 45 chunks over 4.4 s after a 2.5 s wait for the
+first token.
 
 ## Shots
 

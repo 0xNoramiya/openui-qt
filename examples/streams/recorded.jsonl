@@ -1,0 +1,46 @@
+{"library":"chat","model":"google/gemini-3.6-flash-free","prompt":"Plan a 3-day trip to Lisbon for two. Start with a booking form (name, email, travel dates), then a table of three hotels with nightly prices, then a short packing checklist.","recorded":"2026-12-13T00:06:58Z"}
+{"t":2458,"text":"root = Card([header, intro, tripForm, hotelsHeader, hotelsTable"}
+{"t":2582,"text":", packingHeader, packingList, followUps])\n\nheader = CardHeader(\"3-Day Lisbon Getaway\", \"Plan"}
+{"t":2702,"text":" your trip for two · Hotels & Packing Essentials\")\n\nintro = TextContent(\"Lisbon is famous for its steep pastel"}
+{"t":2808,"text":" streets, iconic yellow trams, fado music, and delicious *pastéis de nata*. Fill out your travel details below to"}
+{"t":2911,"text":" customize your 3-day itinerary, browse top hotel options, and review your packing list.\")\n\ntripForm = Form"}
+{"t":3014,"text":"(\"lisbon-booking\", formButtons, [fcName, fcEmail, fcDates, fcTravelers, fcP"}
+{"t":3119,"text":"ace])\nformButtons = Buttons([btnSubmit, btnQuickPlan], \"row\")\nbtnSubmit = Button(\"Save"}
+{"t":3241,"text":" & Generate Itinerary\", @ToAssistant(\"Generate my 3-day Lisbon itinerary based on the submitted form\"), \"primary\")\n"}
+{"t":3333,"text":"btnQuickPlan = Button(\"Use Default 3-Day Plan\", @ToAssistant(\"Show me a classic 3-"}
+{"t":3438,"text":"day Lisbon itinerary for two\"), \"secondary\")\n\nfcName = FormControl(\"Full Name\", nameInput)\nnameInput ="}
+{"t":3530,"text":" Input(\"traveler-name\", \"e.g. Maria Silva\", \"text\", { required: true })\n\nfcEmail"}
+{"t":3622,"text":" = FormControl(\"Email Address\", emailInput, \"We'll send your itinerary confirmation here\")\nemailInput = Input(\"travel"}
+{"t":3707,"text":"er-email\", \"e.g. maria@example.com\", \"email\", { required: true, email: true"}
+{"t":3804,"text":" })\n\nfcDates = FormControl(\"Travel Dates\", datesPicker, \"Select your arrival and departure dates\")\ndatesPicker"}
+{"t":3884,"text":" = DatePicker(\"travel-dates\", \"range\", { required: true })\n\nfcTravelers = FormControl(\"Number"}
+{"t":3974,"text":" of Guests\", travelersSelect)\ntravelersSelect = Select(\"num-guests\", [opt2, opt1,"}
+{"t":4082,"text":" opt3], \"Select guest count\", { required: true }, null, \"medium\")\nopt1 = SelectItem(\"1"}
+{"t":4188,"text":"\", \"1 Guest (Solo)\")\nopt2 = SelectItem(\"2\", \"2 Guests (Couple / Friends)\")\nopt"}
+{"t":4319,"text":"3 = SelectItem(\"3+\", \"3+ Guests (Group)\")\n\nfcPace = FormControl(\"Preferred Sightseeing Pace\", pace"}
+{"t":4394,"text":"Chips)\npaceChips = Chips(\"trip-pace\", \"single\", [chipRelaxed, chipBalanced, chipPacked"}
+{"t":4505,"text":"], {}, \"balanced\")\nchipRelaxed = ChipItem(\"relaxed\", \"Relaxed\", iconRelaxed)\n"}
+{"t":4583,"text":"iconRelaxed = Icon(\"coffee\", \"food-beverage\")\nchipBalanced = ChipItem(\"balanced\", \""}
+{"t":4670,"text":"Balanced\", iconBalanced)\niconBalanced = Icon(\"compass\", \"travel\")\nchipPacked = ChipItem(\"packed"}
+{"t":4738,"text":"\", \"Fast-Paced\", iconPacked)\niconPacked = Icon(\"zap\", \"general\")\n\nhotelsHeader"}
+{"t":4868,"text":" = InlineHeader(\"Recommended Hotels for Two\", \"Top-rated accommodations across popular neighborhoods\")\n\nhotelsTable = Table([colHotel,"}
+{"t":4987,"text":" colArea, colRating, colPrice, colVibe])\ncolHotel = Col(\"Hotel\", [\"Memmo"}
+{"t":5127,"text":" Alfama\", \"Heritage Avenida Liberdade\", \"Verride Palácio Santa Catarina\"], \"string\")\ncolArea ="}
+{"t":5202,"text":" Col(\"Neighborhood\", [\"Alfama\", \"Avenida da Liberdade\", \"Bica / Chiado\"], \"string\")\ncol"}
+{"t":5320,"text":"Rating = Col(\"Rating\", [\"4.7 ★\", \"4.8 ★\", \"4.9 ★\"],"}
+{"t":5399,"text":" \"string\")\ncolPrice = Col(\"Nightly Rate (for 2)\", [\"€220\", \""}
+{"t":5489,"text":"€280\", \"€450\"], \"string\")\ncolVibe = Col(\"Best For\", [\"B"}
+{"t":5596,"text":"outique river views\", \"Classic elegance & central\", \"Luxury rooftop pool\"], \"string\")\n\npackingHeader = InlineHeader(\"Essential"}
+{"t":5697,"text":" Packing Checklist\", \"Key items to bring for Lisbon's cobblestones & sunny climate\")\n\npackingList = ListBlock"}
+{"t":5798,"text":"([pack1, pack2, pack3, pack4], \"number\", \"default\")\npack1 = ListItem"}
+{"t":5890,"text":"(\"Sturdy, comfortable walking shoes\", \"Lisbon's calçada pavements are notoriously slick and hilly\", null,"}
+{"t":5998,"text":" null, @ToAssistant(\"Where are the most walkable neighborhoods in Lisbon?\"))\npack2 = ListItem(\"Light layers"}
+{"t":6089,"text":" & sun protection\", \"Days are warm and sunny, but evenings along the Tagus river can be breezy\", null, null"}
+{"t":6188,"text":", @ToAssistant(\"What is the typical weather in Lisbon?\"))\npack3 = ListItem(\"Compact umbrella or light"}
+{"t":6278,"text":" rain jacket\", \"Useful for sudden coastal showers, especially near Belém\", null, null, @ToAssistant(\"What to"}
+{"t":6440,"text":" do in Lisbon on a rainy day?\"))\npack4 = ListItem(\"Crossbody bag with secure zips\", \"Recommended"}
+{"t":6588,"text":" when taking popular crowded transit like Tram 28\", null, null, @ToAssistant(\"How do I get around Lisbon"}
+{"t":6683,"text":" using public transit?\"))\n\nfollowUps = FollowUpBlock([fu1, fu2, fu3])\nfu"}
+{"t":6761,"text":"1 = FollowUpItem(\"Show me a day-by-day 3-day Lisbon itinerary\")\nfu2 = FollowUp"}
+{"t":6855,"text":"Item(\"What are the best food spots in Lisbon for first-timers?\")\nfu3 = FollowUpItem(\"Should"}
+{"t":6905,"text":" we take a day trip to Sintra?\")"}
