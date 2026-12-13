@@ -14,8 +14,9 @@
 //   --frames     one PNG per frame, for GIFs
 //   --quit-at-end  exit after the first stream
 //   --check      a smoke test, with --quit-at-end: the exit status is 0 when the stream rendered a
-//                tree with no errors and nothing logged a warning; 3 for render errors, 4 for an
-//                empty tree, 5 for warnings (QML's or any other). A crash ends the process as usual.
+//                tree with no errors and QML logged no warnings; 3 for render errors, 4 for an
+//                empty tree, 5 for QML warnings (examples/common/warnings.h). A crash ends the
+//                process as usual.
 #include <QtQml/qqmlextensionplugin.h>
 #include <QCommandLineParser>
 #include <QDir>
@@ -81,7 +82,7 @@ int main(int argc, char* argv[]) {
     p.addOption({"height", "Window height.", "px", "800"});
     p.addOption({"quit-at-end", "Exit when the first stream ends."});
     p.addOption({"ui-only", "Show only the rendered UI, without the source and status pane."});
-    p.addOption({"check", "With --quit-at-end: exit non-zero on render errors, an empty tree or warnings."});
+    p.addOption({"check", "With --quit-at-end: exit non-zero on render errors, an empty tree or QML warnings."});
     p.process(app);
 
     if (const QString lib = p.value("library"); lib != QLatin1String("default") && lib != QLatin1String("chat")) {
@@ -133,7 +134,7 @@ int main(int argc, char* argv[]) {
     openuiScreenshotOnRequest();
     const int status = app.exec();
     if (const int warnings = openuiWarningCount(); p.isSet("check") && status == 0 && warnings > 0) {
-        qInfo("openui-replay: %d warning(s)", warnings);
+        qInfo("openui-replay: %d QML warning(s)", warnings);
         return 5;
     }
     return status;

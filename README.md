@@ -143,7 +143,7 @@ build/examples/replay/openui-replay         # watch bundled responses stream in
   - typing survives a streaming edit, with focus, text and cursor intact
   - lists growing mid-stream show every row
 - **Fuzzing:** six libFuzzer targets under ASan and UBSan, with committed corpora (5,500 inputs).
-- **CI:** Linux (GCC, Clang and arm64), Debian 13 arm64 with Debian's own Qt, macOS and Windows, plus conformance, fuzzing, clang-tidy and clang-format. Every job that builds the apps smoke-runs them: `openui-replay --check` plays a bundled stream offscreen and fails on a crash, render errors, an empty tree or any warning, and its last frame is uploaded as a screenshot; on Linux it also runs under `linuxfb` and `eglfs`. The release workflow runs the AppImages in a clean Debian 13 and the kiosk unit from [EMBEDDED.md](docs/EMBEDDED.md).
+- **CI:** Linux (GCC, Clang and arm64), Debian 13 arm64 with Debian's own Qt, macOS and Windows, plus conformance, fuzzing, clang-tidy and clang-format. Every job that builds the apps smoke-runs them: `openui-replay --check` plays a bundled stream offscreen and fails on a crash, render errors, an empty tree or QML warnings, and its last frame is uploaded as a screenshot; on Linux it also runs under `linuxfb` and `eglfs`. The release workflow runs the AppImages in a clean Debian 13 and the kiosk unit from [EMBEDDED.md](docs/EMBEDDED.md).
 
 [SPEC_NOTES.md](docs/SPEC_NOTES.md) records every place where the reference's source and its docs disagree (the source wins), and every deliberate divergence.
 

@@ -10,13 +10,13 @@
 //
 // --send TEXT sends TEXT as the first message, as if typed. With --quit-after-reply the app exits
 // once that reply has rendered: 0 when it has no errors (and, with --record, was saved), 3 when it
-// has render errors, 5 for warnings, 1 when the request failed, 2 without a key. Together they
+// has render errors, 5 for QML warnings, 1 when the request failed, 2 without a key. Together they
 // record a reply without anyone at the keyboard.
 //
 // --check is a smoke test that sends nothing: it loads the UI, reports the TLS library Qt found,
-// and exits. The status is 0 when nothing logged a warning and HTTPS is available; 5 for warnings
-// (QML's or any other), 6 when there is no TLS (Qt loads OpenSSL at run time on Linux, so a
-// missing libssl shows only here or on the first request).
+// and exits. The status is 0 when QML logged no warnings and HTTPS is available; 5 for QML
+// warnings (examples/common/warnings.h), 6 when there is no TLS (Qt loads OpenSSL at run time on
+// Linux, so a missing libssl shows only here or on the first request).
 //
 // Defaults to OpenUI Cloud (https://api.thesys.dev/v1, google/gemini-3.6-flash-free); any
 // OpenAI-compatible endpoint works. THESYS_API_KEY is read when OPENUI_API_KEY is unset.
@@ -41,10 +41,10 @@ int main(int argc, char* argv[]) {
     QCommandLineParser p;
     p.addHelpOption();
     p.addOption({"record", "Save each reply as a .jsonl stream in this directory.", "dir"});
-    p.addOption({"check", "Load the UI, report the TLS library and exit: non-zero on warnings or no HTTPS."});
+    p.addOption({"check", "Load the UI, report the TLS library and exit: non-zero on QML warnings or no HTTPS."});
     p.addOption({"send", "Send this as the first message.", "text"});
     p.addOption({"quit-after-reply",
-                 "With --send: exit once the reply has rendered (0 clean, 3 render errors, 5 warnings, 1 failed, "
+                 "With --send: exit once the reply has rendered (0 clean, 3 render errors, 5 QML warnings, 1 failed, "
                  "2 no key)."});
     p.process(app);
     QQmlApplicationEngine engine;
@@ -68,14 +68,14 @@ int main(int argc, char* argv[]) {
             qInfo("openui-chat: TLS: Qt was built without it");
 #endif
             const int warnings = openuiWarningCount();
-            if (warnings > 0) qInfo("openui-chat: %d warning(s)", warnings);
+            if (warnings > 0) qInfo("openui-chat: %d QML warning(s)", warnings);
             QCoreApplication::exit(warnings > 0 ? 5 : tls ? 0 : 6);
         });
     }
     const int status = app.exec();
     if (const int warnings = openuiWarningCount();
         p.isSet("quit-after-reply") && (status == 0 || status == 3) && warnings > 0) {
-        qInfo("openui-chat: %d warning(s)", warnings);
+        qInfo("openui-chat: %d QML warning(s)", warnings);
         return 5;
     }
     return status;
