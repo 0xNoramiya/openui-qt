@@ -41,7 +41,13 @@ ColumnLayout {
         return Math.ceil(w) + 24
     })
     readonly property real naturalWidth: colWidths.reduce((a, b) => a + b, 0)
-    function colWidth(i, total) { return Math.max(colWidths[i] ?? 0, total / Math.max(1, cols.length)) }
+    // As a browser lays out an auto-width table: when the columns fit, the spare width is shared in
+    // proportion to each column's content; when they don't, each keeps its width and the table
+    // scrolls sideways (contentWidth below).
+    function colWidth(i, total) {
+        const w = colWidths[i] ?? 0
+        return naturalWidth > 0 && naturalWidth < total ? w * total / naturalWidth : w
+    }
 
     Rectangle {
         Layout.fillWidth: true
