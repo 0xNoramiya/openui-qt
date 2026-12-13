@@ -1,5 +1,7 @@
 # openui-qt
 
+**[Watch the one-minute demo video](https://youtu.be/yXpouHBE_Ds)**
+
 **An LLM's answer, rendered as native UI on hardware that has no browser.** Many medical consoles, car dashboards, industrial panels and embedded Linux boards run Qt and no browser at all. openui-qt lets a Qt 6 app stream [OpenUI Lang](https://github.com/thesysdev/openui) from a model and show it as real Qt Quick components while it arrives, with no web engine anywhere.
 
 ![A response streaming into native Qt Quick components](docs/images/streaming.gif)
@@ -65,7 +67,7 @@ With FetchContent. Find the Qt components openui-qt uses in your own project too
 ```cmake
 find_package(Qt6 6.8 REQUIRED COMPONENTS Quick QuickControls2 Network)
 include(FetchContent)
-FetchContent_Declare(openui_qt GIT_REPOSITORY https://github.com/0xNoramiya/openui-qt.git GIT_TAG v0.1.1)
+FetchContent_Declare(openui_qt GIT_REPOSITORY https://github.com/0xNoramiya/openui-qt.git GIT_TAG v0.1.2)
 FetchContent_MakeAvailable(openui_qt)
 target_link_libraries(myapp PRIVATE openui::qt openui::qtplugin)
 ```
