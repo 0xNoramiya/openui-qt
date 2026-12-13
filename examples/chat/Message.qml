@@ -13,7 +13,8 @@ ColumnLayout {
     required property string previous
     required property bool streaming
     required property bool hidden
-    required property var savedState
+    /// The reply's persisted state as JSON (a ListModel role keeps one type; an object role cannot).
+    required property string savedState
     property bool showSource: false
     signal action(var event)
     signal settled(string program, string correction)
@@ -48,7 +49,7 @@ ColumnLayout {
         response: msg.role === "assistant" ? msg.content : ""
         previousProgram: msg.previous
         isStreaming: msg.streaming
-        initialState: msg.savedState
+        initialState: msg.savedState !== "" ? JSON.parse(msg.savedState) : ({})
         onAction: event => msg.action(event)
         onStateUpdated: state => msg.stateSaved(state)
         onIsStreamingChanged: if (!isStreaming) settleTimer.restart()

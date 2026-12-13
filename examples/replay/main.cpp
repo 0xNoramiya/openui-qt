@@ -14,8 +14,8 @@
 //   --frames     one PNG per frame, for GIFs
 //   --quit-at-end  exit after the first stream
 //   --check      a smoke test, with --quit-at-end: the exit status is 0 when the stream rendered a
-//                tree with no errors and QML printed no warnings; 3 for render errors, 4 for an
-//                empty tree, 5 for QML warnings. A crash ends the process as usual.
+//                tree with no errors and nothing logged a warning; 3 for render errors, 4 for an
+//                empty tree, 5 for warnings (QML's or any other). A crash ends the process as usual.
 #include <QtQml/qqmlextensionplugin.h>
 #include <QCommandLineParser>
 #include <QDir>
@@ -28,6 +28,7 @@
 #include <QQuickWindow>
 
 #include "../common/screenshot.h"
+#include "../common/warnings.h"
 
 Q_IMPORT_QML_PLUGIN(OpenUIPlugin)
 
@@ -67,6 +68,7 @@ QVariantMap loadStream(const QString& path) {
 }  // namespace
 
 int main(int argc, char* argv[]) {
+    openuiCountWarnings();
     QGuiApplication app(argc, argv);
     QCommandLineParser p;
     p.addHelpOption();
@@ -79,7 +81,7 @@ int main(int argc, char* argv[]) {
     p.addOption({"height", "Window height.", "px", "800"});
     p.addOption({"quit-at-end", "Exit when the first stream ends."});
     p.addOption({"ui-only", "Show only the rendered UI, without the source and status pane."});
-    p.addOption({"check", "With --quit-at-end: exit non-zero on render errors, an empty tree or QML warnings."});
+    p.addOption({"check", "With --quit-at-end: exit non-zero on render errors, an empty tree or warnings."});
     p.process(app);
 
     if (const QString lib = p.value("library"); lib != QLatin1String("default") && lib != QLatin1String("chat")) {
@@ -114,9 +116,6 @@ int main(int argc, char* argv[]) {
     QObject::connect(
         &engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); },
         Qt::QueuedConnection);
-    int qmlWarnings = 0;
-    QObject::connect(&engine, &QQmlEngine::warnings, &app,
-                     [&qmlWarnings](const QList<QQmlError>& w) { qmlWarnings += static_cast<int>(w.size()); });
     engine.loadFromModule("Replay", "Main");
     if (engine.rootObjects().isEmpty()) return 1;
 
@@ -133,8 +132,8 @@ int main(int argc, char* argv[]) {
     }
     openuiScreenshotOnRequest();
     const int status = app.exec();
-    if (p.isSet("check") && status == 0 && qmlWarnings > 0) {
-        qWarning("openui-replay: %d QML warning(s)", qmlWarnings);
+    if (const int warnings = openuiWarningCount(); p.isSet("check") && status == 0 && warnings > 0) {
+        qInfo("openui-replay: %d warning(s)", warnings);
         return 5;
     }
     return status;

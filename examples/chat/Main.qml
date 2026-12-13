@@ -15,6 +15,19 @@ ApplicationWindow {
     title: "OpenUI chat · " + client.model
     color: Theme.background
     property string recordDir: ""
+    /// --send: the first message, sent once the window is up. --quit-after-reply: exit when its reply
+    /// has settled (rendered, errors known): 0, or 3 when it has errors; 1 when the request failed.
+    property string firstMessage: ""
+    property bool quitAfterReply: false
+    Component.onCompleted: {
+        if (firstMessage === "") return
+        if (!client.hasKey) {
+            console.warn("openui-chat: --send needs OPENUI_API_KEY")
+            if (quitAfterReply) Qt.exit(2)
+            return
+        }
+        Qt.callLater(() => ask(firstMessage))
+    }
 
     ChatClient {
         id: client
@@ -27,6 +40,10 @@ ApplicationWindow {
         onFailed: message => {
             messages.setProperty(messages.count - 1, "streaming", false)
             errorBanner.text = message
+            if (app.quitAfterReply) {
+                console.warn("openui-chat: " + message)
+                Qt.exit(1)
+            }
         }
     }
 
@@ -45,7 +62,7 @@ ApplicationWindow {
         errorBanner.text = ""
         corrections = hidden ? corrections + 1 : 0
         messages.append({ role: "user", content: text, display: display ?? text, previous: "", merged: "",
-                          streaming: false, hidden: !!hidden, savedState: {} })
+                          streaming: false, hidden: !!hidden, savedState: "" })
         const h = history()
         // A correction streams into the reply it fixes, as a patch (edit mode).
         if (hidden) {
@@ -56,7 +73,7 @@ ApplicationWindow {
             messages.move(last, messages.count - 1, 1)
         } else {
             messages.append({ role: "assistant", content: "", display: "", previous: "", merged: "",
-                              streaming: true, hidden: false, savedState: {} })
+                              streaming: true, hidden: false, savedState: "" })
         }
         client.send(h, !hidden)
     }
@@ -103,9 +120,13 @@ ApplicationWindow {
                 role: model.role
                 content: model.role === "user" ? model.display : model.content
                 onAction: event => app.onAction(event)
-                onStateSaved: state => messages.setProperty(index, "savedState", state)
+                onStateSaved: state => messages.setProperty(index, "savedState", JSON.stringify(state))
                 onSettled: (program, correction) => {
                     messages.setProperty(index, "merged", program)
+                    if (app.quitAfterReply) {
+                        Qt.exit(correction !== "" ? 3 : 0)
+                        return
+                    }
                     // Send errors back to the model once; its fix patches this reply.
                     if (correction !== "" && app.corrections < 1 && index === messages.count - 1)
                         app.ask(correction, "", true)

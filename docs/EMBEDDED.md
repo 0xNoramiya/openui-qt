@@ -14,7 +14,7 @@ Checked by CI, on GitHub-hosted runners:
 
 | Check | Where |
 | --- | --- |
-| Build, every test, the replay smoke (`--check`: a rendered tree, no render errors, no QML warnings) and `openui-chat --check` (its UI loads, and HTTPS is available) on Linux arm64 with Qt 6.8.3 | CI, job `Linux arm64` (`ubuntu-24.04-arm`) |
+| Build, every test, the replay smoke (`--check`: a rendered tree, no render errors, no warnings) and `openui-chat --check` (its UI loads, and HTTPS is available) on Linux arm64 with Qt 6.8.3 | CI, job `Linux arm64` (`ubuntu-24.04-arm`) |
 | The replay smoke under `linuxfb`, drawing into the VM's framebuffer `/dev/fb0`, whose contents are read back as `linuxfb-device.png` | CI, `Linux arm64`, artifact `smoke-linux-arm64` |
 | The replay smoke under `eglfs` with `eglfs_kms` on the VM's KMS device, rendered by Mesa in software (llvmpipe); the app's last frame is `eglfs.png` | CI, `Linux arm64`, artifact `smoke-linux-arm64` |
 | Build, every test and the replay smoke with Debian 13's own Qt (6.8.2) on arm64, installed with the build command below as written | CI, job `Debian 13 arm64 (Debian's Qt)` |

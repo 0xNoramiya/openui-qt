@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: MIT
 // openui-chat --record: each reply is saved with every chunk and its arrival time, so
 // openui-replay and demo/side-by-side play it back as it streamed. The model is a local
-// OpenAI-compatible SSE server that sends a reply in timed chunks.
+// OpenAI-compatible SSE server that sends a reply in timed chunks. When the examples are built, the
+// app itself runs against it too: openui-chat --send --record --quit-after-reply.
 #include <QDir>
 #include <QFile>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QProcess>
 #include <QSignalSpy>
 #include <QTcpServer>
 #include <QTcpSocket>
@@ -181,7 +183,73 @@ private slots:
         QVERIFY(QDir(dir.path()).entryList(QDir::Files).isEmpty());
     }
 
+#ifdef OPENUI_CHAT_BIN
+    // The app records a reply with nobody at the keyboard, and exits once it has rendered.
+    void appSendsRecordsAndQuits() {
+        FakeModel model;
+        model.gapMs = 20;
+        // A field with a default value, so the reply saves its state (Message.qml, savedState).
+        model.chunks = {"root = Card([header, form])\nheader = CardHeader(\"Book a tabl",
+                        "e\")\nform = Form(\"booking\", buttons, [fcName, fcTime])\nbutton",
+                        "s = Buttons([Button(\"Book\", @ToAssistant(\"Book it\"), \"primar",
+                        "y\")], \"row\")\nfcName = FormControl(\"Name\", Input(\"name\", \"You",
+                        "r name\", \"text\", { required: true }))\nfcTime = FormControl(\"",
+                        "Time\", Chips(\"time\", \"single\", [ChipItem(\"early\", \"Early\"), ",
+                        "ChipItem(\"late\", \"Late\")], {}, \"late\"))\n"};
+        QTemporaryDir dir;
+        const QString err = runApp(model, {"--record", dir.path(), "--send", "Book a table", "--quit-after-reply"});
+        QCOMPARE(exitCode_, 0);
+        QVERIFY2(!err.contains("warning", Qt::CaseInsensitive), qPrintable(err));
+        const QStringList files = QDir(dir.path()).entryList({"chat-*.jsonl"}, QDir::Files);
+        QCOMPARE(files.size(), 1);
+        const QList<QJsonObject> lines = readLines(dir.filePath(files.first()));
+        QCOMPARE(lines.size(), 1 + model.chunks.size());
+        QCOMPARE(lines.first().value("prompt").toString(), QStringLiteral("Book a table"));
+        QVERIFY(model.lastBody.contains("Book a table"));
+    }
+    void appExitCodes() {
+        FakeModel model;
+        model.gapMs = 5;
+        model.chunks = {"root = Card([NotAComponent(\"x\")])\n"};
+        runApp(model, {"--send", "hi", "--quit-after-reply"});
+        QCOMPARE(exitCode_, 3);  // render errors
+        model.status = 503;
+        runApp(model, {"--send", "hi", "--quit-after-reply"});
+        QCOMPARE(exitCode_, 1);  // the request failed
+        runApp(model, {"--send", "hi", "--quit-after-reply"}, /*key=*/false);
+        QCOMPARE(exitCode_, 2);  // no key
+    }
+#endif
+
 private:
+#ifdef OPENUI_CHAT_BIN
+    int exitCode_ = -1;
+    /// Runs openui-chat offscreen against `model`; returns its stderr and sets exitCode_. The event
+    /// loop keeps running meanwhile, so the fake model can answer.
+    QString runApp(const FakeModel& model, const QStringList& args, bool key = true) {
+        QProcess app;
+        QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+        env.remove("THESYS_API_KEY");
+        if (key)
+            env.insert("OPENUI_API_KEY", "test-key");
+        else
+            env.remove("OPENUI_API_KEY");
+        env.insert("OPENUI_BASE_URL", model.baseUrl());
+        env.insert("QT_QPA_PLATFORM", "offscreen");
+        env.insert("QT_FORCE_STDERR_LOGGING", "1");
+#ifdef Q_OS_WIN
+        if (!env.contains("QT_QPA_FONTDIR")) env.insert("QT_QPA_FONTDIR", "C:/Windows/Fonts");
+#endif
+        app.setProcessEnvironment(env);
+        QSignalSpy done(&app, &QProcess::finished);
+        app.start(QStringLiteral(OPENUI_CHAT_BIN), args);
+        exitCode_ = done.wait(60000) && app.exitStatus() == QProcess::NormalExit ? app.exitCode() : -1;
+        if (exitCode_ == -1) app.kill();
+        const QString err = QString::fromLocal8Bit(app.readAllStandardError());
+        if (exitCode_ != 0) qInfo().noquote() << "openui-chat exited" << exitCode_ << "\n" << err;
+        return err;
+    }
+#endif
     static QByteArray readLinesRaw(const QString& path) {
         QFile f(path);
         return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();

@@ -80,7 +80,7 @@ jobs:
           # The examples are GUI-subsystem executables on Windows, where Qt otherwise logs to the
           # debugger and the step would show nothing.
           QT_FORCE_STDERR_LOGGING: "1"
-        # --check fails on a crash, render errors, an empty tree or QML warnings; the last frame
+        # --check fails on a crash, render errors, an empty tree or any warning; the last frame
         # of the frame dump is the screenshot.
         run: |
           case "$RUNNER_OS" in
@@ -91,7 +91,7 @@ jobs:
             Windows) app=build/openui-replay.exe; chat=build/openui-chat.exe
                      export QT_QPA_FONTDIR='C:\Windows\Fonts' ;;
           esac
-          # The chat's UI loads without QML warnings and it has a TLS library (it sends nothing).
+          # The chat's UI loads without warnings and it has a TLS library (it sends nothing).
           "$chat" --check
           mkdir -p smoke
           set +e  # record the status even when the run fails
